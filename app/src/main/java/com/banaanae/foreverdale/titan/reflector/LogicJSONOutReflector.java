@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.titan.reflector;
 
+import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.titan.Debugger;
 import com.banaanae.foreverdale.titan.LogicCompressedString;
 import com.banaanae.foreverdale.titan.LogicLong;
@@ -188,19 +189,19 @@ public class LogicJSONOutReflector extends LogicReflector {
     // reflectSimpleIntArray
     // reflectSimpleLongArray
     
-    public LogicReflectable reflectReflectablePointerBase(LogicReflectable reflectable, String objectName) {
-        if (reflectable != null) {
-            final int reflectableId = reflectable.getReflectableId();
-            if (reflectableId == 0)
+    public Object reflectReflectablePointerBase(Object data, String objectName) {
+        /*if (data != null) {
+            final int dataId = data.getGlobalId();
+            if (dataId == 0)
                 Debugger.error("LogicJSONOutReflector::reflectReflectablePointerBase() - reflectable id is zero, is missing from a reflectable id map?");
             
             if (currentObject == null)
                 Debugger.error("LogicJSONOutReflector: no object exists");
             
-            final LogicJSONNumber obj = new LogicJSONNumber(reflectableId);
+            final LogicJSONNumber obj = new LogicJSONNumber(dataId);
             currentObject.put(objectName, obj);
-        }
-        return reflectable;
+        }*/
+        return data;
     }
     
     public int reflectArray(int length, String objectName) {

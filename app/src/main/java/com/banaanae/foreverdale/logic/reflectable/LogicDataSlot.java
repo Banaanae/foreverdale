@@ -14,7 +14,7 @@ public class LogicDataSlot extends LogicReflectable {
     
     @Override
     public void reflect(LogicJSONOutReflector reflector) {
-        reflector.reflectReflectablePointerBase(d, "d");
+        //reflector.reflectReflectablePointerBase(d, "d");
         reflector.reflectLong(c, "c", 0);
     }
     
