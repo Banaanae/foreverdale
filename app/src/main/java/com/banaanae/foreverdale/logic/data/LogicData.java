@@ -11,7 +11,9 @@ public class LogicData {
     LogicDataTable table = null;
     
     public final class LogicDataType {
-        // public static final int CSVNAME = [CSV ID];
+        public static final int BUILDINGS = 1;
+        public static final int OBSTACLES = 5;
+        public static final int WORKERS = 31;
         
         private LogicDataType() {}
     }

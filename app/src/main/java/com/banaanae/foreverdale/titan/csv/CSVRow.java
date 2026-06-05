@@ -8,7 +8,7 @@ public class CSVRow {
     
     public CSVRow(CSVTable table) {
         this.table = table;
-        this.rowOffset = table.getColumnCount();
+        this.rowOffset = table.getRowCount();
     }
     
     public int getArraySize(String columnName) {
@@ -58,7 +58,7 @@ public class CSVRow {
                 index = LogicMath.max(arraySize - 1, 0);
             }
 
-            return this.table.getBooleanValueAt(columnIndex, this.rowOffset + this.rowOffset + index);
+            return this.table.getBooleanValueAt(columnIndex, this.rowOffset + index);
         }
 
         return false;

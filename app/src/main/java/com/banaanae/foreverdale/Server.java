@@ -5,6 +5,7 @@ import com.banaanae.foreverdale.protocol.LogicMessageFactory;
 import com.banaanae.foreverdale.networking.MessageHandler;
 import com.banaanae.foreverdale.networking.Packet;
 import com.banaanae.foreverdale.networking.Queue;
+import com.banaanae.foreverdale.titan.ResourceManager;
 import com.banaanae.foreverdale.titan.crypto.StreamEncrypter;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -68,6 +69,7 @@ public class Server {
     }
     
     public void start(int port) throws IOException {
+        ResourceManager.init();
         LogicMessageFactory.loadMessages();
         
         server = new ServerSocket(port);

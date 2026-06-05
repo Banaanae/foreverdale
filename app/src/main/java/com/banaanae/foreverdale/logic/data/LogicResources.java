@@ -8,9 +8,10 @@ import java.util.List;
 public class LogicResources {
     public static List<LogicDataTableResource> createDataTableResourcesArray() {
         final List<LogicDataTableResource> DataTables = new ArrayList<>();
-        
-        // Load your csv here...
-        // DataTables.add(new LogicDataTableResource("PATH", LogicDataType.Idx, Type));
+
+        DataTables.add(new LogicDataTableResource("csv_logic/buildings.csv", LogicData.LogicDataType.BUILDINGS, 0));
+        DataTables.add(new LogicDataTableResource("csv_logic/obstacles.csv", LogicData.LogicDataType.OBSTACLES, 0));
+        DataTables.add(new LogicDataTableResource("csv_logic/workers.csv", LogicData.LogicDataType.WORKERS, 0));
         
         return DataTables;
     }

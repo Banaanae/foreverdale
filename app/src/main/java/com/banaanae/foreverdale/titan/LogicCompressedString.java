@@ -3,7 +3,9 @@ package com.banaanae.foreverdale.titan;
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 
 public class LogicCompressedString {
-    String string = "";
+    String string = null;
+
+    public LogicCompressedString() { }
     
     public LogicCompressedString(String stringValue) {
         this.string = stringValue;
@@ -17,11 +19,15 @@ public class LogicCompressedString {
         stream.writeBytesWithoutLength(compressed);
     }
     
-    public String decode(ByteStream stream) throws Exception {
+    public String decode(ByteStream stream) {
         //final int length = stream.readInt();
         //final int stringLength = stream.readIntLE();
         final byte[] compressed = stream.readBytes();
-        this.string = ZlibHelper.decompress(compressed);
+        try {
+            this.string = ZlibHelper.decompress(compressed);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         return string;
     }
 }

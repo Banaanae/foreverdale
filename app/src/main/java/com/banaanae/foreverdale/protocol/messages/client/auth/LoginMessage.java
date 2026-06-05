@@ -64,11 +64,8 @@ public class LoginMessage extends PiranhaMessage {
     
     @Override
     public void execute() {
-        session.log("lok");
         new LoginOkMessage(session).send();
-        session.log("ohd");
         new OwnHomeDataMessage(session).send();
-        session.log("done");
     }
     
     @Override
