@@ -3,6 +3,7 @@ package com.banaanae.foreverdale.titan;
 import com.banaanae.foreverdale.logic.data.LogicDataTableResource;
 import com.banaanae.foreverdale.logic.data.LogicResources;
 import com.banaanae.foreverdale.titan.csv.CSVNode;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,7 +38,7 @@ public class ResourceManager {
         try {
             String baseDir = System.getProperty("user.dir").replaceAll("\\.titan$", "");
 
-            Path path = Paths.get(baseDir, "assets", file);
+            Path path = Paths.get(".", "assets", file).toAbsolutePath().normalize();
 
             byte[] bytes = Files.readAllBytes(path);
             return new String(bytes);
