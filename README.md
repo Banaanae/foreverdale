@@ -23,3 +23,6 @@ Client download (available when server actually good)
 ## Credits
 - Redirect and arxan killer script by S.B and bread (updated to everdale by me :)
 - Using [java-sc-core](https://github.com/everdale-forever/java-sc-core), which is based on [nodebrawl-core](https://github.com/tailsjs/nodebrawl-core/blob/nightly/)
+
+## Legal
+- This project and our team is not endorsed by or affiliated with Supercell or other teams in any way!
