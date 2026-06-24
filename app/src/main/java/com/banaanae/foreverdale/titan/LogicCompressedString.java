@@ -3,31 +3,44 @@ package com.banaanae.foreverdale.titan;
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 
 public class LogicCompressedString {
-    String string = null;
+    byte[] compressed = {};
+    int strLen = -1;
 
-    public LogicCompressedString() { }
-    
-    public LogicCompressedString(String stringValue) {
-        this.string = stringValue;
+    public LogicCompressedString() {
     }
-    
-    public void encode(ByteStream stream) throws Exception {
-        final byte[] compressed = ZlibHelper.compress(string);
-        
+
+    public LogicCompressedString(String stringValue) {
+        this.strLen = stringValue.length();
+        this.compressed = ZlibHelper.compress(stringValue);
+    }
+
+    public LogicCompressedString(int strLen, byte[] compressed) {
+        this.strLen = strLen;
+        this.compressed = compressed;
+    }
+
+    public void clear() {
+        this.strLen = -1;
+        this.compressed = new byte[]{};
+    }
+
+    public void encode(ByteStream stream) {
         stream.writeInt(compressed.length + 4);
-        stream.writeIntLE(string.length());
+        stream.writeIntLE(strLen);
         stream.writeBytesWithoutLength(compressed);
     }
-    
-    public String decode(ByteStream stream) {
-        //final int length = stream.readInt();
-        //final int stringLength = stream.readIntLE();
-        final byte[] compressed = stream.readBytes();
-        try {
-            this.string = ZlibHelper.decompress(compressed);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-        return string;
+
+    public byte[] decode(ByteStream stream) {
+        this.compressed = stream.readBytes();
+        return this.compressed;
+    }
+
+    public byte[] decodeRef(ByteStream stream) {
+        this.compressed = stream.readBytes();
+        return this.compressed;
+    }
+
+    public String getString() {
+        return ZlibHelper.decompress(compressed);
     }
 }

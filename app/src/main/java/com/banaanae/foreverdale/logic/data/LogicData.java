@@ -3,8 +3,10 @@ package com.banaanae.foreverdale.logic.data;
 import com.banaanae.foreverdale.titan.Debugger;
 import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.csv.CSVRow;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
+import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
-public class LogicData {
+public class LogicData extends LogicReflectable {
     int globalId = 0;
     
     public CSVRow row = null;
@@ -87,5 +89,20 @@ public class LogicData {
 
     public String getName() {
         return this.row.getName();
+    }
+
+    // Reflector
+    // Non-reflector games don't have this
+
+    public int getReflectableType() {
+        return getDataType();
+    }
+
+    @Override
+    public void reflect(LogicReflector reflector) {
+    }
+
+    public int getReflectableId() {
+        return globalId;
     }
 }

@@ -15,7 +15,10 @@ import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
+
+import java.util.ArrayList;
 import java.util.HexFormat;
+import java.util.List;
 
 public class OwnHomeDataMessage extends PiranhaMessage {
     public OwnHomeDataMessage(Client session) {
@@ -103,6 +106,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
     public LogicJSONOutReflector reflect() {
         final LogicJSONOutReflector reflector = new LogicJSONOutReflector(new LogicJSONObject(1024));
+        reflector.reflectBool(true, "is_new", false);
         reflector.reflectInt(11, "version", 0);
         reflector.reflectInt(0, "debug_a", 0);
         reflector.reflectLong(0, "check_tok", 0);
@@ -138,7 +142,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         // sub_446B94
         // (a1 + 352) + 16LL
-        reflector.reflectIntArray(new int[0], "missionhash");
+        reflector.reflectIntArray(new ArrayList<>(), "missionhash");
         reflector.reflectArray(0, "achievements");
         // ^ if 0 goto LABEL_28
         reflector.reflectArray(0, "progress");
@@ -158,19 +162,19 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectLong(0, "rfaid", 0);
         reflector.reflectString("", "rname", "");
         reflector.reflectInt(0, "jivsct", 0);
-        reflector.reflectLongArray(new long[0], "jivlst");
-        reflector.reflectLongArray(new long[0], "tclst");
+        reflector.reflectLongArray(new ArrayList<>(), "jivlst");
+        reflector.reflectLongArray(new ArrayList<>(), "tclst");
         reflector.reflectArray(0, "tcivnmlst");
-        reflector.reflectLongArray(new long[0], "rfprzcmdlst");
+        reflector.reflectLongArray(new ArrayList<>(), "rfprzcmdlst");
 
-        reflector.reflectInt(18, "buildingsNextId", 0);
-        reflector.reflectArray(18, "buildings");
+        reflector.reflectInt(0, "buildingsNextId", 0);
+        reflector.reflectArray(0, "buildings");
 
-        final LogicData townHallData = LogicDataTables.getDataByName("Town Hall", 1);
+        /*final LogicData townHallData = LogicDataTables.getDataByName("Town Hall", 1);
         Building townHall = new Building(0, townHallData, 0, 33, 33, 4, 4);
-        townHall.t = new int[] {0, 26, 22, 1, 20, 23, 7, 8, 11, 24, 25, 27, 30, 31, 65, 33, 34, 35, 36, 65, 66, 67, 68, 78, 80, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95};
-        townHall.c = new int[] {5, 0, 2, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-        townHall.queue = new int[0];
+        townHall.t = new ArrayList<>(List.of(0, 26, 22, 1, 20, 23, 7, 8, 11, 24, 25, 27, 30, 31, 65, 33, 34, 35, 36, 65, 66, 67, 68, 78, 80, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95));
+        townHall.c = new ArrayList<>(List.of(5, 0, 2, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
+        townHall.queue = new ArrayList<>();
         this.reflectBuilding(reflector, townHall, null);
 
         final LogicData fountainData = LogicDataTables.getDataByName("Fountain", 1);
@@ -185,14 +189,14 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         final LogicData woodStorageData = LogicDataTables.getDataByName("WoodStorage", 1);
         Building woodStorage = new Building(3, woodStorageData, 0, 39, 39, 2, 2);
-        woodStorage.t = new int[] {3};
-        woodStorage.c = new int[] {2};
-        woodStorage.queue = new int[0];
+        woodStorage.t = new ArrayList<>(List.of(3));
+        woodStorage.c = new ArrayList<>(List.of(2));
+        woodStorage.queue = new ArrayList<>();
         this.reflectBuilding(reflector, woodStorage, null);
 
         final LogicData pumpkinFieldData = LogicDataTables.getDataByName("PumpkinField", 1);
         Building pumpkinField = new Building(4, pumpkinFieldData, 0, 38, 33, 4, 4);
-        pumpkinField.spawn_progress = new int[] {1};
+        pumpkinField.spawn_progress = new ArrayList<>(List.of(1));
         this.reflectBuilding(reflector, pumpkinField, null);
 
         final LogicData villageTraderData = LogicDataTables.getDataByName("VillageTrader", 1);
@@ -205,12 +209,12 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         final LogicData cartPositionNationData = LogicDataTables.getDataByName("CartPositionNation", 1);
         Building cartPositionNation = new Building(7, cartPositionNationData, 0, 53, 32, 4, 3);
-        cartPositionNation.sites = new int[] {0,1,2,3,4,5,6,7,8,9,10};
+        //cartPositionNation.sites = new ArrayList<>(List.of(0));
         this.reflectBuilding(reflector, cartPositionNation, null);
 
         final LogicData cartPositionChallengeData = LogicDataTables.getDataByName("CartPositionChallenge", 1);
         Building cartPositionChallenge = new Building(8, cartPositionChallengeData, 0, 49, 32, 2, 2);
-        cartPositionChallenge.sites = new int[] {0};
+        //cartPositionChallenge.sites = new ArrayList<>(List.of(0));
         this.reflectBuilding(reflector, cartPositionChallenge, null);
 
         final LogicData moonGateData = LogicDataTables.getDataByName("MoonGate", 1);
@@ -241,22 +245,22 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         final LogicData managedForestData = LogicDataTables.getDataByName("ManagedForest", 1);
         Building managedForest1 = new Building(15, managedForestData, 0, 27, 54, 5, 5);
-        managedForest1.spawn_progress = new int[] {1};
+        managedForest1.spawn_progress = new ArrayList<>(List.of(1));
         this.reflectBuilding(reflector, managedForest1, null);
 
         Building managedForest2 = new Building(16, managedForestData, 0, 12, 33, 5, 5);
-        managedForest2.spawn_progress = new int[] {1};
+        managedForest2.spawn_progress = new ArrayList<>(List.of(1));
         this.reflectBuilding(reflector, managedForest2, null);
 
         Building managedForest3 = new Building(17, managedForestData, 0, 36, 10, 5, 5);
-        managedForest3.spawn_progress = new int[] {1};
+        managedForest3.spawn_progress = new ArrayList<>(List.of(1));
         this.reflectBuilding(reflector, managedForest3, null);
-        reflector.reflectExitArray();
+        reflector.reflectExitArray();*/
 
-        reflector.reflectInt(11, "obstaclesNextId", 0);
-        reflector.reflectArray(11, "obstacles");
+        reflector.reflectInt(0, "obstaclesNextId", 0);
+        reflector.reflectArray(0, "obstacles");
 
-        final LogicData tradingAreaGroundData = LogicDataTables.getDataByName("TradingAreaGround", 5);
+        /*final LogicData tradingAreaGroundData = LogicDataTables.getDataByName("TradingAreaGround", 5);
         Obstacle tradingAreaGround = new Obstacle(0, tradingAreaGroundData, 0, 55, 36, 12, 4);
         this.reflectObstacle(reflector, tradingAreaGround);
 
@@ -292,15 +296,15 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         Obstacle largeClay1Ftue2 = new Obstacle(10, largeClay1Ftue1Data, 0, 44, 43, 2, 2);
         this.reflectObstacle(reflector, largeClay1Ftue2);
-        reflector.reflectExitArray();
+        reflector.reflectExitArray();*/
 
-        reflector.reflectInt(1, "workersNextId", 0);
-        reflector.reflectArray(1, "workers");
-        final LogicData workerData = LogicDataTables.getDataByName("carolina_worker_01", 31);
+        reflector.reflectInt(0, "workersNextId", 0);
+        reflector.reflectArray(0, "workers");
+        /*final LogicData workerData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         Worker worker1 = new Worker(0, workerData);
         worker1.hunger = 5000;
         this.reflectWorker(reflector, worker1);
-        reflector.reflectExitArray();
+        reflector.reflectExitArray();*/
 
         reflector.reflectInt(0, "itemsNextId", 0);
         reflector.reflectArray(0, "items");/* remember set 1
@@ -326,9 +330,9 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         reflector.reflectRandom(new LogicRandom(1 + (int) Math.floor(Math.random() * 10)), "goRandom");
 
-        reflector.reflectInt(1, "jobsNextId", 0);
-        reflector.reflectArray(1, "jobs");
-        reflector.reflectNextObject();
+        reflector.reflectInt(0, "jobsNextId", 0);
+        reflector.reflectArray(0, "jobs");
+        /*reflector.reflectNextObject();
         reflector.reflectInt(100100001, "id", -1);
         reflector.reflectInt(0, "state", 0);
         reflector.reflectInt(0, "next", 0);
@@ -363,11 +367,11 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectInt(-1, "tool_l", -1);
         reflector.reflectInt(-1, "slot", -1);
         reflector.reflectExitObject();
-        reflector.reflectExitArray();
+        reflector.reflectExitArray();*/
 
-        reflector.reflectInt(1, "sitesNextId", 0);
-        reflector.reflectArray(1, "sites");
-        reflector.reflectNextObject();
+        reflector.reflectInt(0, "sitesNextId", 0);
+        reflector.reflectArray(0, "sites");
+        /*reflector.reflectNextObject();
         reflector.reflectInt(0, "id", -1);
         //reflector.reflectReflectablePointerBase prof default: 0x20
         reflector.reflectInt(3200000, "prof", -1);
@@ -383,9 +387,9 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectInt(1, "owner", -1);
         //reflector.reflectReflectableReferenceBase "ownerC", -1);
         reflector.reflectInt(1, "ownerC", -1);
-        reflector.reflectReflectableReferenceArrayInternal(new int[0], "j", 1013);
-        reflector.reflectReflectableReferenceArrayInternal(new int[0], "w", 1003);
-        reflector.reflectReflectableReferenceArrayInternal(new int[0], "t", 1002);
+        reflector.reflectReflectableReferenceArrayInternal(new ArrayList<>(), new ArrayList<>(), "j", 1013);
+        reflector.reflectReflectableReferenceArrayInternal(new ArrayList<>(), new ArrayList<>(), "w", 1003);
+        reflector.reflectReflectableReferenceArrayInternal(new ArrayList<>(), new ArrayList<>(), "t", 1002);
         reflector.reflectInt(5, "maxw", 0);
         reflector.reflectInt(5, "maxr", 0);
         reflector.reflectInt(3, "prevr", 0);
@@ -393,7 +397,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectBool(false, "locked", false);
         reflector.reflectInt(-1, "qid", -1);
         reflector.reflectExitObject();
-        reflector.reflectExitArray();
+        reflector.reflectExitArray();*/
 
         // sub_33E848
         reflector.reflectArray(0, "instances");
@@ -437,8 +441,8 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         // mail manager
 
         reflector.reflectInt(0, "leave_reason", 0);
-        reflector.reflectIntArray(new int[0], "challenge_seen");
-        reflector.reflectIntArray(new int[0], "challenge_page_seen");
+        reflector.reflectIntArray(new ArrayList<>(), "challenge_seen");
+        reflector.reflectIntArray(new ArrayList<>(), "challenge_page_seen");
         reflector.reflectArray(0, "respawnCycles");
         reflector.reflectRandom(new LogicRandom(1 + (int) Math.floor(Math.random() * 10)), "respawnRandom");
         reflector.reflectRandom(new LogicRandom(1 + (int) Math.floor(Math.random() * 10)), "mapRandom");
@@ -494,9 +498,9 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectString("", "mn", "");
         reflector.reflectInt(0, "s", 0);
         reflector.reflectBool(false, "r", false);
-        reflector.reflectIntArray(new int[] {0, 1, 2, 3, 4}, "et");
+        reflector.reflectIntArray(new ArrayList<>(List.of(1, 2, 3, 4)), "et");
         reflector.reflectArray(0, "ed");
-        reflector.reflectIntArray(new int[0], "ev");
+        reflector.reflectIntArray(new ArrayList<>(), "ev");
         reflector.reflectExitObject();
 
         //sub_927EB4
@@ -595,7 +599,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         // TODO: sub_3D11B0
         // Array (a1 + 696) + 12
 
-        reflector.reflectIntArray(new int[1], "ftue_events");
+        reflector.reflectIntArray(new ArrayList<>(List.of(0)), "ftue_events");
         reflector.reflectInt(0, "valley_tasks", 0);
 
         // TODO: sub_BB2548
@@ -621,12 +625,12 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         reflector.reflectArray(0, "activeTransientEvents");
         reflector.reflectInt(0, "pendingChronosOfferId", 0);
         reflector.reflectObject("purchaseCounts");
-        reflector.reflectIntArray(new int[0], "ids");
-        reflector.reflectIntArray(new int[0], "values");
+        reflector.reflectIntArray(new ArrayList<>(), "ids");
+        reflector.reflectIntArray(new ArrayList<>(), "values");
         reflector.reflectExitObject();
         reflector.reflectObject("seenActiveEventIds");
-        reflector.reflectIntArray(new int[0], "ids");
-        reflector.reflectIntArray(new int[0], "values");
+        reflector.reflectIntArray(new ArrayList<>(), "ids");
+        reflector.reflectIntArray(new ArrayList<>(), "values");
         reflector.reflectExitObject();
         reflector.reflectExitObject();
         /* reflector.reflectObject("history");
@@ -659,19 +663,19 @@ public class OwnHomeDataMessage extends PiranhaMessage {
     }
 
     public class Building extends Base {
-        public int[] t = null;
-        public int[] c = null;
-        public int[] queue = null;
+        public ArrayList<Integer> t = null;
+        public ArrayList<Integer> c = null;
+        public ArrayList<Integer> queue = null;
 
-        public int[] m_workers = new int[0];
+        public ArrayList<Integer> m_workers = new ArrayList<>();
         public int state = 0;
-        public int[] sites = new int[0];
+        public ArrayList<Integer> sites = new ArrayList<>();
         public int orientation = 0;
         public int roofc = 0;
         public boolean stored = false;
 
         public long prod_ms = 0;
-        public int[] spawn_progress = null;
+        public ArrayList<Integer> spawn_progress = null;
 
         public Building(int id, LogicData data, int lvl, int x, int y, int lx, int ly) {
             super(id, data, lvl, x, y, lx, ly);
@@ -681,7 +685,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
     public void reflectBuilding(LogicJSONOutReflector reflector, Building data, Object stored) {
         reflector.reflectNextObject();
         reflector.reflectInt(data.id, "id", -1);
-        reflector.reflectReflectablePointerBase(data.data, "data");
+        reflector.reflectReflectablePointerBase(data.data, "data", 0);
         reflector.reflectInt(data.lvl, "lvl", 0);
         reflector.reflectInt(data.x, "x", 0);
         reflector.reflectInt(data.y, "y", 0);
@@ -697,15 +701,15 @@ public class OwnHomeDataMessage extends PiranhaMessage {
             reflector.reflectInt(1, "m_numBatchesProduced", 0);
             reflector.reflectInt(1, "m_maxBatchesProducable", 0);
         } else if (data.data.getInstanceId() == 2) {
-            reflector.reflectIntArray(new int[] {0}, "workers");
-            reflector.reflectIntArray(new int[0], "new_workers");
+            reflector.reflectIntArray(new ArrayList<>(List.of(0)), "workers");
+            reflector.reflectIntArray(new ArrayList<>(), "new_workers");
         } else if (data.data.getInstanceId() == 15) {
             // optional object in
             /*reflector.reflectObject("TaskP");
             reflector.reflectExitObject()*/
         } else if (data.data.getInstanceId() == 0 ||
                 data.data.getInstanceId() == 1) {
-            if (reflector.reflectArray(data.t.length, "t") != 0) { // item id
+            if (reflector.reflectArray(data.t.size(), "t") != 0) { // item id
                 for (int i : data.t) {
                     // LogicReflectable o = new LogicResource(i);
                     // reflector.reflectNextReflectablePointer(o, 3);
@@ -714,16 +718,16 @@ public class OwnHomeDataMessage extends PiranhaMessage {
                 reflector.reflectExitArray();
             }
             reflector.reflectIntArray(data.c, "c"); // count
-            reflector.reflectReflectableReferenceArrayInternal(data.queue, "queue", 1003);
+            reflector.reflectReflectableReferenceArrayInternal(data.queue, new ArrayList<>(), "queue", 1003);
         }
         if (stored != null) {
             reflector.reflectBool(false, "auto", false);
             reflector.reflectBool(true, "man", false); // TODO CHECL ME
             reflector.reflectArray(0, "t");
-            reflector.reflectIntArray(new int[0], "c");
-            reflector.reflectIntArray(new int[0], "n");
+            reflector.reflectIntArray(new ArrayList<>(), "c");
+            reflector.reflectIntArray(new ArrayList<>(), "n");
         }
-        reflector.reflectReflectableReferenceArrayInternal(data.m_workers, "m_workers", -1);
+        reflector.reflectReflectableReferenceArrayInternal(data.m_workers, new ArrayList<>(), "m_workers", -1);
         tempRef(reflector, 0,0 ,0);
         reflector.reflectInt(data.state, "state", 0);
         reflector.reflectIntArray(data.sites, "sites");
@@ -741,7 +745,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         public boolean harv_p = false;
         public int harv = 0;
         public int fade = 0;
-        public int[] harv_l = new int[0];
+        public ArrayList<Integer> harv_l = new ArrayList<>();
         public int qid = -1;
 
         public Obstacle(int id, LogicData data, int lvl, int x, int y, int lx, int ly) {
@@ -752,7 +756,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
     public void reflectObstacle(LogicJSONOutReflector reflector, Obstacle data) {
         reflector.reflectNextObject();
         reflector.reflectInt(data.id, "id", -1);
-        reflector.reflectReflectablePointerBase(data.data, "data");
+        reflector.reflectReflectablePointerBase(data.data, "data", -1);
         reflector.reflectInt(data.lvl, "lvl", 0);
         reflector.reflectInt(data.x, "x", 0);
         reflector.reflectInt(data.y, "y", 0);
@@ -791,8 +795,8 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         long visit = 0;
         int visitw = 0;
         boolean visitf = false;
-        int[] spclevel = new int[0];
-        int[] spcxp = new int[0];
+        ArrayList<Integer> spclevel = new ArrayList<>();
+        ArrayList<Integer> spcxp = new ArrayList<>();
         int cresn = 0;
         int skinv = 0;
         int qid = -1;
@@ -807,7 +811,7 @@ public class OwnHomeDataMessage extends PiranhaMessage {
     public void reflectWorker(LogicJSONOutReflector reflector, Worker data) {
         reflector.reflectNextObject();
         reflector.reflectInt(data.id, "id", -1);
-        reflector.reflectReflectablePointerBase(data.data, "data");
+        reflector.reflectReflectablePointerBase(data.data, "data", -1);
         reflector.reflectInt(0, "lvl", 0);
         reflector.reflectInt(0, "x", 0);
         reflector.reflectInt(0, "y", 0);
