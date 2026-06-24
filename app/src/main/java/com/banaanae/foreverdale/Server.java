@@ -70,7 +70,6 @@ public class Server {
     
     public void start(int port) throws IOException {
         ResourceManager.init();
-        LogicMessageFactory.loadMessages();
         
         server = new ServerSocket(port);
         System.out.println("Server started at " + server.getLocalSocketAddress());
