@@ -31,15 +31,15 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeInt(int intValue) {
-        super.writeInt(intValue);
+    public void writeInt(int value) {
+        super.writeInt(value);
 
         this.bitOffset = 0;
         this.ensureCapacity(4);
-        this.buffer[this.offset++] = (byte) (intValue >>> 24);
-        this.buffer[this.offset++] = (byte) (intValue >>> 16);
-        this.buffer[this.offset++] = (byte) (intValue >>> 8);
-        this.buffer[this.offset++] = (byte) (intValue);
+        this.buffer[this.offset++] = (byte) (value >>> 24);
+        this.buffer[this.offset++] = (byte) (value >>> 16);
+        this.buffer[this.offset++] = (byte) (value >>> 8);
+        this.buffer[this.offset++] = (byte) (value);
     }
 
     public int readIntLE() {
@@ -50,13 +50,13 @@ public class ByteStream extends ChecksumEncoder {
                 this.buffer[this.offset++] << 24);
     }
 
-    public void writeIntLE(int intValue) {
+    public void writeIntLE(int value) {
         this.bitOffset = 0;
         this.ensureCapacity(4);
-        this.buffer[this.offset++] = (byte) (intValue);
-        this.buffer[this.offset++] = (byte) (intValue >>> 8);
-        this.buffer[this.offset++] = (byte) (intValue >>> 16);
-        this.buffer[this.offset++] = (byte) (intValue >>> 24);
+        this.buffer[this.offset++] = (byte) (value);
+        this.buffer[this.offset++] = (byte) (value >>> 8);
+        this.buffer[this.offset++] = (byte) (value >>> 16);
+        this.buffer[this.offset++] = (byte) (value >>> 24);
     }
 
     public String readString() {
@@ -64,27 +64,26 @@ public class ByteStream extends ChecksumEncoder {
         final int stringLen = this.readInt();
 
         if (stringLen < 0) {
-            System.out.println(String.format("Negative String length encountered. (%d)", length));
+            System.out.printf("Negative String length encountered. (%d)%n", length);
             return "";
         } else if (stringLen > 900000) {
-            System.out.println(String.format("Too long String encountered, length %d, max %d.", length, 900000));
+            System.out.printf("Too long String encountered, length %d, max %d.%n", length, 900000);
             return "";
         } else {
-            String s = new String(this.buffer, offset, stringLen, StandardCharsets.UTF_8);
-            return s;
+            return new String(this.buffer, offset, stringLen, StandardCharsets.UTF_8);
         }
     }
 
     @Override
-    public void writeString(String stringValue) {
-        super.writeString(stringValue);
+    public void writeString(String value) {
+        super.writeString(value);
 
-        if (stringValue == null) {
+        if (value == null) {
             this.writeInt(-1);
             return;
         }
 
-        byte[] bytes = stringValue.getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
         if (bytes.length > 900_000) {
             Debugger.warning(String.format("ByteStream::writeString invalid string byte length %d", bytes.length));
             writeInt(-1);
@@ -128,17 +127,17 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeVInt(int vintValue) {
-        super.writeVInt(vintValue);
+    public void writeVInt(int value) {
+        super.writeVInt(value);
 
         ensureCapacity(4);
         this.bitOffset = 0;
-        int temp = (vintValue >> 25) & 0x40;
-        int flipped = vintValue ^ (vintValue >> 31);
+        int temp = (value >> 25) & 0x40;
+        int flipped = value ^ (value >> 31);
 
-        temp |= vintValue & 0x3F;
+        temp |= value & 0x3F;
 
-        vintValue >>= 6;
+        value >>= 6;
         flipped >>= 6;
 
         if (flipped == 0) {
@@ -148,18 +147,14 @@ public class ByteStream extends ChecksumEncoder {
 
         this.writeByte((byte) (temp | 0x80));
 
-        vintValue >>= 0;
-        while (true) {
+        value >>= 0;
+        do {
             int continuationBit = (flipped >> 7) != 0 ? 0x80 : 0;
-            this.writeByte((byte) ((vintValue & 0x7F) | continuationBit));
+            this.writeByte((byte) ((value & 0x7F) | continuationBit));
 
-            vintValue >>>= 7;
+            value >>>= 7;
             flipped >>>= 7;
-
-            if (flipped == 0) {
-                break;
-            }
-        }
+        } while (flipped != 0);
     }
 
     public boolean readBoolean() {
@@ -173,16 +168,16 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeBoolean(boolean booleanValue) {
-        super.writeBoolean(booleanValue);
+    public void writeBoolean(boolean value) {
+        super.writeBoolean(value);
 
         if (bitOffset == 0) {
             this.ensureCapacity(1);
             this.buffer[this.offset++] = 0;
         }
 
-        if (booleanValue) {
-            this.buffer[offset - 1] |= (1 << bitOffset);
+        if (value) {
+            this.buffer[offset - 1] |= (byte) (1 << bitOffset);
         }
 
         this.bitOffset = (bitOffset + 1) & 7;
@@ -211,7 +206,7 @@ public class ByteStream extends ChecksumEncoder {
     public void writeStringReference(String stringReferenceValue) {
         super.writeStringReference(stringReferenceValue);
 
-        if (stringReferenceValue == null) {
+        if (stringReferenceValue.isEmpty()) {
             writeInt(0);
             return;
         }
@@ -236,21 +231,21 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeLongLong(long longLongValue) {
-        super.writeLongLong(longLongValue);
+    public void writeLongLong(long value) {
+        super.writeLongLong(value);
 
         ensureCapacity(8);
-        this.writeInt((int) (longLongValue >>> 32));
-        this.writeInt((int) longLongValue);
+        this.writeInt((int) (value >>> 32));
+        this.writeInt((int) value);
     }
 
     public LogicLong readLong() {
         return new LogicLong(this.readInt(), this.readInt());
     }
 
-    public void writeLong(LogicLong logicLongValue) {
+    public void writeLong(LogicLong value) {
         ensureCapacity(8);
-        logicLongValue.encode(this);
+        value.encode(this);
     }
 
     public byte readByte() {
@@ -258,11 +253,11 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeByte(byte byteValue) {
-        super.writeByte(byteValue);
+    public void writeByte(byte value) {
+        super.writeByte(value);
         this.bitOffset = 0;
         this.ensureCapacity(1);
-        this.buffer[this.offset++] = byteValue;
+        this.buffer[this.offset++] = value;
     }
 
     public byte[] readBytes() {
@@ -277,21 +272,21 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeBytes(byte[] bytesValue, int length) {
-        super.writeBytes(bytesValue, length);
+    public void writeBytes(byte[] bytes, int length) {
+        super.writeBytes(bytes, length);
 
         ensureCapacity(length);
         this.writeInt(length);
-        this.writeBytesWithoutLength(bytesValue);
+        this.writeBytesWithoutLength(bytes);
         this.offset += length;
         // TODO: null value -1
     }
 
-    public void writeBytesWithoutLength(byte[] bytesValue) {
-        if (bytesValue == null) return;
-        ensureCapacity(bytesValue.length);
-        System.arraycopy(bytesValue, 0, this.buffer, this.offset, bytesValue.length);
-        this.offset += bytesValue.length;
+    public void writeBytesWithoutLength(byte[] bytes) {
+        if (bytes == null) return;
+        ensureCapacity(bytes.length);
+        System.arraycopy(bytes, 0, this.buffer, this.offset, bytes.length);
+        this.offset += bytes.length;
     }
 
     public int readInt8() {
@@ -300,10 +295,10 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeInt8(byte int8Value) {
+    public void writeInt8(byte value) {
         this.bitOffset = 0;
         this.ensureCapacity(1);
-        this.buffer[this.offset++] = (byte) (int8Value);
+        this.buffer[this.offset++] = value;
     }
 
     public int readInt16() {
@@ -313,11 +308,11 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeInt16(short int16Value) {
+    public void writeInt16(short value) {
         this.bitOffset = 0;
         this.ensureCapacity(2);
-        this.buffer[this.offset++] = (byte) (int16Value >>> 8);
-        this.buffer[this.offset++] = (byte) (int16Value);
+        this.buffer[this.offset++] = (byte) (value >>> 8);
+        this.buffer[this.offset++] = (byte) (value);
     }
 
     public int readInt24() {
@@ -328,12 +323,12 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeInt24(int int24Value) {
+    public void writeInt24(int value) {
         this.bitOffset = 0;
         this.ensureCapacity(3);
-        this.buffer[this.offset++] = (byte) (int24Value >>> 16);
-        this.buffer[this.offset++] = (byte) (int24Value >>> 8);
-        this.buffer[this.offset++] = (byte) (int24Value);
+        this.buffer[this.offset++] = (byte) (value >>> 16);
+        this.buffer[this.offset++] = (byte) (value >>> 8);
+        this.buffer[this.offset++] = (byte) (value);
     }
 
     public long readVLong() {
@@ -391,8 +386,8 @@ public class ByteStream extends ChecksumEncoder {
         return "";
     }
 
-    public void writeFilteredString(String filteredStringValue) {
-        System.out.println("TODO: wrtirFilteredString");
+    public void writeFilteredString(String value) {
+        System.out.println("TODO: writeFilteredString");
     }
 
     public String readFilteredStringReference() {
@@ -401,7 +396,7 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeFilteredStringReference(String filteredStringReferenceValue) {
+    public void writeFilteredStringReference(String value) {
         System.out.println("TODO: writeFilteredStringReference");
     }
 
