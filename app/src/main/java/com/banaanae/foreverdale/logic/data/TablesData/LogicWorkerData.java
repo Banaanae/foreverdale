@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.csv.CSVRow;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LogicWorkersData extends LogicData {
+public class LogicWorkerData extends LogicData {
     public String name;
     public String tid;
     public String infotid;
@@ -34,7 +34,7 @@ public class LogicWorkersData extends LogicData {
     public String toucheffect;
     public String offergroup;
     
-    public LogicWorkersData(CSVRow row, LogicDataTable table) {
+    public LogicWorkerData(CSVRow row, LogicDataTable table) {
         super(row, table);
     }
     

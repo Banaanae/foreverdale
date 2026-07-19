@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.csv.CSVRow;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LogicBuildingsData extends LogicData {
+public class LogicBuildingData extends LogicData {
     public String name;
     public String tid;
     public String tidunconstructed;
@@ -260,7 +260,7 @@ public class LogicBuildingsData extends LogicData {
     public String skinoffergroup;
     public String timeoffergroup;
 
-    public LogicBuildingsData(CSVRow row, LogicDataTable table) {
+    public LogicBuildingData(CSVRow row, LogicDataTable table) {
         super(row, table);
     }
 

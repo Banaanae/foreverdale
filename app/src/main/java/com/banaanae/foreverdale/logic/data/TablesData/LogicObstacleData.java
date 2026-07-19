@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.csv.CSVRow;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LogicObstaclesData extends LogicData {
+public class LogicObstacleData extends LogicData {
     public String name;
     public String tid;
     public String infotid;
@@ -77,7 +77,7 @@ public class LogicObstaclesData extends LogicData {
     public String toucheffect;
     public boolean deprecated;
     
-    public LogicObstaclesData(CSVRow row, LogicDataTable table) {
+    public LogicObstacleData(CSVRow row, LogicDataTable table) {
         super(row, table);
     }
     
