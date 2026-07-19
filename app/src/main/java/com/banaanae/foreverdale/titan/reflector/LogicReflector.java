@@ -3,15 +3,23 @@ package com.banaanae.foreverdale.titan.reflector;
 import com.banaanae.foreverdale.titan.Debugger;
 import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.LogicCompressedString;
+import com.banaanae.foreverdale.titan.LogicLong;
 import com.banaanae.foreverdale.titan.json.LogicJSONNode;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public abstract class LogicReflector {
     public static String SCHEMA_VERSION = "";
+    public static String DEFAULT_STRING = "";
+
+    public static HashMap<Integer, LogicReflectable> REFLECTABLE_ID_MAP = new HashMap<>(Map.of(
+
+    ));
 
     public abstract void destruct();
     
@@ -44,6 +52,7 @@ public abstract class LogicReflector {
     public abstract void reflectRandom(LogicRandom value, String objectName);
     public abstract ArrayList<Integer> reflectIntArray(ArrayList<Integer> arr, String objectName);
     public abstract ArrayList<Long> reflectLongArray(ArrayList<Long> arr, String objectName);
+    public abstract ArrayList<LogicLong> reflectLogicLongArray(ArrayList<LogicLong> arr, String objectName);
     public abstract byte[] reflectSimpleByteArray(byte[] values, int length, String objectName);
     public abstract int[] reflectSimpleIntArray(int[] values, int length, String objectName);
     public abstract long[] reflectSimpleLongArray(long[] values, int length, String objectName);

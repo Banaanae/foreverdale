@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.titan.reflector;
 
 import com.banaanae.foreverdale.titan.Debugger;
 import com.banaanae.foreverdale.titan.LogicCompressedString;
+import com.banaanae.foreverdale.titan.LogicLong;
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 import com.banaanae.foreverdale.titan.json.LogicJSONNode;
 import com.banaanae.foreverdale.titan.json.LogicJSONParser;
@@ -141,7 +142,15 @@ public class LogicRawInReflector extends LogicReflector {
         return arr;
     }
 
-    // TODO: LogicLong array
+    public ArrayList<LogicLong> reflectLogicLongArray(ArrayList<LogicLong> arr, String objectName) {
+        final int len = stream.readInt();
+
+        for (int i = 0; i < len; i++) {
+            arr.add(new LogicLong(stream.readLongLong()));
+        }
+
+        return arr;
+    }
 
     public byte[] reflectSimpleByteArray(byte[] values, int length, String objectName) {
         final ArrayList<Byte> result = new ArrayList<>();
@@ -174,7 +183,10 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public LogicReflectable reflectReflectablePointerBase(LogicReflectable data, String objectName, int reqType) {
-        System.out.println("TODO: reflectReflectablePointerBase");
+        final int type = stream.readVInt();
+        if (type == 0)
+            return null;
+
         return null;
     }
 

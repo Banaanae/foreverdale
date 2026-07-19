@@ -1,0 +1,62 @@
+package com.banaanae.foreverdale.logic.reflectable;
+
+import com.banaanae.foreverdale.logic.component.LogicComponent;
+import com.banaanae.foreverdale.logic.data.LogicData;
+import com.banaanae.foreverdale.titan.Debugger;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
+import com.banaanae.foreverdale.titan.reflector.LogicReflector;
+
+import java.util.HashMap;
+
+public abstract class LogicGameObject extends LogicReflectable {
+    LogicData data;
+    int globalId = 0;
+    HashMap<Integer, LogicComponent> components = new HashMap<>();
+
+    int x = 0;
+    int y = 0;
+    int lx = 0;
+    int ly = 0;
+
+    public LogicGameObject() {
+
+    }
+
+    public int getReflectableType() {
+        return getType();
+    }
+
+    public void reflect(LogicReflector reflector) {
+        reflector.reflectInt(this.x, "x", 0);
+        reflector.reflectInt(this.y, "y", 0);
+        reflector.reflectInt(this.lx, "lx", 0);
+        reflector.reflectInt(this.ly, "ly", 0);
+
+        components.forEach((id, component) -> {
+            if (component != null)
+                component.reflect(reflector);
+        });
+    }
+
+    @Override
+    public int getReflectableId() {
+        return globalId;
+    }
+
+    public void init(LogicData data) {
+        this.data = data;a
+    }
+
+    public abstract int getType();
+
+    public void addComponent(LogicComponent component) {
+        final int type = component.getComponentType();
+        if (components.containsKey(type)) {
+            Debugger.error("LogicGameObject::addComponent - Component is already added.");
+        } else {
+            // LogicGameObjectContext::getComponentManager
+            // we might? not need
+            components.put(type, component);
+        }
+    }
+}

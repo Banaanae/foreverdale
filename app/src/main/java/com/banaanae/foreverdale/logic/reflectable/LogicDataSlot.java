@@ -14,13 +14,13 @@ public class LogicDataSlot extends LogicReflectable {
     }
 
     @Override
-    public void reflect(LogicReflector reflector) {
-        //reflector.reflectReflectablePointerBase(d, "d");
-        reflector.reflectLong(c, "c", 0);
-    }
-    
-    @Override
-    public int getReflectableId() {
+    public int getReflectableType() {
         return 1001;
+    }
+
+    @Override
+    public void reflect(LogicReflector reflector) {
+        reflector.reflectReflectablePointerBase(d, "d", -1);
+        reflector.reflectLong(c, "c", 0);
     }
 }

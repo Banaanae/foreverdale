@@ -186,6 +186,21 @@ public class LogicJSONOutReflector extends LogicReflector {
         return arr;
     }
 
+    public ArrayList<LogicLong> reflectLogicLongArray(ArrayList<LogicLong> arr, String objectName) {
+        final int length = arr.size();
+
+        if (length >= 1) {
+            beginArray(objectName, length);
+            for (int i = 0; i != length; ++i) {
+                final LogicJSONNumber obj = new LogicJSONNumber(arr.get(i));
+                currentArray.add(obj);
+            }
+            endArray();
+        }
+
+        return arr;
+    }
+
     public byte[] reflectSimpleByteArray(byte[] values, int length, String objectName) {
         beginArray(objectName, length);
 

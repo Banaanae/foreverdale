@@ -7,7 +7,7 @@ import com.banaanae.foreverdale.titan.csv.CSVRow;
 public class LogicTechtreeNodeData extends LogicData {
     public String name;
     public int column;
-    public int row;
+    public int _row;
     public String parent;
     public int exp;
     public int dist;
@@ -22,7 +22,7 @@ public class LogicTechtreeNodeData extends LogicData {
         final int arrSize = row.getBiggestArraySize();
         this.name = this.getStringValue("Name");
         this.column = this.getIntValue("Column");
-        this.row = this.getIntValue("Row");
+        this._row = this.getIntValue("Row");
         this.parent = this.getStringValue("Parent");
         this.exp = this.getIntValue("Exp");
         this.dist = this.getIntValue("dist");

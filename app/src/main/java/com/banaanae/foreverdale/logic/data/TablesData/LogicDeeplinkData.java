@@ -9,7 +9,7 @@ import java.util.List;
 public class LogicDeeplinkData extends LogicData {
     public String name;
     public List<String> description = new ArrayList<>();
-    public boolean public;
+    public boolean _public;
     public List<String> parametertype = new ArrayList<>();
     public List<String> parametername = new ArrayList<>();
     public List<Boolean> parameteroptional = new ArrayList<>();
@@ -24,7 +24,7 @@ public class LogicDeeplinkData extends LogicData {
         super.createReferences();
         final int arrSize = row.getBiggestArraySize();
         this.name = this.getStringValue("Name");
-        this.public = this.getBoolValue("Public");
+        this._public = this.getBoolValue("Public");
         for (int i = 0; i < arrSize; i++) {
             this.description.add(this.getStringArrayValue("Description", i));
             this.parametertype.add(this.getStringArrayValue("ParameterType", i));
