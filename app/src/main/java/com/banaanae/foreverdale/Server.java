@@ -72,7 +72,7 @@ public class Server {
         ResourceManager.init();
         
         server = new ServerSocket(port);
-        System.out.println("Server started at " + server.getLocalSocketAddress());
+        System.out.println("[Server] Started at " + server.getLocalSocketAddress());
         
         while (!server.isClosed()) {
             Socket session = server.accept();

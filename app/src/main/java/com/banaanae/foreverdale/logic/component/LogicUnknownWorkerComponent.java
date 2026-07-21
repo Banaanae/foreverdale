@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LogicUnknownWorkerComponent extends LogicGameComponent {
-    HashMap<Integer, LogicReflectable> m_workers;
+    public HashMap<Integer, LogicReflectable> m_workers = new HashMap<>();
+
     public LogicUnknownWorkerComponent(LogicGameObject object) {
         super(object);
     }

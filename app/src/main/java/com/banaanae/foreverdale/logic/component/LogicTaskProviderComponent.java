@@ -9,19 +9,19 @@ import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicTaskProviderComponent extends LogicGameComponent {
-    LogicBoatData boat;
-    LogicChallengeData challenge;
-    LogicNationBuildingData building;
-    int blvl = 0;
+    public LogicBoatData boat;
+    public LogicChallengeData challenge;
+    public LogicNationBuildingData building;
+    public int blvl = 0;
     // open_t
     // qarr
-    LogicRandom random;
-    int qid = 1;
-    int batch = 0;
-    int compl = 0;
+    public LogicRandom random;
+    public int qid = 1;
+    public int batch = 0;
+    public int compl = 0;
     // TODO: sub_ACC7A8 takes (a1 + 120)
-    LogicTradePartnerData part;
-    boolean done = false;
+    public LogicTradePartnerData part;
+    public boolean done = false;
 
 
 

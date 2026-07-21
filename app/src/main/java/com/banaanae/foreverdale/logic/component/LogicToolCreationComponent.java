@@ -7,9 +7,9 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 public class LogicToolCreationComponent extends LogicGameComponent {
     int unk48 = 0;
 
-    LogicReflectable tool_data;
-    int level = 0;
-    long creation = 0;
+    public LogicReflectable tool_data;
+    public int level = 0;
+    public long creation = 0;
 
     public LogicToolCreationComponent(LogicGameObject object) {
         super(object);

@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 import java.util.ArrayList;
 
 public class LogicSpawnerComponent extends LogicGameComponent {
-    ArrayList<Integer> spawn_progress;
+    public ArrayList<Integer> spawn_progress;
 
     public LogicSpawnerComponent(LogicGameObject object) {
         super(object);

@@ -54,11 +54,11 @@ public class LogicEventEntryData extends LogicData {
     }
 
     public String getStringValue(String name) {
-        return (String) this.getValue(name, 0);
+        return this.getValue(name, 0);
     }
     
     public String getStringArrayValue(String name, int index) {
-        return (String) this.getValue(name, index);
+        return this.getValue(name, index);
     }
 
     public boolean getBoolValue(String name) {

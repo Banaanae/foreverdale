@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 public class LogicTaskFulfillingComponent extends LogicGameComponent {
     int unk32 = 0;
 
-    boolean resu = false;
+    public boolean resu = false;
 
     public LogicTaskFulfillingComponent(LogicGameObject object) {
         super(object);

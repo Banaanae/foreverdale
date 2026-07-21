@@ -63,9 +63,9 @@ public class LogicDataTable {
             case LogicData.LogicDataType.OBSTACLES:
                 data = new LogicObstacleData(row, this);
                 break;
-            //case LogicData.LogicDataType.CARTS:
-            //    data = new LogicCartData(row, this);
-            //    break;
+            case LogicData.LogicDataType.CARTS:
+                data = new LogicCartData(row, this);
+                break;
             case LogicData.LogicDataType.EXPERIENCE_LEVELS:
                 data = new LogicExperienceLevelData(row, this);
                 break;
@@ -195,9 +195,9 @@ public class LogicDataTable {
             case LogicData.LogicDataType.RESOURCE_RECIPES:
                 data = new LogicResourceRecipeData(row, this);
                 break;
-            //case LogicData.LogicDataType.VILLAGE_STARTING_LAYOUT:
-            //    data = new LogicVillageStartingLayoutData(row, this);
-            //    break;
+            case LogicData.LogicDataType.VILLAGE_STARTING_LAYOUT:
+                data = new LogicVillageStartingLayoutItem(row, this);
+                break;
             case LogicData.LogicDataType.BUILDING_TASKS:
                 data = new LogicBuildingTaskData(row, this);
                 break;

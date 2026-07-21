@@ -1,7 +1,11 @@
 package com.banaanae.foreverdale.logic.reflectable;
 
+import com.banaanae.foreverdale.logic.component.LogicTaskFulfillingComponent;
+import com.banaanae.foreverdale.logic.component.LogicTaskProviderComponent;
+import com.banaanae.foreverdale.logic.component.LogicUnknownWorkerComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
+import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingSkinData;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -9,12 +13,12 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 import java.util.ArrayList;
 
 public class LogicBuilding extends LogicGameObjectData {
-    int state = 0;
-    ArrayList<Integer> sites;
-    int orientation = 0;
-    int roofc = 0;
-    boolean stored = false;
-    LogicReflectable skin;
+    public int state = 0;
+    public ArrayList<Integer> sites = new ArrayList<>();
+    public int orientation = 0;
+    public int roofc = 0;
+    public boolean stored = false;
+    public LogicBuildingSkinData skin;
 
     public LogicBuilding() {
         super();
@@ -33,7 +37,24 @@ public class LogicBuilding extends LogicGameObjectData {
     @Override
     public void init(LogicData data) {
         super.init(data);
+        LogicBuildingData bData = (LogicBuildingData) data;
 
+        // Unknown 1
+
+        if (bData.villageTaskFulfiller) {
+            LogicTaskFulfillingComponent c = new LogicTaskFulfillingComponent(this);
+            addComponent(c);
+        }
+
+        if (bData.villageTaskProvider) {
+            LogicTaskProviderComponent c = new LogicTaskProviderComponent(this);
+            addComponent(c);
+        }
+
+        // More here
+
+        LogicUnknownWorkerComponent c = new LogicUnknownWorkerComponent(this);
+        addComponent(c);
     }
 
     public int getType() {

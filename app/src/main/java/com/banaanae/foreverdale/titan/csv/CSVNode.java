@@ -49,7 +49,6 @@ public class CSVNode {
                 final List<String> values = this.parseLine(lines[i]);
 
                 if (!values.isEmpty()) {
-                    System.out.println(i);
                     if (values.getFirst() != null && !values.getFirst().isEmpty())
                         this.table.createRow();
 
@@ -78,7 +77,7 @@ public class CSVNode {
                 } else {
                     inQuote = true;
                 }
-            } else if (currentChar == ',') {
+            } else if (currentChar == ',' && !inQuote) {
                 fields.add(readField.toString());
                 readField = new StringBuilder();
             } else {

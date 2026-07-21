@@ -379,6 +379,9 @@ public class LogicJSONOutReflector extends LogicReflector {
     }
     
     public void reflectReflectableReferenceBase(LogicReflectableReferenceBase value, String objectName, int reqType) {
+        if (value == null)
+            return;
+
         final int id = value.getId();
         checkReflectableIdRequiredType(id, reqType);
         

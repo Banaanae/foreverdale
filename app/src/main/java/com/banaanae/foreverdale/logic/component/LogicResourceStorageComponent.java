@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LogicResourceStorageComponent extends LogicGameComponent {
-    HashMap<LogicResourceData, Integer> storedResources = new HashMap<>();
-    HashMap<Integer, LogicReflectable> queue;
+    public HashMap<LogicResourceData, Integer> storedResources = new HashMap<>();
+    public HashMap<Integer, LogicReflectable> queue = new HashMap<>();
 
     public LogicResourceStorageComponent(LogicGameObject object) {
         super(object);

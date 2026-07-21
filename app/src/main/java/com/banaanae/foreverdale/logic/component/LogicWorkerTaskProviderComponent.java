@@ -9,10 +9,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LogicWorkerTaskProviderComponent extends LogicGameComponent {
-    HashMap<Integer, LogicReflectable> slot;
-    ArrayList<Integer> slot_t;
-    ArrayList<Integer> slot_p;
-    ArrayList<LogicLong> slot_c;
+    public HashMap<Integer, LogicReflectable> slot;
+    public ArrayList<Integer> slot_t;
+    public ArrayList<Integer> slot_p;
+    public ArrayList<LogicLong> slot_c;
 
     public LogicWorkerTaskProviderComponent(LogicGameObject object) {
         super(object);

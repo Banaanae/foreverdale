@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LogicResidenceComponent extends LogicGameComponent {
-    HashMap<Integer, LogicWorker> workers;
-    ArrayList<Integer> new_workers;
+    public HashMap<Integer, LogicWorker> workers;
+    public ArrayList<Integer> new_workers;
 
     public LogicResidenceComponent(LogicGameObject object) {
         super(object);

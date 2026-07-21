@@ -6,12 +6,11 @@ import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicGameObjectContainer extends LogicReflectableContainerBase {
-    Object a2;
     LogicGameObjectManager objMan;
     String containerName;
 
-    public LogicGameObjectContainer(Object a2, LogicGameObjectManager objMan, String containerName) {
-        super(a2, containerName);
+    public LogicGameObjectContainer(int type, LogicGameObjectManager objMan, String containerName) {
+        super(type, containerName);
         this.objMan = objMan;
     }
 

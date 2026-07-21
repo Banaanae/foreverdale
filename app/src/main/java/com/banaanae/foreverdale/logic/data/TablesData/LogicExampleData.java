@@ -34,7 +34,7 @@ public class LogicExampleData extends LogicData {
     }
 
     public String getStringValue(String name) {
-        return (String) this.getValue(name, 0);
+        return this.getValue(name, 0);
     }
 
     public int getIntValue(String name) {
@@ -46,7 +46,7 @@ public class LogicExampleData extends LogicData {
     }
     
     public String getStringArrayValue(String name, int index) {
-        return (String) this.getValue(name, index);
+        return this.getValue(name, index);
     }
     
     public int getIntArrayValue(String name, int index) {

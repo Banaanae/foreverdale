@@ -9,14 +9,14 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 import java.util.HashMap;
 
 public abstract class LogicGameObject extends LogicReflectable {
-    LogicData data;
-    int globalId = 0;
-    HashMap<Integer, LogicComponent> components = new HashMap<>();
+    public LogicData data;
+    public int globalId = 0;
+    public HashMap<Integer, LogicComponent> components = new HashMap<>();
 
-    int x = 0;
-    int y = 0;
-    int lx = 0;
-    int ly = 0;
+    public int x = 0;
+    public int y = 0;
+    public int lx = 0;
+    public int ly = 0;
 
     public LogicGameObject() {
 
@@ -44,7 +44,8 @@ public abstract class LogicGameObject extends LogicReflectable {
     }
 
     public void init(LogicData data) {
-        this.data = data;a
+        this.data = data;
+        this.globalId = data.getGlobalId();
     }
 
     public abstract int getType();

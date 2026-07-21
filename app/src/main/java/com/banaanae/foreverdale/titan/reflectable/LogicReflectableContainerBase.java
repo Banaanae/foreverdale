@@ -5,13 +5,15 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 import java.util.ArrayList;
 
 public class LogicReflectableContainerBase {
+    int type = 0;
     String containerName;
     String nextIdName;
     int nextId = 0;
 
-    public ArrayList<LogicReflectable> reflectables;
+    public ArrayList<LogicReflectable> reflectables = new ArrayList<>();
 
-    public LogicReflectableContainerBase(Object a2, String containerName) {
+    public LogicReflectableContainerBase(int type, String containerName) {
+        this.type = type;
         this.containerName = containerName;
         nextIdName = containerName + "NextId";
     }
@@ -35,14 +37,24 @@ public class LogicReflectableContainerBase {
 
                 reflector.reflectExitObject();
             }
+
+            reflector.reflectExitArray();
         }
     }
 
     public LogicReflectable createItem(LogicReflectable item, LogicReflector reflector) {
-
+        return null; // TODO
     }
 
     public LogicReflectable existingItem(LogicReflectable item, LogicReflector reflector) {
+        return null;
+    }
 
+    public void add(LogicReflectable reflectable, int id) {
+
+    }
+
+    public void add(LogicReflectable reflectable) {
+        reflectables.add(reflectable);
     }
 }

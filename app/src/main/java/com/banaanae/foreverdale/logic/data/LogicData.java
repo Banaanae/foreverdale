@@ -162,11 +162,11 @@ public class LogicData extends LogicReflectable {
         return this.row.getClampedIntegerValueAt(columnName, index);
     }
 
-    public Object getValue(String columnName, int index) {
+    public String getValue(String columnName, int index) {
         return this.row.getValue(columnName, index);
     }
 
-    public Object getClampedValue(String columnName, int index) {
+    public String getClampedValue(String columnName, int index) {
         return this.row.getClampedValueAt(columnName, index);
     }
 

@@ -4,10 +4,10 @@ import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicResourceProductionComponent extends LogicGameComponent {
-    long prod_ms = 0;
-    int auto_n = 0;
-    int m_numBatchesProduced = 0;
-    int m_maxBatchesProducable = 0;
+    public long prod_ms = 0;
+    public int auto_n = 0;
+    public int m_numBatchesProduced = 0;
+    public int m_maxBatchesProducable = 0;
 
     public LogicResourceProductionComponent(LogicGameObject object) {
         super(object);

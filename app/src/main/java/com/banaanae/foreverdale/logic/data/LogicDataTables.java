@@ -10,8 +10,6 @@ import java.util.List;
 import java.util.Map;
 
 public class LogicDataTables {
-    public static final int TABLE_COUNT = 3;
-
     private static final Map<Integer, LogicDataTable> tables = new HashMap<>();
 
     public static void initDataTables(CSVNode node, int index) {
