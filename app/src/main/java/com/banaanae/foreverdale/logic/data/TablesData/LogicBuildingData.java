@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.data.TablesData;
 
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTable;
+import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.csv.CSVRow;
 import java.util.ArrayList;
 import java.util.List;
@@ -522,6 +523,11 @@ public class LogicBuildingData extends LogicData {
             this.touchEffect.add(this.getStringArrayValue("TouchEffect", i));
             this.valleyLodScale.add(this.getIntArrayValue("ValleyLODScale", i));
         }
+    }
+
+    public boolean isStorage() {
+        int id = GlobalID.getInstanceId(getGlobalId());
+        return id == 0 || id == 1;
     }
 
     public String getStringValue(String name) {

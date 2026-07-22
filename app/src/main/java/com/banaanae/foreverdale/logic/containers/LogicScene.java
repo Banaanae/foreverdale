@@ -1,11 +1,14 @@
 package com.banaanae.foreverdale.logic.containers;
 
+import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;
 import com.banaanae.foreverdale.logic.reflectable.LogicBuilding;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectManager;
+import com.banaanae.foreverdale.logic.reflectable.LogicObstacle;
+import com.banaanae.foreverdale.logic.reflectable.LogicWorker;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
@@ -25,11 +28,12 @@ public class LogicScene {
     }
 
     public void initDefaultObjects() {
+        int TILE_SIZE = LogicGameDefines.TILE_SIZE;
+
         LogicBuilding townhall = new LogicBuilding();
         LogicData townhallData = LogicDataTables.getDataByName("Town Hall", 1);
         townhall.init(townhallData);
-        // TODO:
-        townhall.addComponent(new LogicResourceStorageComponent(townhall));
+        townhall.setPositionXY(33 * TILE_SIZE, 33 * TILE_SIZE);
         LogicResourceStorageComponent rsc = (LogicResourceStorageComponent) townhall.components.get(1);
         rsc.storedResources.putAll(Map.of(
                 (LogicResourceData) LogicDataTables.getDataByName("Food", 3), 5,
@@ -37,217 +41,187 @@ public class LogicScene {
         ));
         objMan.addGameObject(townhall, -1);
 
-        /*final LogicData fountainData = LogicDataTables.getDataByName("Fountain", 1);
-        Building fountain = new Building(1, fountainData, 0, 40, 23, 3, 3);
-        fountain.state = 1;
-        fountain.prod_ms = 14400000;
-        objMan.addGameObject(fountain, -1);
-
-        final LogicData houseData = LogicDataTables.getDataByName("House", 1);
-        Building house = new Building(2, houseData, 0, 38, 29, 2, 2);
-        objMan.addGameObject(house, -1);
-
-        final LogicData woodStorageData = LogicDataTables.getDataByName("WoodStorage", 1);
-        Building woodStorage = new Building(3, woodStorageData, 0, 39, 39, 2, 2);
-        woodStorage.t = new ArrayList<>(List.of(3));
-        woodStorage.c = new ArrayList<>(List.of(2));
-        woodStorage.queue = new ArrayList<>();
-        objMan.addGameObject(woodStorage, -1);
-
-        final LogicData pumpkinFieldData = LogicDataTables.getDataByName("PumpkinField", 1);
-        Building pumpkinField = new Building(4, pumpkinFieldData, 0, 38, 33, 4, 4);
-        pumpkinField.spawn_progress = new ArrayList<>(List.of(1));
-        objMan.addGameObject(pumpkinField, -1);
-
-        final LogicData villageTraderData = LogicDataTables.getDataByName("VillageTrader", 1);
-        Building villageTrader = new Building(5, villageTraderData, 0, 52, 38, 2, 2);
-        objMan.addGameObject(villageTrader, -1);
-
-        final LogicData cartPositionVillageData = LogicDataTables.getDataByName("CartPositionVillage", 1);
-        Building cartPositionVillage = new Building(6, cartPositionVillageData, 0, 58, 39, 2, 2);
-        objMan.addGameObject(cartPositionVillage, -1);
-
-        final LogicData cartPositionNationData = LogicDataTables.getDataByName("CartPositionNation", 1);
-        Building cartPositionNation = new Building(7, cartPositionNationData, 0, 53, 32, 4, 3);
-        //cartPositionNation.sites = new ArrayList<>(List.of(0));
-        objMan.addGameObject(cartPositionNation, -1);
-
-        final LogicData cartPositionChallengeData = LogicDataTables.getDataByName("CartPositionChallenge", 1);
-        Building cartPositionChallenge = new Building(8, cartPositionChallengeData, 0, 49, 32, 2, 2);
-        //cartPositionChallenge.sites = new ArrayList<>(List.of(0));
-        objMan.addGameObject(cartPositionChallenge, -1);
-
-        final LogicData moonGateData = LogicDataTables.getDataByName("MoonGate", 1);
-        Building moonGate = new Building(9, moonGateData, 0, 64, 36, 2, 2);
-        objMan.addGameObject(moonGate, -1);
-
-        final LogicData cartPositionConstructionData = LogicDataTables.getDataByName("CartPositionConstruction", 1);
-        Building cartPositionConstruction = new Building(10, cartPositionConstructionData, 0, 59, 32, 4, 3);
-        objMan.addGameObject(cartPositionConstruction, -1);
-
-        final LogicData clayPitData = LogicDataTables.getDataByName("ClayPit", 1);
-        Building clayPit1 = new Building(11, clayPitData, 0, 41, 48, 4, 4);
-        clayPit1.prod_ms = 14400000;
-        objMan.addGameObject(clayPit1, -1);
-
-        final LogicData stoneMineData = LogicDataTables.getDataByName("StoneMine", 1);
-        Building stoneMine1 = new Building(12, stoneMineData, 0, 50, 15, 4, 4);
-        stoneMine1.prod_ms = 14400000;
-        objMan.addGameObject(stoneMine1, -1);
-
-        Building stoneMine2 = new Building(13, stoneMineData, 0, 12, 54, 4, 4);
-        stoneMine2.prod_ms = 14400000;
-        objMan.addGameObject(stoneMine2, -1);
-
-        Building clayPit2 = new Building(14, clayPitData, 0, 17, 16, 4, 4);
-        clayPit2.prod_ms = 14400000;
-        objMan.addGameObject(clayPit2, -1);
-
-        final LogicData managedForestData = LogicDataTables.getDataByName("ManagedForest", 1);
-        Building managedForest1 = new Building(15, managedForestData, 0, 27, 54, 5, 5);
-        managedForest1.spawn_progress = new ArrayList<>(List.of(1));
-        objMan.addGameObject(managedForest1, -1);
-
-        Building managedForest2 = new Building(16, managedForestData, 0, 12, 33, 5, 5);
-        managedForest2.spawn_progress = new ArrayList<>(List.of(1));
-        objMan.addGameObject(managedForest2, -1);
-
-        Building managedForest3 = new Building(17, managedForestData, 0, 36, 10, 5, 5);
-        managedForest3.spawn_progress = new ArrayList<>(List.of(1));
-        objMan.addGameObject(managedForest3, -1);
-
-        //reflector.reflectInt(0, "buildingsNextId", 0);
-        //reflector.reflectArray(0, "buildings");
-
-        /*final LogicData townHallData = LogicDataTables.getDataByName("Town Hall", 1);
-        Building townHall = new Building(0, townHallData, 0, 33, 33, 4, 4);
-        townHall.t = new ArrayList<>(List.of(0, 26, 22, 1, 20, 23, 7, 8, 11, 24, 25, 27, 30, 31, 65, 33, 34, 35, 36, 65, 66, 67, 68, 78, 80, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95));
-        townHall.c = new ArrayList<>(List.of(5, 0, 2, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
-        townHall.queue = new ArrayList<>();
-        objMan.addGameObject(townHall, -1);
-
         final LogicData fountainData = LogicDataTables.getDataByName("Fountain", 1);
-        Building fountain = new Building(1, fountainData, 0, 40, 23, 3, 3);
+        LogicBuilding fountain = new LogicBuilding();
+        fountain.init(fountainData);
+        fountain.setPositionXY(40 * TILE_SIZE, 23 * TILE_SIZE);
         fountain.state = 1;
-        fountain.prod_ms = 14400000;
+        //fountain.prod_ms = 14400000;
         objMan.addGameObject(fountain, -1);
 
         final LogicData houseData = LogicDataTables.getDataByName("House", 1);
-        Building house = new Building(2, houseData, 0, 38, 29, 2, 2);
+        LogicBuilding house = new LogicBuilding();
+        house.init(houseData);
+        house.setPositionXY(38 * TILE_SIZE, 29 * TILE_SIZE);
         objMan.addGameObject(house, -1);
 
         final LogicData woodStorageData = LogicDataTables.getDataByName("WoodStorage", 1);
-        Building woodStorage = new Building(3, woodStorageData, 0, 39, 39, 2, 2);
-        woodStorage.t = new ArrayList<>(List.of(3));
-        woodStorage.c = new ArrayList<>(List.of(2));
-        woodStorage.queue = new ArrayList<>();
+        LogicBuilding woodStorage = new LogicBuilding();
+        woodStorage.init(woodStorageData);
+        woodStorage.setPositionXY(39 * TILE_SIZE, 39 * TILE_SIZE);
+        LogicResourceStorageComponent rsc2 = (LogicResourceStorageComponent) woodStorage.components.get(1);
+        rsc2.storedResources.put((LogicResourceData) LogicDataTables.getDataByName("Wood", 3), 2);
         objMan.addGameObject(woodStorage, -1);
 
         final LogicData pumpkinFieldData = LogicDataTables.getDataByName("PumpkinField", 1);
-        Building pumpkinField = new Building(4, pumpkinFieldData, 0, 38, 33, 4, 4);
-        pumpkinField.spawn_progress = new ArrayList<>(List.of(1));
+        LogicBuilding pumpkinField = new LogicBuilding();
+        pumpkinField.init(pumpkinFieldData);
+        pumpkinField.setPositionXY(38 * TILE_SIZE, 33 * TILE_SIZE);
+        //pumpkinField.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(pumpkinField, -1);
 
         final LogicData villageTraderData = LogicDataTables.getDataByName("VillageTrader", 1);
-        Building villageTrader = new Building(5, villageTraderData, 0, 52, 38, 2, 2);
+        LogicBuilding villageTrader = new LogicBuilding();
+        villageTrader.init(villageTraderData);
+        villageTrader.setPositionXY(52 * TILE_SIZE, 38 * TILE_SIZE);
         objMan.addGameObject(villageTrader, -1);
 
         final LogicData cartPositionVillageData = LogicDataTables.getDataByName("CartPositionVillage", 1);
-        Building cartPositionVillage = new Building(6, cartPositionVillageData, 0, 58, 39, 2, 2);
+        LogicBuilding cartPositionVillage = new LogicBuilding();
+        cartPositionVillage.init(cartPositionVillageData);
+        cartPositionVillage.setPositionXY(58 * TILE_SIZE, 39 * TILE_SIZE);
         objMan.addGameObject(cartPositionVillage, -1);
 
         final LogicData cartPositionNationData = LogicDataTables.getDataByName("CartPositionNation", 1);
-        Building cartPositionNation = new Building(7, cartPositionNationData, 0, 53, 32, 4, 3);
+        LogicBuilding cartPositionNation = new LogicBuilding();
+        cartPositionNation.init(cartPositionNationData);
+        cartPositionNation.setPositionXY(53 * TILE_SIZE, 32 * TILE_SIZE);
         //cartPositionNation.sites = new ArrayList<>(List.of(0));
         objMan.addGameObject(cartPositionNation, -1);
 
         final LogicData cartPositionChallengeData = LogicDataTables.getDataByName("CartPositionChallenge", 1);
-        Building cartPositionChallenge = new Building(8, cartPositionChallengeData, 0, 49, 32, 2, 2);
+        LogicBuilding cartPositionChallenge = new LogicBuilding();
+        cartPositionChallenge.init(cartPositionChallengeData);
+        cartPositionChallenge.setPositionXY(49 * TILE_SIZE, 32 * TILE_SIZE);
         //cartPositionChallenge.sites = new ArrayList<>(List.of(0));
         objMan.addGameObject(cartPositionChallenge, -1);
 
         final LogicData moonGateData = LogicDataTables.getDataByName("MoonGate", 1);
-        Building moonGate = new Building(9, moonGateData, 0, 64, 36, 2, 2);
+        LogicBuilding moonGate = new LogicBuilding();
+        moonGate.init(moonGateData);
+        moonGate.setPositionXY(64 * TILE_SIZE, 36 * TILE_SIZE);
         objMan.addGameObject(moonGate, -1);
 
         final LogicData cartPositionConstructionData = LogicDataTables.getDataByName("CartPositionConstruction", 1);
-        Building cartPositionConstruction = new Building(10, cartPositionConstructionData, 0, 59, 32, 4, 3);
+        LogicBuilding cartPositionConstruction = new LogicBuilding();
+        cartPositionConstruction.init(cartPositionConstructionData);
+        cartPositionConstruction.setPositionXY(59 * TILE_SIZE, 32 * TILE_SIZE);
         objMan.addGameObject(cartPositionConstruction, -1);
 
         final LogicData clayPitData = LogicDataTables.getDataByName("ClayPit", 1);
-        Building clayPit1 = new Building(11, clayPitData, 0, 41, 48, 4, 4);
-        clayPit1.prod_ms = 14400000;
+        LogicBuilding clayPit1 = new LogicBuilding();
+        clayPit1.init(clayPitData);
+        clayPit1.setPositionXY(41 * TILE_SIZE, 48 * TILE_SIZE);
+        //clayPit1.prod_ms = 14400000;
         objMan.addGameObject(clayPit1, -1);
 
         final LogicData stoneMineData = LogicDataTables.getDataByName("StoneMine", 1);
-        Building stoneMine1 = new Building(12, stoneMineData, 0, 50, 15, 4, 4);
-        stoneMine1.prod_ms = 14400000;
+        LogicBuilding stoneMine1 = new LogicBuilding();
+        stoneMine1.init(stoneMineData);
+        stoneMine1.setPositionXY(50 * TILE_SIZE, 15 * TILE_SIZE);
+        //stoneMine1.prod_ms = 14400000;
         objMan.addGameObject(stoneMine1, -1);
 
-        Building stoneMine2 = new Building(13, stoneMineData, 0, 12, 54, 4, 4);
-        stoneMine2.prod_ms = 14400000;
+        LogicBuilding stoneMine2 = new LogicBuilding();
+        stoneMine2.init(stoneMineData);
+        stoneMine2.setPositionXY(12 * TILE_SIZE, 54 * TILE_SIZE);
+        //stoneMine2.prod_ms = 14400000;
         objMan.addGameObject(stoneMine2, -1);
 
-        Building clayPit2 = new Building(14, clayPitData, 0, 17, 16, 4, 4);
-        clayPit2.prod_ms = 14400000;
+        LogicBuilding clayPit2 = new LogicBuilding();
+        clayPit2.init(clayPitData);
+        clayPit2.setPositionXY(17 * TILE_SIZE, 16 * TILE_SIZE);
+        //clayPit2.prod_ms = 14400000;
         objMan.addGameObject(clayPit2, -1);
 
         final LogicData managedForestData = LogicDataTables.getDataByName("ManagedForest", 1);
-        Building managedForest1 = new Building(15, managedForestData, 0, 27, 54, 5, 5);
-        managedForest1.spawn_progress = new ArrayList<>(List.of(1));
+        LogicBuilding managedForest1 = new LogicBuilding();
+        managedForest1.init(managedForestData);
+        managedForest1.setPositionXY(27 * TILE_SIZE, 54 * TILE_SIZE);
+        //managedForest1.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest1, -1);
 
-        Building managedForest2 = new Building(16, managedForestData, 0, 12, 33, 5, 5);
-        managedForest2.spawn_progress = new ArrayList<>(List.of(1));
+        LogicBuilding managedForest2 = new LogicBuilding();
+        managedForest2.init(managedForestData);
+        managedForest2.setPositionXY(12 * TILE_SIZE, 33 * TILE_SIZE);
+        //managedForest2.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest2, -1);
 
-        Building managedForest3 = new Building(17, managedForestData, 0, 36, 10, 5, 5);
-        managedForest3.spawn_progress = new ArrayList<>(List.of(1));
+        LogicBuilding managedForest3 = new LogicBuilding();
+        managedForest3.init(managedForestData);
+        managedForest3.setPositionXY(36 * TILE_SIZE, 10 * TILE_SIZE);
+        //managedForest3.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest3, -1);
-        reflector.reflectExitArray();
+        
+        // townHall.t = new ArrayList<>(List.of(0, 26, 22, 1, 20, 23, 7, 8, 11, 24, 25, 27, 30, 31, 65, 33, 34, 35, 36, 65, 66, 67, 68, 78, 80, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95));
+        // townHall.c = new ArrayList<>(List.of(5, 0, 2, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
+        
 
-        reflector.reflectInt(0, "obstaclesNextId", 0);
-        reflector.reflectArray(0, "obstacles");
-
-        /*final LogicData tradingAreaGroundData = LogicDataTables.getDataByName("TradingAreaGround", 5);
-        Obstacle tradingAreaGround = new Obstacle(0, tradingAreaGroundData, 0, 55, 36, 12, 4);
-        this.reflectObstacle(reflector, tradingAreaGround);
+        final LogicData tradingAreaGroundData = LogicDataTables.getDataByName("TradingAreaGround", 5);
+        LogicObstacle tradingAreaGround = new LogicObstacle();
+        tradingAreaGround.init(tradingAreaGroundData);
+        tradingAreaGround.setPositionXY(55 * TILE_SIZE, 36 * TILE_SIZE);
+        objMan.addGameObject(tradingAreaGround, -1);
 
         final LogicData mushroomsFtueData = LogicDataTables.getDataByName("Mushrooms_ftue", 5);
-        Obstacle mushroomsFtue1 = new Obstacle(1, mushroomsFtueData, 0, 48, 27, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue1);
+        LogicObstacle mushroomsFtue1 = new LogicObstacle();
+        mushroomsFtue1.init(mushroomsFtueData);
+        mushroomsFtue1.setPositionXY(48 * TILE_SIZE, 27 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue1, -1);
 
-        Obstacle mushroomsFtue2 = new Obstacle(2, mushroomsFtueData, 0, 46, 26, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue2);
+        LogicObstacle mushroomsFtue2 = new LogicObstacle();
+        mushroomsFtue2.init(mushroomsFtueData);
+        mushroomsFtue2.setPositionXY(46 * TILE_SIZE, 26 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue2, -1);
 
-        Obstacle mushroomsFtue3 = new Obstacle(3, mushroomsFtueData, 0, 47, 26, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue3);
+        LogicObstacle mushroomsFtue3 = new LogicObstacle();
+        mushroomsFtue3.init(mushroomsFtueData);
+        mushroomsFtue3.setPositionXY(47 * TILE_SIZE, 26 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue3, -1);
 
-        Obstacle mushroomsFtue4 = new Obstacle(4, mushroomsFtueData, 0, 47, 39, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue4);
+        LogicObstacle mushroomsFtue4 = new LogicObstacle();
+        mushroomsFtue4.init(mushroomsFtueData);
+        mushroomsFtue4.setPositionXY(47 * TILE_SIZE, 39 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue4, -1);
 
-        Obstacle mushroomsFtue5 = new Obstacle(5, mushroomsFtueData, 0, 46, 42, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue5);
+        LogicObstacle mushroomsFtue5 = new LogicObstacle();
+        mushroomsFtue5.init(mushroomsFtueData);
+        mushroomsFtue5.setPositionXY(46 * TILE_SIZE, 42 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue5, -1);
 
-        Obstacle mushroomsFtue6 = new Obstacle(6, mushroomsFtueData, 0, 46, 40, 1, 1);
-        this.reflectObstacle(reflector, mushroomsFtue6);
+        LogicObstacle mushroomsFtue6 = new LogicObstacle();
+        mushroomsFtue6.init(mushroomsFtueData);
+        mushroomsFtue6.setPositionXY(46 * TILE_SIZE, 40 * TILE_SIZE);
+        objMan.addGameObject(mushroomsFtue6, -1);
 
         final LogicData berryClumpFtueData = LogicDataTables.getDataByName("BerryClump_ftue", 5);
-        Obstacle berryClumpFtue1 = new Obstacle(7, berryClumpFtueData, 0, 45, 38, 2, 2);
-        this.reflectObstacle(reflector, berryClumpFtue1);
+        LogicObstacle berryClumpFtue1 = new LogicObstacle();
+        berryClumpFtue1.init(berryClumpFtueData);
+        berryClumpFtue1.setPositionXY(45 * TILE_SIZE, 38 * TILE_SIZE);
+        objMan.addGameObject(berryClumpFtue1, -1);
 
-        Obstacle berryClumpFtue2 = new Obstacle(8, berryClumpFtueData, 0, 47, 41, 2, 2);
-        this.reflectObstacle(reflector, berryClumpFtue2);
+        LogicObstacle berryClumpFtue2 = new LogicObstacle();
+        berryClumpFtue2.init(berryClumpFtueData);
+        berryClumpFtue2.setPositionXY(47 * TILE_SIZE, 41 * TILE_SIZE);
+        objMan.addGameObject(berryClumpFtue2, -1);
 
         final LogicData largeClay1Ftue1Data = LogicDataTables.getDataByName("LargeClay1_ftue1", 5);
-        Obstacle largeClay1Ftue1 = new Obstacle(9, largeClay1Ftue1Data, 0, 41, 44, 2, 2);
-        this.reflectObstacle(reflector, largeClay1Ftue1);
+        LogicObstacle largeClay1Ftue1 = new LogicObstacle();
+        largeClay1Ftue1.init(largeClay1Ftue1Data);
+        largeClay1Ftue1.setPositionXY(41 * TILE_SIZE, 44 * TILE_SIZE);
+        objMan.addGameObject(largeClay1Ftue1, -1);
 
-        Obstacle largeClay1Ftue2 = new Obstacle(10, largeClay1Ftue1Data, 0, 44, 43, 2, 2);
-        this.reflectObstacle(reflector, largeClay1Ftue2);
-        reflector.reflectExitArray();
+        LogicObstacle largeClay1Ftue2 = new LogicObstacle();
+        largeClay1Ftue2.init(largeClay1Ftue1Data);
+        largeClay1Ftue2.setPositionXY(44 * TILE_SIZE, 43 * TILE_SIZE);
+        objMan.addGameObject(largeClay1Ftue2, -1);
 
-        reflector.reflectInt(0, "workersNextId", 0);
+        LogicWorker carolina = new LogicWorker();
+        LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
+        carolina.init(wData);
+        objMan.addGameObject(carolina, -1);
+
+        /*reflector.reflectInt(0, "workersNextId", 0);
         reflector.reflectArray(0, "workers");
         LogicData workerData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         Worker worker1 = new Worker(0, workerData);

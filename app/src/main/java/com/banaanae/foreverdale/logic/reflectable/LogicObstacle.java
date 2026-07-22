@@ -11,7 +11,7 @@ public class LogicObstacle extends LogicGameObjectData {
     boolean harv_p = false;
     int harv = 0;
     int fade = 0;
-    ArrayList<Integer> harv_l;
+    ArrayList<Integer> harv_l = new ArrayList<>();
     int qid = 0;
 
     public LogicObstacle() {

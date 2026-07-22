@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LogicResources {
+    static LogicGameDataTables dataTables = new LogicGameDataTables();
     public static List<LogicDataTableResource> createDataTableResourcesArray() {
         final List<LogicDataTableResource> DataTables = new ArrayList<>();
 
@@ -102,11 +103,11 @@ public class LogicResources {
     public static void load(List<LogicDataTableResource> resources, int id, CSVNode node) {
         final LogicDataTableResource resource = resources.get(id);
         switch (resource.getTableType()) {
-            case 0 -> LogicDataTables.initDataTables(node, resource.getTableIndex());
+            case 0 -> dataTables.initDataTable(node, resource.getTableIndex());
             case 3 -> { /* StringTable */ }
             default -> Debugger.error("LogicResources::Invalid resource type");
         }
         if (resources.size() - 1 == id)
-            LogicDataTables.createReferences();
+            dataTables.createReferences();
     }
 }

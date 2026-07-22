@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.logic.reflectable;
 
+import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.titan.Debugger;
@@ -15,8 +16,6 @@ public abstract class LogicGameObject extends LogicReflectable {
 
     public int x = 0;
     public int y = 0;
-    public int lx = 0;
-    public int ly = 0;
 
     public LogicGameObject() {
 
@@ -29,8 +28,8 @@ public abstract class LogicGameObject extends LogicReflectable {
     public void reflect(LogicReflector reflector) {
         reflector.reflectInt(this.x, "x", 0);
         reflector.reflectInt(this.y, "y", 0);
-        reflector.reflectInt(this.lx, "lx", 0);
-        reflector.reflectInt(this.ly, "ly", 0);
+        reflector.reflectInt(this.x % LogicGameDefines.TILE_SIZE, "lx", 0);
+        reflector.reflectInt(this.y % LogicGameDefines.TILE_SIZE, "ly", 0);
 
         components.forEach((id, component) -> {
             if (component != null)
@@ -46,6 +45,15 @@ public abstract class LogicGameObject extends LogicReflectable {
     public void init(LogicData data) {
         this.data = data;
         this.globalId = data.getGlobalId();
+    }
+
+    public boolean setPositionXY(int x, int y) {
+        if (this.x == x && this.y == y)
+            return false;
+
+        this.x = x;
+        this.y = y;
+        return true;
     }
 
     public abstract int getType();

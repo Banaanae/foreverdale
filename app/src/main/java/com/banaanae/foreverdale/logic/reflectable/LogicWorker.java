@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.logic.reflectable;
 
+import com.banaanae.foreverdale.logic.data.TablesData.*;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -11,8 +12,8 @@ public class LogicWorker extends LogicGameObjectData {
     String customName = LogicReflector.DEFAULT_STRING;
     int xp = 0;
     boolean lvl_claim = false;
-    LogicReflectable prof;
-    LogicReflectable prof_a;
+    LogicProfessionData prof;
+    LogicProfessionData prof_a;
     long join = 0;
     int hunger = 0;
     int hunger_max = 10000;
@@ -33,13 +34,13 @@ public class LogicWorker extends LogicGameObjectData {
     int visitw = 0;
     boolean visitf = false;
     LogicReflectable cdata;
-    ArrayList<Integer> spclevel;
-    ArrayList<Integer> spcxp;
-    LogicReflectable cspc;
-    LogicReflectable cres;
+    ArrayList<Integer> spclevel = new ArrayList<>();
+    ArrayList<Integer> spcxp = new ArrayList<>();
+    LogicSpecialtyData cspc;
+    LogicResourceData cres;
     int cresn = 0;
-    LogicReflectable skin;
-    LogicReflectable skin2;
+    LogicCharacterGfxModData skin;
+    LogicCharacterSkinData skin2;
     int skinv = 0;
     int qid = -1;
     int hire = 0;

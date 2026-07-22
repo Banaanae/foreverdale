@@ -1,33 +1,35 @@
 package com.banaanae.foreverdale.logic.data;
 
 import com.banaanae.foreverdale.titan.Debugger;
+import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.csv.CSVNode;
 import com.banaanae.foreverdale.titan.csv.CSVTable;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-public class LogicDataTables {
+public abstract class LogicDataTables {
     private static final Map<Integer, LogicDataTable> tables = new HashMap<>();
 
-    public static void initDataTables(CSVNode node, int index) {
+    public LogicDataTables() {
+    }
+
+    public void initDataTable(CSVNode node, int id) {
         final CSVTable table = node.getTable();
 
         if (table == null)
             Debugger.error("Unable to find table from", node.getFileName());
 
-        if (LogicDataTables.tables.containsKey(index)) {
-            LogicDataTables.tables.get(index).setTable(table);
+        if (LogicDataTables.tables.containsKey(id)) {
+            LogicDataTables.tables.get(id).setTable(table);
         } else {
             // TODO: globals
 
-            LogicDataTables.tables.put(index, new LogicDataTable(table, index));
+            LogicDataTables.tables.put(id, createTable(node, id));
         }
     }
 
-    public static void createReferences() {
+    public void createReferences() {
         for (int i = 0; i < tables.size(); i++) {
             if (LogicDataTables.tables.get(i) != null)
                 LogicDataTables.tables.get(i).createReferences();
@@ -46,7 +48,12 @@ public class LogicDataTables {
         return null;
     }
 
-    public static LogicDataTable getTable(int tableIdx) {
+    public LogicDataTable createTable(CSVNode node, int id) {
+        final CSVTable table = node.getTable();
+        return new LogicDataTable(table, id);
+    }
+
+    public LogicDataTable getTable(int tableIdx) {
         return tables.get(tableIdx);
     }
 }

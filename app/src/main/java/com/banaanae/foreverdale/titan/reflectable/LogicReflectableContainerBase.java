@@ -19,7 +19,7 @@ public class LogicReflectableContainerBase {
     }
 
     public void reflect(LogicReflector reflector) {
-        reflector.reflectInt(nextId, nextIdName, 0);
+        reflector.reflectInt(reflectables.size(), nextIdName, 0);
 
         if (reflector.reflectArray(reflectables.size(), containerName) > 0) {
             for (int i = 0; i < reflectables.size(); i++) {
