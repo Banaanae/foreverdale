@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.titan.reflectable;
 
+import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.ArrayList;
@@ -26,7 +27,7 @@ public class LogicReflectableContainerBase {
                 LogicReflectable reflectable = reflectables.get(i);
 
                 reflector.reflectNextObject();
-                int id = reflector.reflectInt(i, "id", -1);
+                int id = reflector.reflectInt(GlobalID.createGlobalId(type, i), "id", -1);
                 if (id == -1) {
                     createItem(reflectable, reflector);
                 } else {

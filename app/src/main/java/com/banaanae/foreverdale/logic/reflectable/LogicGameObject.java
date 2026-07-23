@@ -26,8 +26,8 @@ public abstract class LogicGameObject extends LogicReflectable {
     }
 
     public void reflect(LogicReflector reflector) {
-        reflector.reflectInt(this.x, "x", 0);
-        reflector.reflectInt(this.y, "y", 0);
+        reflector.reflectInt(this.x / LogicGameDefines.TILE_SIZE, "x", 0);
+        reflector.reflectInt(this.y / LogicGameDefines.TILE_SIZE, "y", 0);
         reflector.reflectInt(this.x % LogicGameDefines.TILE_SIZE, "lx", 0);
         reflector.reflectInt(this.y % LogicGameDefines.TILE_SIZE, "ly", 0);
 

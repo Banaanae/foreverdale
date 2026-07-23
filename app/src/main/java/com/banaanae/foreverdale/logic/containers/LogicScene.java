@@ -5,11 +5,9 @@ import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;
-import com.banaanae.foreverdale.logic.reflectable.LogicBuilding;
-import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectManager;
-import com.banaanae.foreverdale.logic.reflectable.LogicObstacle;
-import com.banaanae.foreverdale.logic.reflectable.LogicWorker;
+import com.banaanae.foreverdale.logic.reflectable.*;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.Map;
@@ -25,6 +23,10 @@ public class LogicScene {
 
     public void reflect(LogicReflector reflector) {
         objMan.reflect(reflector);
+        LogicReflectableContainerBase a = new LogicReflectableContainerBase(1014, "sites");
+        a.reflect(reflector);
+        LogicReflectableContainerBase b = new LogicReflectableContainerBase(1013, "jobs");
+        b.reflect(reflector);
     }
 
     public void initDefaultObjects() {
@@ -220,6 +222,24 @@ public class LogicScene {
         LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         carolina.init(wData);
         objMan.addGameObject(carolina, -1);
+
+        LogicCart cart1 = new LogicCart();
+        LogicData c1Data = LogicDataTables.getDataByName("VillageTraderCart", 6);
+        cart1.init(c1Data);
+        cart1.setPositionXY(58 * TILE_SIZE, 39 * TILE_SIZE);
+        objMan.addGameObject(cart1, -1);
+
+        LogicCart cart2 = new LogicCart();
+        LogicData c2Data = LogicDataTables.getDataByName("BoatCart", 6);
+        cart2.init(c2Data);
+        cart2.setPositionXY(53 * TILE_SIZE, 32 * TILE_SIZE);
+        objMan.addGameObject(cart2, -1);
+
+        LogicCart cart3 = new LogicCart();
+        LogicData c3Data = LogicDataTables.getDataByName("ChallengeCart", 6);
+        cart3.init(c3Data);
+        cart3.setPositionXY(49 * TILE_SIZE, 32 * TILE_SIZE);
+        objMan.addGameObject(cart3, -1);
 
         /*reflector.reflectInt(0, "workersNextId", 0);
         reflector.reflectArray(0, "workers");
