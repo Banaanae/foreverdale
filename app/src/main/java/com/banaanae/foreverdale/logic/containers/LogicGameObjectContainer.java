@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.logic.containers;
 
+import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectManager;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
@@ -16,11 +17,11 @@ public class LogicGameObjectContainer extends LogicReflectableContainerBase {
 
     @Override
     public LogicReflectable createItem(LogicReflectable item, LogicReflector reflector) {
-        return reflector.reflectReflectablePointerBase(item, "data", -1);
+        return reflector.reflectReflectablePointerBase(((LogicGameObject) item).getData(), "data", -1);
     }
 
     @Override
     public LogicReflectable existingItem(LogicReflectable item, LogicReflector reflector) {
-        return reflector.reflectReflectablePointerBase(item, "data", -1);
+        return reflector.reflectReflectablePointerBase(((LogicGameObject) item).getData(), "data", -1);
     }
 }

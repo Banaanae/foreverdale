@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.reflectable;
 
 import com.banaanae.foreverdale.logic.containers.LogicGameObjectContainer;
 import com.banaanae.foreverdale.logic.containers.LogicGameObjectFactory;
+import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -46,6 +47,7 @@ public class LogicGameObjectManager {
         int type = obj.getType();
         LogicReflectableContainerBase container = gameObjectContainers.get(type);
         if (id == -1) {
+            obj.setReflectableId(GlobalID.createGlobalId(type, container.reflectables.size()));
             container.add(obj);
         } else {
             container.add(obj, id);

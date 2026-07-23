@@ -6,10 +6,10 @@ import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicResource extends LogicGameObjectData {
-    LogicReflectableReferenceBase carrier;
-    int count = 0;
-    boolean done = false;
-    int dt = 0;
+    public LogicReflectableReferenceBase carrier;
+    public int count = 0;
+    public boolean done = false;
+    public int dt = 0;
 
     public LogicResource() {
         super();

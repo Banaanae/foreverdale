@@ -8,6 +8,7 @@ import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;
 import com.banaanae.foreverdale.logic.reflectable.*;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.Map;
@@ -24,8 +25,12 @@ public class LogicScene {
     public void reflect(LogicReflector reflector) {
         objMan.reflect(reflector);
         LogicReflectableContainerBase a = new LogicReflectableContainerBase(1014, "sites");
+        // LogicSite s = new LogicSite();
+        // a.add(s);
         a.reflect(reflector);
         LogicReflectableContainerBase b = new LogicReflectableContainerBase(1013, "jobs");
+        // LogicJob j = new LogicJob();
+        // b.add(j);
         b.reflect(reflector);
     }
 
@@ -218,28 +223,56 @@ public class LogicScene {
         largeClay1Ftue2.setPositionXY(44 * TILE_SIZE, 43 * TILE_SIZE);
         objMan.addGameObject(largeClay1Ftue2, -1);
 
+        // ==========
+
         LogicWorker carolina = new LogicWorker();
         LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         carolina.init(wData);
         objMan.addGameObject(carolina, -1);
 
+        // ==============
+
+        LogicResource diamonds = new LogicResource();
+        diamonds.init(LogicDataTables.getDataByName("Diamonds", 3));
+        diamonds.count = 5;
+        objMan.addGameObject(diamonds, -1);
+
+        // ========
+
+        /*LogicChallenge challenge = new LogicChallenge();
+        challenge.init(LogicDataTables.getDataByName("Challenge001_ValleyFeast", LogicData.LogicDataType.CHALLENGES));
+        objMan.addGameObject(challenge, -1);*/
+
+        // ======
+
+        /*LogicBoat boat = new LogicBoat();
+        boat.init(LogicDataTables.getDataByName("Boat_Normal_GlimmeringDales_01", LogicData.LogicDataType.BOATS));
+        objMan.addGameObject(boat, -1);*/
+
+        // =======
+
         LogicCart cart1 = new LogicCart();
-        LogicData c1Data = LogicDataTables.getDataByName("VillageTraderCart", 6);
+        LogicData c1Data = LogicDataTables.getDataByName("VillageTraderCart", LogicData.LogicDataType.CARTS);
         cart1.init(c1Data);
         cart1.setPositionXY(58 * TILE_SIZE, 39 * TILE_SIZE);
+        cart1.attachedToBuilding = new LogicReflectableReferenceBase(cartPositionVillage);
         objMan.addGameObject(cart1, -1);
 
         LogicCart cart2 = new LogicCart();
         LogicData c2Data = LogicDataTables.getDataByName("BoatCart", 6);
         cart2.init(c2Data);
         cart2.setPositionXY(53 * TILE_SIZE, 32 * TILE_SIZE);
+        cart2.attachedToBuilding = new LogicReflectableReferenceBase(cartPositionNation);
         objMan.addGameObject(cart2, -1);
 
         LogicCart cart3 = new LogicCart();
         LogicData c3Data = LogicDataTables.getDataByName("ChallengeCart", 6);
         cart3.init(c3Data);
         cart3.setPositionXY(49 * TILE_SIZE, 32 * TILE_SIZE);
+        cart3.attachedToBuilding = new LogicReflectableReferenceBase(cartPositionChallenge);
         objMan.addGameObject(cart3, -1);
+
+
 
         /*reflector.reflectInt(0, "workersNextId", 0);
         reflector.reflectArray(0, "workers");

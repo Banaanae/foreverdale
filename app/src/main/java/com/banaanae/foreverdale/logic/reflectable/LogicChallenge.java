@@ -9,18 +9,18 @@ import java.util.ArrayList;
 public class LogicChallenge extends LogicGameObjectData {
     boolean unk200 = false;
 
-    String attachedToBuilding = "";
-    LogicReflectable loc;
-    int stage = 0;
-    LogicReflectableReferenceBase site;
-    int state = 0;
-    boolean prize = false;
-    boolean won = false;
-    int potent = 0;
-    int points = 0;
-    int secur = 0;
-    int claims = 0;
-    ArrayList<Long> reviewed;
+    public String attachedToBuilding = "";
+    public LogicReflectable loc;
+    public int stage = 0;
+    public LogicReflectableReferenceBase site;
+    public int state = 0;
+    public boolean prize = false;
+    public boolean won = false;
+    public int potent = 0;
+    public int points = 0;
+    public int secur = 0;
+    public int claims = 0;
+    public ArrayList<Long> reviewed = new ArrayList<>();
 
     public LogicChallenge() {
         super();

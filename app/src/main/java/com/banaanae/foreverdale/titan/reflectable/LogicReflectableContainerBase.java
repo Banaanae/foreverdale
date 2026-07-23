@@ -27,7 +27,7 @@ public class LogicReflectableContainerBase {
                 LogicReflectable reflectable = reflectables.get(i);
 
                 reflector.reflectNextObject();
-                int id = reflector.reflectInt(GlobalID.createGlobalId(type, i), "id", -1);
+                int id = reflector.reflectInt(reflectable.getReflectableId(), "id", -1);
                 if (id == -1) {
                     createItem(reflectable, reflector);
                 } else {
@@ -52,7 +52,7 @@ public class LogicReflectableContainerBase {
     }
 
     public void add(LogicReflectable reflectable, int id) {
-
+        // TODO
     }
 
     public void add(LogicReflectable reflectable) {

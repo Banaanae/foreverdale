@@ -24,7 +24,6 @@ public abstract class LogicReflector {
     public abstract void destruct();
     
     public void checkReflectableIdRequiredType(int id, int reqType) {
-        System.out.println(GlobalID.getClassId(id) + " " + id + " " + reqType);
         if (GlobalID.getClassId(id) != reqType && reqType != -1)
             Debugger.error("checkReflectableIdRequiredType: required type mismatch");
     }

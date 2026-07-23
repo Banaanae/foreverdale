@@ -3,10 +3,10 @@ package com.banaanae.foreverdale.logic.reflectable;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 
 public class LogicBoat extends LogicGameObjectData {
-    String attachedToBuilding = "";
-    long leaveTicks = 0;
-    long arriveTicks = 0;
-    long summo = 0;
+    public String attachedToBuilding = "";
+    public long leaveTicks = 0;
+    public long arriveTicks = 0;
+    public long summo = 0;
 
     public LogicBoat() {
         super();

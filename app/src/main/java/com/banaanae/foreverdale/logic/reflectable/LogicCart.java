@@ -4,9 +4,9 @@ import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicCart extends LogicGameObjectData {
-    LogicReflectableReferenceBase attachedToBuilding;
-    long m_createTick = 0;
-    long m_completeTick = 0;
+    public LogicReflectableReferenceBase attachedToBuilding;
+    public long m_createTick = 0;
+    public long m_completeTick = 0;
 
     public LogicCart() {
         super();

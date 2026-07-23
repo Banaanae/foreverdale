@@ -4,6 +4,7 @@ import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.titan.Debugger;
+import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
@@ -11,7 +12,7 @@ import java.util.HashMap;
 
 public abstract class LogicGameObject extends LogicReflectable {
     public LogicData data;
-    public int globalId = 0;
+    public int id = 0;
     public HashMap<Integer, LogicComponent> components = new HashMap<>();
 
     public int x = 0;
@@ -39,12 +40,16 @@ public abstract class LogicGameObject extends LogicReflectable {
 
     @Override
     public int getReflectableId() {
-        return globalId;
+        return id;
+    }
+
+    @Override
+    public void setReflectableId(int newId) {
+        this.id = newId;
     }
 
     public void init(LogicData data) {
         this.data = data;
-        this.globalId = data.getGlobalId();
     }
 
     public boolean setPositionXY(int x, int y) {
@@ -54,6 +59,10 @@ public abstract class LogicGameObject extends LogicReflectable {
         this.x = x;
         this.y = y;
         return true;
+    }
+
+    public LogicData getData() {
+        return data;
     }
 
     public abstract int getType();
