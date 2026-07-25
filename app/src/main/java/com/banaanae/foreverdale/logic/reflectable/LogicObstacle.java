@@ -5,14 +5,14 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 import java.util.ArrayList;
 
 public class LogicObstacle extends LogicGameObjectData {
-    long clear_t = 0;
-    long timer_g = 0;
+    long clear_t = -2;
+    long timer_g = -2;
     int grow_t = 0;
     boolean harv_p = false;
     int harv = 0;
     int fade = 0;
     ArrayList<Integer> harv_l = new ArrayList<>();
-    int qid = 0;
+    int qid = -1;
 
     public LogicObstacle() {
         super();

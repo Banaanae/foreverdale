@@ -21,11 +21,10 @@ public class LogicReflectableContainerBase {
 
     public void reflect(LogicReflector reflector) {
         reflector.reflectInt(reflectables.size(), nextIdName, 0);
+        // reflector.reflectInt(GlobalID.createGlobalId(type, reflectables.size()), nextIdName, 0);
 
         if (reflector.reflectArray(reflectables.size(), containerName) > 0) {
-            for (int i = 0; i < reflectables.size(); i++) {
-                LogicReflectable reflectable = reflectables.get(i);
-
+            for (LogicReflectable reflectable : reflectables) {
                 reflector.reflectNextObject();
                 int id = reflector.reflectInt(reflectable.getReflectableId(), "id", -1);
                 if (id == -1) {
@@ -52,7 +51,7 @@ public class LogicReflectableContainerBase {
     }
 
     public void add(LogicReflectable reflectable, int id) {
-        // TODO
+        reflectables.add(id, reflectable);
     }
 
     public void add(LogicReflectable reflectable) {
