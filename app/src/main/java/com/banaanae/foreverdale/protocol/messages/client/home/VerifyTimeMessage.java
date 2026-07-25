@@ -4,7 +4,7 @@ import com.banaanae.foreverdale.Server.Client;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.protocol.messages.server.home.VerifyTimeResponseMessage;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
-import com.banaanae.foreverdale.titan.xTimer;
+import com.banaanae.foreverdale.titan.time.xTimer;
 
 public class VerifyTimeMessage extends PiranhaMessage {
     long clientTime;

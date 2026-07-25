@@ -7,10 +7,8 @@ import com.banaanae.foreverdale.titan.LogicCompressedString;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
 import com.banaanae.foreverdale.titan.reflector.LogicRawInReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
-import com.banaanae.foreverdale.titan.xTimer;
 
 import java.util.Arrays;
-import java.util.logging.Logger;
 
 public class EndClientTurnMessage extends PiranhaMessage {
     LogicCompressedString string = null;
