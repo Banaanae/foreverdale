@@ -122,4 +122,84 @@ public class LogicJSONObject extends LogicJSONNode {
     public int getType() {
         return 2;
     }
+
+    public LogicJSONArray getJSONArray(String objName) {
+        if (keyCount <= 0)
+            return null;
+
+        for (int i = 0; i < keyCount; i++) {
+            if (names.get(i).equals(objName)) {
+                LogicJSONNode obj = keys[i];
+                if (obj.getType() == 1)
+                    return (LogicJSONArray) obj;
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    public LogicJSONObject getJSONObject(String objName) {
+        if (keyCount <= 0)
+            return null;
+
+        for (int i = 0; i < keyCount; i++) {
+            if (names.get(i).equals(objName)) {
+                LogicJSONNode obj = keys[i];
+                if (obj.getType() == 2)
+                    return (LogicJSONObject) obj;
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    public LogicJSONNumber getJSONNumber(String objName) {
+        if (keyCount <= 0)
+            return null;
+
+        for (int i = 0; i < keyCount; i++) {
+            if (names.get(i).equals(objName)) {
+                LogicJSONNode obj = keys[i];
+                if (obj.getType() == 3)
+                    return (LogicJSONNumber) obj;
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    public LogicJSONString getJSONString(String objName) {
+        if (keyCount <= 0)
+            return null;
+
+        for (int i = 0; i < keyCount; i++) {
+            if (names.get(i).equals(objName)) {
+                LogicJSONNode obj = keys[i];
+                if (obj.getType() == 4)
+                    return (LogicJSONString) obj;
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    public LogicJSONBoolean getJSONBoolean(String objName) {
+        if (keyCount <= 0)
+            return null;
+
+        for (int i = 0; i < keyCount; i++) {
+            if (names.get(i).equals(objName)) {
+                LogicJSONNode obj = keys[i];
+                if (obj.getType() == 5)
+                    return (LogicJSONBoolean) obj;
+                return null;
+            }
+        }
+
+        return null;
+    }
 }

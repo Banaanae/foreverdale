@@ -22,4 +22,8 @@ public class LogicJSONBoolean extends LogicJSONNode {
     public int getType() {
         return 5;
     }
+
+    public boolean isTrue() {
+        return value;
+    }
 }
