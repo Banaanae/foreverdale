@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.reflectable;
 
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
+import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicDataSlot extends LogicReflectable {
     LogicReflectable d;
@@ -11,15 +12,15 @@ public class LogicDataSlot extends LogicReflectable {
         this.d = d;
         this.c = c;
     }
-    
+
     @Override
-    public void reflect(LogicJSONOutReflector reflector) {
-        //reflector.reflectReflectablePointerBase(d, "d");
-        reflector.reflectLong(c, "c", 0);
-    }
-    
-    @Override
-    public int getReflectableId() {
+    public int getReflectableType() {
         return 1001;
+    }
+
+    @Override
+    public void reflect(LogicReflector reflector) {
+        reflector.reflectReflectablePointerBase(d, "d", -1);
+        reflector.reflectLong(c, "c", 0);
     }
 }

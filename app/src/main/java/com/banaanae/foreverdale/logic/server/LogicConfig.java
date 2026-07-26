@@ -30,7 +30,7 @@ public class LogicConfig {
         }
         public static final class Pepper {
             public static final String CLIENT_SECRET_KEY = "";
-            public static final String SERVER_PUBLIC_KEY = "";
+            public static final String SERVER_PUBLIC_KEY = "eee5b8e6e9dd3cb02a0795b5aa7f403ddb7574c5644d9a5b09848bf9fd121054";
         }
     }
 }

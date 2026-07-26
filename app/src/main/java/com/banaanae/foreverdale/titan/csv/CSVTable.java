@@ -140,11 +140,11 @@ public class CSVTable {
         return 0;
     }
 
-    public Object getValue(String name, int index) {
+    public String getValue(String name, int index) {
         return this.getValueAt(this.getColumnIndexByName(name), index);
     }
 
-    public Object getValueAt(int columnIndex, int index) {
+    public String getValueAt(int columnIndex, int index) {
         if (columnIndex != -1) {
             return this.columnList.get(columnIndex).getStringValue(index);
         }
