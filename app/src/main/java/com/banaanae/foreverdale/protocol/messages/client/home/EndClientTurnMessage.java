@@ -1,6 +1,7 @@
 package com.banaanae.foreverdale.protocol.messages.client.home;
 
 import com.banaanae.foreverdale.Server;
+import com.banaanae.foreverdale.logic.command.LogicCommandManager;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.protocol.messages.server.home.VerifyTimeResponseMessage;
 import com.banaanae.foreverdale.titan.LogicCompressedString;
@@ -14,6 +15,8 @@ public class EndClientTurnMessage extends PiranhaMessage {
     LogicCompressedString string = null;
 
     String string1;
+
+    private int count;
 
     public EndClientTurnMessage(byte[] payload, Server.Client session) {
         super(session);
@@ -31,29 +34,31 @@ public class EndClientTurnMessage extends PiranhaMessage {
         stream.readInt();
         stream.readBoolean();
 
-        boolean hasCommands = false;
+        boolean hasCommands = true;
         if (hasCommands) {
             final int count = stream.readVInt();
-            if (count > 0)
-                System.out.println("ECT used CommandManager, count:" + count);
+            for (int i = 0; i < count; i++) {
+                LogicCommandManager.decodeCommand(stream);
+            }
         } else {
             stream.readInt(); // Always 0
         }
 
-        boolean hasRaw = true;
+        // I think this is the same as above, so it's not used.
+        /*boolean hasRaw = true;
         if (hasRaw) {
-            final int count = stream.readVInt();
+            count = stream.readVInt();
 
             final LogicRawInReflector reflector = new LogicRawInReflector(stream);
 
             reflector.destruct();
         } else {
             stream.readInt(); // Always 0
-        }
+        }*/
     }
 
     public void reflect(LogicReflector reflector) {
-        final int length = reflector.reflectArray(0, "action_list");
+        final int length = reflector.reflectArray(count, "action_list");
         for (int i = 0; i < length; i++) {
             reflector.reflectNextReflectable(null, -1);
         }

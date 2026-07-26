@@ -290,8 +290,8 @@ public class ByteStream extends ChecksumEncoder {
         this.buffer[this.offset++] = value;
     }
 
-    public byte[] readBytes() {
-        final int bytesLen = this.readBytesLength();
+    public byte[] readBytes(int length) {
+        if (length < 0) return new byte[0];
         final byte[] bytes = Arrays.copyOfRange(buffer, offset, offset + bytesLen);
         this.offset += bytesLen;
         return bytes;
