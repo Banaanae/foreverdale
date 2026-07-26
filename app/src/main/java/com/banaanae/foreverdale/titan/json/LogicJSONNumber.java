@@ -3,8 +3,9 @@ package com.banaanae.foreverdale.titan.json;
 import com.banaanae.foreverdale.titan.LogicLong;
 
 public class LogicJSONNumber extends LogicJSONNode {
-    Object value;
-    boolean isFloat = false;
+    long value;
+    float floatVal;
+    boolean isFloat;
     
     public LogicJSONNumber(int value) {
         super();
@@ -18,7 +19,7 @@ public class LogicJSONNumber extends LogicJSONNode {
     
     public LogicJSONNumber(float value) {
         super();
-        this.value = value;
+        this.floatVal = value;
         this.isFloat = true;
     }
 
@@ -45,5 +46,23 @@ public class LogicJSONNumber extends LogicJSONNode {
     @Override
     public int getType() {
         return 3;
+    }
+
+    public int getIntValue() {
+        if (isFloat)
+            return (int) floatVal;
+        return Math.toIntExact(value);
+    }
+
+    public long getLongValue() {
+        if (isFloat)
+            return (long) floatVal;
+        return value;
+    }
+
+    public float getFloatValue() {
+        if (isFloat)
+            return floatVal;
+        return value;
     }
 }

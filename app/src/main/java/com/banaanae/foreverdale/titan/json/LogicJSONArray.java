@@ -101,76 +101,6 @@ public class LogicJSONArray extends LogicJSONNode {
         return items[index].getType();
     }
     
-    public LogicJSONArray getJSONArray(int index) {
-        final LogicJSONNode obj = items[index];
-        final int type = obj.getType();
-        
-        if (type != 1) {
-            final String text = String.format("LogicJSONArray::getJSONArray wrong type %d, index %d"
-                    , type, index);
-            Debugger.warning(text);
-            return null;
-        }
-        
-        return (LogicJSONArray) obj;
-    }
-    
-    public LogicJSONObject getJSONObject(int index) {
-        final LogicJSONNode obj = items[index];
-        final int type = obj.getType();
-        
-        if (type != 2) {
-            final String text = String.format("LogicJSONArray::getJSONObject wrong type %d, index %d"
-                    , type, index);
-            Debugger.warning(text);
-            return null;
-        }
-        
-        return (LogicJSONObject) obj;
-    }
-        
-    public LogicJSONNumber getJSONNumber(int index) {
-        final LogicJSONNode obj = items[index];
-        final int type = obj.getType();
-        
-        if (type != 3) {
-            final String text = String.format("LogicJSONArray::getJSONNumber wrong type %d, index %d"
-                    , type, index);
-            Debugger.warning(text);
-            return null;
-        }
-        
-        return (LogicJSONNumber) obj;
-    }
-    
-    public LogicJSONString getJSONString(int index) {
-        final LogicJSONNode obj = items[index];
-        final int type = obj.getType();
-        
-        if (type != 4) {
-            final String text = String.format("LogicJSONArray::getJSONString wrong type %d, index %d"
-                    , type, index);
-            Debugger.warning(text);
-            return null;
-        }
-        
-        return (LogicJSONString) obj;
-    }
-
-    public LogicJSONBoolean getJSONBoolean(int index) {
-        final LogicJSONNode obj = items[index];
-        final int type = obj.getType();
-        
-        if (type != 5) {
-            final String text = String.format("LogicJSONArray::getJSONBoolean wrong type %d, index %d"
-                    , type, index);
-            Debugger.warning(text);
-            return null;
-        }
-        
-        return (LogicJSONBoolean) obj;
-    }
-    
     @Override
     public void writeToString(StringBuilder sb) {
         sb.append('[');
@@ -196,5 +126,60 @@ public class LogicJSONArray extends LogicJSONNode {
     @Override
     public int getType() {
         return 1;
+    }
+
+    public LogicJSONArray getJSONArray(int idx) {
+        if (size <= 0)
+            return null;
+
+        LogicJSONNode item = items[idx];
+        if (item.getType() == 1)
+            return (LogicJSONArray) item;
+
+        return null;
+    }
+
+    public LogicJSONObject getJSONObject(int idx) {
+        if (size <= 0)
+            return null;
+
+        LogicJSONNode item = items[idx];
+        if (item.getType() == 2)
+            return (LogicJSONObject) item;
+
+        return null;
+    }
+
+    public LogicJSONNumber getJSONNumber(int idx) {
+        if (size <= 0)
+            return null;
+
+        LogicJSONNode item = items[idx];
+        if (item.getType() == 3)
+            return (LogicJSONNumber) item;
+
+        return null;
+    }
+
+    public LogicJSONString getJSONString(int idx) {
+        if (size <= 0)
+            return null;
+
+        LogicJSONNode item = items[idx];
+        if (item.getType() == 4)
+            return (LogicJSONString) item;
+
+        return null;
+    }
+
+    public LogicJSONBoolean getJSONBoolean(int idx) {
+        if (size <= 0)
+            return null;
+
+        LogicJSONNode item = items[idx];
+        if (item.getType() == 5)
+            return (LogicJSONBoolean) item;
+
+        return null;
     }
 }

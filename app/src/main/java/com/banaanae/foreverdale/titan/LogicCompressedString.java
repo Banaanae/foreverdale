@@ -25,19 +25,17 @@ public class LogicCompressedString {
     }
 
     public byte[] encode(ByteStream stream) {
-        stream.writeInt(compressed.length + 4);
-        stream.writeIntLE(strLen);
-        stream.writeBytesWithoutLength(compressed);
+        stream.writeBytes(compressed, compressed.length);
         return compressed;
     }
 
     public byte[] decode(ByteStream stream) {
-        this.compressed = stream.readBytes();
+        this.compressed = stream.readBytes(stream.readBytesLength());
         return this.compressed;
     }
 
     public byte[] decodeRef(ByteStream stream) {
-        this.compressed = stream.readBytes();
+        this.compressed = stream.readBytes(stream.readBytesLength());
         return this.compressed;
     }
 

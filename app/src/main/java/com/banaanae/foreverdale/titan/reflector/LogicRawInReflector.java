@@ -8,6 +8,7 @@ import com.banaanae.foreverdale.titan.json.LogicJSONNode;
 import com.banaanae.foreverdale.titan.json.LogicJSONParser;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectableFactory;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.google.common.primitives.Bytes;
 import com.google.common.primitives.Ints;
@@ -254,8 +255,18 @@ public class LogicRawInReflector extends LogicReflector {
 
     @Override
     public LogicReflectable reflectNextReflectable(LogicReflectable reflectable, int reqType) {
-        System.out.println("TODO: reflectNextReflectable");
-        return null;
+        if (stream.readPackedBoolean()) {
+            if (reqType == -1) {
+                reqType = stream.readVInt();
+            }
+            if (reflectable == null) {
+                reflectable = LogicReflectableFactory.createReflectable(reqType);
+            }
+            if (reflectable != null && reflectable.getReflectableType() == reqType) {
+                reflectable.reflect(this);
+            }
+        }
+        return reflectable;
     }
 
     @Override
