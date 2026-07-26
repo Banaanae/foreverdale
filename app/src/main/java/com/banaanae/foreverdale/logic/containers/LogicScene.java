@@ -232,10 +232,10 @@ public class LogicScene {
 
         // ==============
 
-        LogicResource diamonds = new LogicResource();
+        /*LogicResource diamonds = new LogicResource();
         diamonds.init(LogicDataTables.getDataByName("Diamonds", 3));
         diamonds.count = 5;
-        objMan.addGameObject(diamonds, -1);
+        objMan.addGameObject(diamonds, -1);*/
 
         // ========
 

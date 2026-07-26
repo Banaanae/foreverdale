@@ -40,7 +40,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public boolean reflectObjectOptional(String objName, boolean hasObj) {
-        hasObj = stream.readBoolean();
+        hasObj = stream.readPackedBoolean();
         if (hasObj)
             reflectObject(null);
         return hasObj;
@@ -51,7 +51,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public int reflectInt(int value, String keyName, int defaultVal) {
-        boolean hasVal = stream.readBoolean();
+        boolean hasVal = stream.readPackedBoolean();
         if (hasVal) {
             return stream.readVInt();
         } else {
@@ -60,12 +60,12 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public boolean reflectBool(boolean value, String objectName, boolean defaultVal) {
-        return stream.readBoolean();
+        return stream.readPackedBoolean();
     }
 
     @Override
     public long reflectLong(long value, String objectName, long defaultVal) {
-        boolean hasVal = stream.readBoolean();
+        boolean hasVal = stream.readPackedBoolean();
         if (hasVal) {
             return stream.readVLong();
         }
@@ -73,7 +73,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public float reflectFloat(float value, String objectName, float defaultVal) {
-        boolean hasVal = stream.readBoolean();
+        boolean hasVal = stream.readPackedBoolean();
         if (hasVal) {
             defaultVal = Float.intBitsToFloat(stream.readInt());
         }
@@ -81,7 +81,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public String reflectString(String value, String objectName, String defaultVal) {
-        boolean hasVal = stream.readBoolean();
+        boolean hasVal = stream.readPackedBoolean();
         if (hasVal) {
             return stream.readStringReference();
         }
@@ -104,7 +104,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public LogicJSONNode reflectJSONPtr(LogicJSONNode value, String objectName) {
-        boolean hasVal = stream.readBoolean();
+        boolean hasVal = stream.readPackedBoolean();
         System.out.println("TODO: reflectJSONPtr");
         if (false) {
             final LogicCompressedString json = new LogicCompressedString();
@@ -209,7 +209,7 @@ public class LogicRawInReflector extends LogicReflector {
 
     @Override
     public boolean reflectNextObjectOptional(boolean hasObj) {
-        hasObj = stream.readBoolean();
+        hasObj = stream.readPackedBoolean();
         if (hasObj)
             reflectNextObject();
         return hasObj;
@@ -222,7 +222,7 @@ public class LogicRawInReflector extends LogicReflector {
 
     @Override
     public boolean reflectNextBool(boolean value) {
-        return stream.readBoolean();
+        return stream.readPackedBoolean();
     }
 
     @Override

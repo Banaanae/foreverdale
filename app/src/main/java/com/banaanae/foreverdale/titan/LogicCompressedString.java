@@ -24,10 +24,11 @@ public class LogicCompressedString {
         this.compressed = new byte[]{};
     }
 
-    public void encode(ByteStream stream) {
+    public byte[] encode(ByteStream stream) {
         stream.writeInt(compressed.length + 4);
         stream.writeIntLE(strLen);
         stream.writeBytesWithoutLength(compressed);
+        return compressed;
     }
 
     public byte[] decode(ByteStream stream) {

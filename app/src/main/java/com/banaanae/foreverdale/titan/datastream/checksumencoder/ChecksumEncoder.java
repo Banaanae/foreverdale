@@ -28,62 +28,66 @@ public class ChecksumEncoder {
         this.checksum = 0;
     }
     
-    public void writeBoolean(boolean booleanValue) {
-        this.checksum = (booleanValue ? 13 : 7) + rotateRight(this.checksum, 31);
+    public void writeBoolean(boolean value) {
+        this.checksum = (value ? 13 : 7) + rotateRight(this.checksum, 31);
     }
     
-    public void writeByte(byte byteValue) {
-        this.checksum = byteValue + rotateRight(this.checksum, 31) + 11;
+    public void writePackedBoolean(boolean value) {
+        this.checksum = (value ? 13 : 7) + rotateRight(this.checksum, 31);
     }
     
-    public void writeShort(short shortValue) {
-        this.checksum = shortValue + rotateRight(this.checksum, 31) + 19;
+    public void writeByte(byte value) {
+        this.checksum = value + rotateRight(this.checksum, 31) + 11;
     }
     
-    public void writeInt(int intValue) {
-        this.checksum = intValue + this.rotateRight(this.checksum, 31) + 9;
+    public void writeShort(short value) {
+        this.checksum = value + rotateRight(this.checksum, 31) + 19;
     }
     
-    public void writeInt8(byte int8Value) {
-        this.checksum = int8Value + rotateRight(this.checksum, 31) + 11;
+    public void writeInt(int value) {
+        this.checksum = value + this.rotateRight(this.checksum, 31) + 9;
     }
     
-    public void writeInt16(short int16Value) {
-        this.checksum = int16Value + rotateRight(this.checksum, 31) + 19;
+    public void writeInt8(byte value) {
+        this.checksum = value + rotateRight(this.checksum, 31) + 11;
+    }
+    
+    public void writeInt16(short value) {
+        this.checksum = value + rotateRight(this.checksum, 31) + 19;
     }
         
-    public void writeInt24(int int24Value) {
-        this.checksum = (int24Value & 0xFFFFFF) + rotateRight(this.checksum, 31) + 21;
+    public void writeInt24(int value) {
+        this.checksum = (value & 0xFFFFFF) + rotateRight(this.checksum, 31) + 21;
     }
     
-    public void writeVInt(int vintValue) {
-        this.checksum = vintValue + rotateRight(this.checksum, 31) + 33;
+    public void writeVInt(int value) {
+        this.checksum = value + rotateRight(this.checksum, 31) + 33;
     }
     
-    public void writeLongLong(long longLongValue) {
-        final int high = LogicLong.getHigherInt(longLongValue);
-        final int low = LogicLong.getLowerInt(longLongValue);
+    public void writeLongLong(long value) {
+        final int high = LogicLong.getHigherInt(value);
+        final int low = LogicLong.getLowerInt(value);
         
         this.checksum = high + low + this.rotateRight(low + this.rotateRight(this.checksum, 31) + 67, 31) + 91;
     }
     
-    public void writeVLong(long vlongValue) {
-        final int high = LogicLong.getHigherInt(vlongValue);
-        final int low = LogicLong.getLowerInt(vlongValue);
+    public void writeVLong(long value) {
+        final int high = LogicLong.getHigherInt(value);
+        final int low = LogicLong.getLowerInt(value);
         
         this.checksum = low + this.rotateRight(high + this.rotateRight(this.checksum, 31) + 65, 31) + 88;
     }
     
-    public void writeString(String stringValue) {
-        this.checksum = (stringValue != null ? stringValue.length() + 28 : 27) + this.rotateRight(this.checksum, 31);
+    public void writeString(String value) {
+        this.checksum = (value != null ? value.length() + 28 : 27) + this.rotateRight(this.checksum, 31);
     }
     
-    public void writeStringReference(String stringValue) {
-        this.checksum = stringValue.length() + this.rotateRight(this.checksum, 31) + 38;
+    public void writeStringReference(String value) {
+        this.checksum = value.length() + this.rotateRight(this.checksum, 31) + 38;
     };
     
-    public void writeFilteredStringReference(String stringValue) {
-        writeStringReference(stringValue);
+    public void writeFilteredStringReference(String value) {
+        writeStringReference(value);
     }
 
     public void writeBytes(byte[] buffer, int length) {

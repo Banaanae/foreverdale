@@ -4,6 +4,7 @@ import com.banaanae.foreverdale.Server.Client;
 import com.banaanae.foreverdale.logic.avatar.LogicClientAvatar;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
+import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
 
 import java.util.HexFormat;
 
@@ -20,16 +21,11 @@ public class OwnHomeDataMessage extends PiranhaMessage {
 
         new LogicClientAvatar().encode(stream); // TODO
 
-
         this.stream.writeInt(1);
 
-        /*let rawOut = new LogicRawOutReflector(this.stream);
-        rawOut.reflectArray(1, "chronosEvents");
-        let base4 = Buffer.alloc(17);
-        this.stream.buffer = Buffer.concat([this.stream.buffer, base4]);
-        this.stream.offset += base4.length;*/
-        //this.stream.writeBoolean(false);
-        this.stream.writeVInt(0);
+        LogicRawOutReflector chronosEvents = new LogicRawOutReflector(stream);
+        chronosEvents.reflectArray(0, "chronosEvents");
+        chronosEvents.destruct();
 
         System.out.println(HexFormat.of().formatHex(this.stream.buffer));
     }

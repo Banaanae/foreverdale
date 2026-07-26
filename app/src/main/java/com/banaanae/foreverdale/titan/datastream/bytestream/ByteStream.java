@@ -13,6 +13,7 @@ public class ByteStream extends ChecksumEncoder {
     public int length = 0;
     int offset = 0;
     int bitOffset = 0;
+    private int bitByteOffset = 0;
 
     public ByteStream(byte[] bytes) {
         super();
@@ -20,6 +21,7 @@ public class ByteStream extends ChecksumEncoder {
         this.length = 0;
         this.offset = 0;
         this.bitOffset = 0;
+        this.bitByteOffset = 0;
     }
 
     public int readInt() {
@@ -183,6 +185,34 @@ public class ByteStream extends ChecksumEncoder {
         this.bitOffset = (bitOffset + 1) & 7;
     }
 
+    public boolean readPackedBoolean() {
+        if (bitOffset == 0) {
+            bitByteOffset = offset++;
+        }
+
+        boolean value = (buffer[bitByteOffset] & (1 << bitOffset)) != 0;
+        bitOffset = (bitOffset + 1) & 7;
+
+        return value;
+    }
+
+    @Override
+    public void writePackedBoolean(boolean value) {
+        super.writePackedBoolean(value);
+
+        if (bitOffset == 0) {
+            ensureCapacity(1);
+            bitByteOffset = offset;
+            buffer[offset++] = 0;
+        }
+
+        if (value) {
+            buffer[bitByteOffset] |= (byte) (1 << bitOffset);
+        }
+
+        bitOffset = (bitOffset + 1) & 7;
+    }
+
     public String readStringReference() {
         final int strLength = readInt();
         int maxCapacity = 900000;
@@ -203,15 +233,15 @@ public class ByteStream extends ChecksumEncoder {
     }
 
     @Override
-    public void writeStringReference(String stringReferenceValue) {
-        super.writeStringReference(stringReferenceValue);
+    public void writeStringReference(String value) {
+        super.writeStringReference(value);
 
-        if (stringReferenceValue.isEmpty()) {
+        if (value.isEmpty()) {
             writeInt(0);
             return;
         }
 
-        byte[] bytes = stringReferenceValue.getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
         if (bytes.length > 900000) {
             Debugger.warning(String.format("Too long String reference encountered, max %d ", 900000));
             writeInt(0);
@@ -296,6 +326,8 @@ public class ByteStream extends ChecksumEncoder {
 
     @Override
     public void writeInt8(byte value) {
+        super.writeInt8(value);
+
         this.bitOffset = 0;
         this.ensureCapacity(1);
         this.buffer[this.offset++] = value;
@@ -309,6 +341,8 @@ public class ByteStream extends ChecksumEncoder {
 
     @Override
     public void writeInt16(short value) {
+        super.writeInt16(value);
+
         this.bitOffset = 0;
         this.ensureCapacity(2);
         this.buffer[this.offset++] = (byte) (value >>> 8);
@@ -324,6 +358,7 @@ public class ByteStream extends ChecksumEncoder {
 
     @Override
     public void writeInt24(int value) {
+        super.writeInt24(value);
         this.bitOffset = 0;
         this.ensureCapacity(3);
         this.buffer[this.offset++] = (byte) (value >>> 16);

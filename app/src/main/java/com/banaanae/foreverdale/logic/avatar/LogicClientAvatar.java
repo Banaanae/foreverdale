@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.avatar;
 
 import com.banaanae.foreverdale.logic.containers.LogicScene;
 import com.banaanae.foreverdale.logic.data.LogicData;
+import com.banaanae.foreverdale.logic.reflectable.DeliverableManager;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectManager;
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 import com.banaanae.foreverdale.titan.json.LogicJSONObject;
@@ -9,6 +10,8 @@ import com.banaanae.foreverdale.titan.json.LogicJSONParser;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
+import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
+import com.banaanae.foreverdale.titan.time.xTimer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +33,8 @@ public class LogicClientAvatar {
         stream.writeVInt(0);
 
 
-        // TODO: dm raw reflector
-        // reflectNextReflectable
-        stream.writeByte((byte) 0x00); // bool false - cant get bit packed with bool below
+        LogicRawOutReflector dm =  new LogicRawOutReflector(stream);
+        new DeliverableManager().reflect(dm);
 
         if (true) { // maybe something to do with is new?
             stream.writeBoolean(true);
@@ -77,9 +79,9 @@ public class LogicClientAvatar {
     public LogicJSONOutReflector reflect() {
         final LogicJSONOutReflector reflector = new LogicJSONOutReflector(new LogicJSONObject(1024));
         // reflector.reflectBool(true, "is_new", false);
-        reflector.reflectInt(11, "version", 0);
+        // reflector.reflectInt(11, "version", 0);
         reflector.reflectInt(0, "debug_a", 0);
-        reflector.reflectLong(0, "check_tok", 0);
+        reflector.reflectLong(xTimer.getNativeTime(), "check_tok", 0);
 
         if (false) { // is not new
             reflector.reflectObject("home");
@@ -238,7 +240,7 @@ public class LogicClientAvatar {
         reflector.reflectString("", "mn", "");
         reflector.reflectInt(0, "s", 0);
         reflector.reflectBool(false, "r", false);
-        reflector.reflectIntArray(new ArrayList<>(List.of(1, 2, 3, 4)), "et");
+        reflector.reflectIntArray(new ArrayList<>(), "et");
         reflector.reflectArray(0, "ed");
         reflector.reflectIntArray(new ArrayList<>(), "ev");
         reflector.reflectExitObject();
