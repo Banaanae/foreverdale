@@ -1,6 +1,7 @@
 package com.banaanae.foreverdale.logic.containers;
 
 import com.banaanae.foreverdale.logic.LogicGameDefines;
+import com.banaanae.foreverdale.logic.component.LogicResidenceComponent;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
@@ -228,6 +229,9 @@ public class LogicScene {
         LogicWorker carolina = new LogicWorker();
         LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         carolina.init(wData);
+        LogicResidenceComponent rc = (LogicResidenceComponent) house.components.get(3);
+        System.out.println(carolina.getReflectableId());
+        rc.workers.put(100300000, carolina);
         objMan.addGameObject(carolina, -1);
 
         // ==============

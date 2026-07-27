@@ -1,9 +1,6 @@
 package com.banaanae.foreverdale.logic.reflectable;
 
-import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
-import com.banaanae.foreverdale.logic.component.LogicTaskFulfillingComponent;
-import com.banaanae.foreverdale.logic.component.LogicTaskProviderComponent;
-import com.banaanae.foreverdale.logic.component.LogicUnknownWorkerComponent;
+import com.banaanae.foreverdale.logic.component.*;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingSkinData;
@@ -54,6 +51,11 @@ public class LogicBuilding extends LogicGameObjectData {
 
         if (bData.resourceMax.getLast() > 0 || bData.isStorage()) {
             LogicResourceStorageComponent c = new LogicResourceStorageComponent(this);
+            addComponent(c);
+        }
+
+        if (bData.workers > 0) {
+            LogicResidenceComponent c = new LogicResidenceComponent(this);
             addComponent(c);
         }
 
