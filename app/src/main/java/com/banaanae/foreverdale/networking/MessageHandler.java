@@ -27,7 +27,7 @@ public class MessageHandler {
             PiranhaMessage messageInstance;
             messageInstance = ctor.newInstance(bytes, this.session);
 
-            this.session.log("Gotcha " + id + " (" + messageInstance.getClass().getSimpleName() + ") packet!");
+            // this.session.log("Gotcha " + id + " (" + messageInstance.getClass().getSimpleName() + ") packet!");
             messageInstance.decode();
             messageInstance.execute();
         } catch (ReflectiveOperationException | RuntimeException e) {

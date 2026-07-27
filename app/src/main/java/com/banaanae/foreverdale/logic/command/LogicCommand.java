@@ -16,8 +16,8 @@ public abstract class LogicCommand {
         nid = 0;
     }
 
-    abstract void execute();
-    abstract int getCommandType();
+    public abstract void execute();
+    public abstract int getCommandType();
 
     public void reflect(LogicReflector reflector) {
         t = reflector.reflectLong(t, "t", 0);

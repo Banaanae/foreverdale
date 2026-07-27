@@ -115,14 +115,12 @@ public class LogicClientAvatar {
         // sub_446B94
         // (a1 + 352) + 16LL
         reflector.reflectIntArray(new ArrayList<>(), "missionhash");
-        reflector.reflectArray(0, "achievements");
-        // ^ if 0 goto LABEL_28
-        reflector.reflectArray(0, "progress");
-        /*reflector.reflectNextReflectable(reflectable, 1001);
-        reflector.reflectExitObject();
-        reflector.reflectExitArray();*/
 
-        reflector.reflectArray(0, "variables"); // also 1001
+        // LogicDataSlot
+        reflector.reflectArray(0, "achievements");
+        reflector.reflectArray(0, "progress");
+        reflector.reflectArray(0, "variables");
+
         reflector.reflectArray(0, "techs");
         reflector.reflectInt(0, "townhall", 0);
 
@@ -236,14 +234,14 @@ public class LogicClientAvatar {
         reflector.reflectExitObject();
 
         //sub_4460F8
-        reflector.reflectObject("missionManager");
+        /*reflector.reflectObject("missionManager");
         reflector.reflectString("", "mn", "");
         reflector.reflectInt(0, "s", 0);
         reflector.reflectBool(false, "r", false);
         reflector.reflectIntArray(new ArrayList<>(), "et");
         reflector.reflectArray(0, "ed");
         reflector.reflectIntArray(new ArrayList<>(), "ev");
-        reflector.reflectExitObject();
+        reflector.reflectExitObject();*/
 
         //sub_927EB4
         /*reflector.reflectObject("ttphelp");

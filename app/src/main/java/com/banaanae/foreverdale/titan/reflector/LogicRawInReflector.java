@@ -124,7 +124,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public ArrayList<Integer> reflectIntArray(ArrayList<Integer> arr, String objectName) {
-        final int len = stream.readInt();
+        final int len = stream.readVInt();
 
         for (int i = 0; i < len; i++) {
             arr.add(stream.readInt());
@@ -134,7 +134,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public ArrayList<Long> reflectLongArray(ArrayList<Long> arr, String objectName) {
-        final int len = stream.readInt();
+        final int len = stream.readVInt();
 
         for (int i = 0; i < len; i++) {
             arr.add(stream.readLongLong());
@@ -144,7 +144,7 @@ public class LogicRawInReflector extends LogicReflector {
     }
 
     public ArrayList<LogicLong> reflectLogicLongArray(ArrayList<LogicLong> arr, String objectName) {
-        final int len = stream.readInt();
+        final int len = stream.readVInt();
 
         for (int i = 0; i < len; i++) {
             arr.add(new LogicLong(stream.readLongLong()));
@@ -187,6 +187,11 @@ public class LogicRawInReflector extends LogicReflector {
         final int type = stream.readVInt();
         if (type == 0)
             return null;
+
+        LogicReflectableFactory.createReflectable(type);
+
+        if (false)
+            Debugger.error("LogicRawInReflector::reflectReflectablePointerBase(): required type mismatch");
 
         return null;
     }

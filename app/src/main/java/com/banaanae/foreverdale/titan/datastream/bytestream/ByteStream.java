@@ -64,21 +64,26 @@ public class ByteStream extends ChecksumEncoder {
     public String readString() {
         // TODO: max length
         final int stringLen = this.readInt();
+        System.out.println(offset + " " + stringLen + " " + buffer.length);
 
         if (stringLen < 0) {
-            System.out.printf("Negative String length encountered. (%d)%n", length);
+            if (stringLen != -1)
+                System.out.printf("Negative String length encountered. (%d)%n", stringLen);
             return "";
         } else if (stringLen > 900000) {
-            System.out.printf("Too long String encountered, length %d, max %d.%n", length, 900000);
+            System.out.printf("Too long String encountered, length %d, max %d.%n", stringLen, 900000);
             return "";
         } else {
-            return new String(this.buffer, offset, stringLen, StandardCharsets.UTF_8);
+            final String string = new String(this.buffer, offset, stringLen, StandardCharsets.UTF_8);
+            this.offset += stringLen;
+            return string;
         }
     }
 
     @Override
     public void writeString(String value) {
         super.writeString(value);
+        bitOffset = 0;
 
         if (value == null) {
             this.writeInt(-1);
@@ -215,15 +220,16 @@ public class ByteStream extends ChecksumEncoder {
 
     public String readStringReference() {
         final int strLength = readInt();
+        bitOffset = 0;
         int maxCapacity = 900000;
 
-        if (maxCapacity < 0)
+        if (strLength < 0)
             Debugger.warning("Negative String reference length encountered.");
 
         if (strLength > maxCapacity)
             Debugger.warning("Too long String reference encountered, max", String.valueOf(maxCapacity));
 
-        if (length > 0 && strLength <= maxCapacity) {
+        if (strLength > 0 && strLength <= maxCapacity) {
             final String string = new String(this.buffer, offset, strLength, StandardCharsets.UTF_8);
             this.offset += strLength;
             return string;
@@ -235,6 +241,7 @@ public class ByteStream extends ChecksumEncoder {
     @Override
     public void writeStringReference(String value) {
         super.writeStringReference(value);
+        bitOffset = 0;
 
         if (value.isEmpty()) {
             writeInt(0);
@@ -292,8 +299,8 @@ public class ByteStream extends ChecksumEncoder {
 
     public byte[] readBytes(int length) {
         if (length < 0) return new byte[0];
-        final byte[] bytes = Arrays.copyOfRange(buffer, offset, offset + bytesLen);
-        this.offset += bytesLen;
+        final byte[] bytes = Arrays.copyOfRange(buffer, offset, offset + length);
+        this.offset += length;
         return bytes;
     }
 

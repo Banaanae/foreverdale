@@ -20,7 +20,6 @@ public class EndClientTurnMessage extends PiranhaMessage {
 
     public EndClientTurnMessage(byte[] payload, Server.Client session) {
         super(session);
-        System.out.println(Arrays.toString(payload));
         this.stream = DataStream.getByteStream(payload);
     }
 
