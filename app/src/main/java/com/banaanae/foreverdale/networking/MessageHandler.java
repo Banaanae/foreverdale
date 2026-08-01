@@ -1,8 +1,10 @@
 package com.banaanae.foreverdale.networking;
 
 import com.banaanae.foreverdale.Server.Client;
+import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.protocol.LogicMessageFactory;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
+import com.banaanae.foreverdale.titan.crypto.pepper.PepperEncrypter;
 
 import java.lang.reflect.Constructor;
 
@@ -27,7 +29,7 @@ public class MessageHandler {
             PiranhaMessage messageInstance;
             messageInstance = ctor.newInstance(bytes, this.session);
 
-            // this.session.log("Gotcha " + id + " (" + messageInstance.getClass().getSimpleName() + ") packet!");
+            this.session.log("Gotcha " + id + " (" + messageInstance.getClass().getSimpleName() + ") packet!");
             messageInstance.decode();
             messageInstance.execute();
         } catch (ReflectiveOperationException | RuntimeException e) {

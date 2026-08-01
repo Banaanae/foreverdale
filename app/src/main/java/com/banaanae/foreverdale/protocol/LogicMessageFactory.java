@@ -3,6 +3,7 @@ package com.banaanae.foreverdale.protocol;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.banaanae.foreverdale.protocol.messages.client.auth.AttributionMessage;
 import com.banaanae.foreverdale.protocol.messages.client.auth.ClientHelloMessage;
 import com.banaanae.foreverdale.protocol.messages.client.auth.KeepAliveMessage;
 import com.banaanae.foreverdale.protocol.messages.client.auth.LoginMessage;
@@ -25,6 +26,7 @@ public final class LogicMessageFactory {
             case 16543 -> EndClientTurnMessage.class;
             case 16544 -> VerifyTimeMessage.class;
             case 17582 -> ChangeAvatarNameMessage.class;
+            case 30000 -> AttributionMessage.class;
             default -> null;
         };
     }

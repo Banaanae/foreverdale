@@ -1,12 +1,14 @@
 package com.banaanae.foreverdale.protocol.messages.client.auth;
 
 import com.banaanae.foreverdale.Server.Client;
+import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.logic.server.LogicVersion;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.protocol.messages.server.auth.LoginFailedMessage;
 import com.banaanae.foreverdale.protocol.messages.server.auth.LoginOkMessage;
 import com.banaanae.foreverdale.protocol.messages.server.auth.ServerHelloMessage;
 import com.banaanae.foreverdale.protocol.messages.server.home.OwnHomeDataMessage;
+import com.banaanae.foreverdale.titan.LogicCompressedString;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
 import com.banaanae.foreverdale.titan.enums.LoginFailedReason;
 
@@ -17,24 +19,24 @@ public class LoginMessage extends PiranhaMessage {
     }
     @Override
     public void decode() {
-        return;
-        /*this.stream.readLong();
-        this.stream.readString();
-        this.stream.readInt();
-        this.stream.readInt();
-        this.stream.readInt();
-        this.stream.readString();
-        this.stream.readString();
-        this.stream.readString();
-        this.stream.readString();
-        this.stream.readString();
-        final int high = this.stream.readVInt();
-        if (high > 0);
-            this.stream.readVInt();
+        if (!LogicConfig.Crypto.ACTIVATED)
+            return;
+
+        this.stream.readLong(); // account id
+        this.stream.readString(); // token
+        this.stream.readInt(); // major
+        this.stream.readInt(); // minor
+        this.stream.readInt(); // build
+        this.stream.readString(); // content hash
         this.stream.readString();
         this.stream.readString();
         this.stream.readString();
-        this.stream.readBoolean();
+        this.stream.readString(); // device
+        this.stream.readInt(); // locale
+        this.stream.readString(); // device locale
+        this.stream.readString();
+        this.stream.readString(); // os version
+        this.stream.readBoolean(); // is android
         this.stream.readStringReference();
         this.stream.readStringReference();
         this.stream.readStringReference();
@@ -53,13 +55,13 @@ public class LoginMessage extends PiranhaMessage {
         this.stream.readStringReference();
         this.stream.readStringReference();
 
-        if (stream.readBoolean()|| true) {
-            this.stream.readBytes();
+        if (stream.readBoolean()) {
+            new LogicCompressedString().decode(stream);
         }
 
-        this.stream.readString(); // Compressed
+        new LogicCompressedString().decode(stream);
         this.stream.readVInt();
-        this.stream.readBoolean();*/
+        this.stream.readBoolean();
     }
     
     @Override

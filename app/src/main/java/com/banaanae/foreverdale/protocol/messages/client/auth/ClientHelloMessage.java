@@ -29,7 +29,7 @@ public class ClientHelloMessage extends PiranhaMessage {
         this.major = this.stream.readInt();
         this.minor = this.stream.readInt();
         this.build = this.stream.readInt();
-        this.fingerprintSha = this.stream.readString();
+        this.fingerprintSha = this.stream.readStringReference();
         this.deviceType = this.stream.readInt();
         this.appStore = this.stream.readInt();
     }
@@ -41,11 +41,11 @@ public class ClientHelloMessage extends PiranhaMessage {
             loginFailed.errorCode = LoginFailedReason.UPDATE.getCode();
             loginFailed.updateUri = "https://github.com/everdale-forever/everdale-forever";
             loginFailed.reason = "Yippee there's an update!";
-            loginFailed.send(true);
+            loginFailed.send();
             return;
         }
         
-        new ServerHelloMessage(session).send(true);
+        new ServerHelloMessage(session).send();
     }
     
     @Override
