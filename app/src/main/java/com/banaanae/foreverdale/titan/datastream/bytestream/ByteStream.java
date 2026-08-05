@@ -10,7 +10,6 @@ import java.util.Arrays;
 
 public class ByteStream extends ChecksumEncoder {
     public byte[] buffer;
-    public int length = 0;
     int offset = 0;
     int bitOffset = 0;
     private int bitByteOffset = 0;
@@ -18,7 +17,6 @@ public class ByteStream extends ChecksumEncoder {
     public ByteStream(byte[] bytes) {
         super();
         this.buffer = bytes;
-        this.length = 0;
         this.offset = 0;
         this.bitOffset = 0;
         this.bitByteOffset = 0;
@@ -64,7 +62,6 @@ public class ByteStream extends ChecksumEncoder {
     public String readString() {
         // TODO: max length
         final int stringLen = this.readInt();
-        System.out.println(offset + " " + stringLen + " " + buffer.length);
 
         if (stringLen < 0) {
             if (stringLen != -1)

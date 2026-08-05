@@ -1,5 +1,6 @@
-package com.banaanae.foreverdale.logic.reflectable;
+package com.banaanae.foreverdale.logic.reflectable.scene;
 
+import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 
 public class LogicBoat extends LogicGameObjectData {

@@ -1,5 +1,6 @@
-package com.banaanae.foreverdale.logic.reflectable;
+package com.banaanae.foreverdale.logic.reflectable.scene;
 
+import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;

@@ -11,6 +11,7 @@ import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public abstract class LogicReflector {
@@ -33,6 +34,15 @@ public abstract class LogicReflector {
             for (int id : arr)
                 if (id >= 1 && GlobalID.getClassId(id) != reqType)
                     Debugger.error("checkReflectableIdArrayRequiredType: required type mismatch");
+        }
+    }
+
+    public void reflectReflectableArray(List<? extends LogicReflectable> array, String arrayName, int reqType) {
+        if (this.reflectArray(array.size(), arrayName) > 0) {
+            for (LogicReflectable reflectable : array) {
+                this.reflectNextReflectable(reflectable, reqType);
+            }
+            this.reflectExitArray();
         }
     }
 

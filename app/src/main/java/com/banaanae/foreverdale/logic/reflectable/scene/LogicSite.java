@@ -1,4 +1,4 @@
-package com.banaanae.foreverdale.logic.reflectable;
+package com.banaanae.foreverdale.logic.reflectable.scene;
 
 import com.banaanae.foreverdale.logic.data.TablesData.LogicProfessionData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;

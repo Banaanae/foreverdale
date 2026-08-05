@@ -1,7 +1,7 @@
 package com.banaanae.foreverdale.logic.component;
 
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
-import com.banaanae.foreverdale.logic.reflectable.LogicWorker;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicWorker;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.ArrayList;

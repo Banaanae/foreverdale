@@ -3,21 +3,20 @@ package com.banaanae.foreverdale.logic.command.commands;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
-public class Command521 extends LogicCommand {
-    @Override
-    public int getCommandType() {
-        return 521;
-    }
-
+public class LogicChangeBannerCommand extends LogicCommand {
     @Override
     public void execute() {
 
     }
 
     @Override
+    public int getCommandType() {
+        return 594;
+    }
+
+    @Override
     public void reflect(LogicReflector reflector) {
+        reflector.reflectInt(0, "bannerInfo", 0);
         super.reflect(reflector);
-        reflector.reflectInt(0, "m_index", 0);
-        reflector.reflectBool(false, "m_value", false);
     }
 }

@@ -34,7 +34,7 @@ public class LogicCommandManager {
             case 504: return new LogicConsumeElixirCommand(); // might be more broad?
             case 508: return new Command508(); // possibly consume soup
             case 510: return new LogicProgressMissionCommand();
-            case 521: return new Command521(); // something flags
+            case 521: return new FlagSetCommand();
             case 534: return new LogicFinishBuildingCommand();
             case 539: return new LogicAssignWorkerCommand();
             case 546: return new LogicRemoveWorkerCommand();

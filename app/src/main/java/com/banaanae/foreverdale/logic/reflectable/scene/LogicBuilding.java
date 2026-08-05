@@ -1,11 +1,10 @@
-package com.banaanae.foreverdale.logic.reflectable;
+package com.banaanae.foreverdale.logic.reflectable.scene;
 
 import com.banaanae.foreverdale.logic.component.*;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingSkinData;
-import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
-import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
+import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.ArrayList;
