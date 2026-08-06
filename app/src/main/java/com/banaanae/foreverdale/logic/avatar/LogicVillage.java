@@ -24,7 +24,7 @@ public class LogicVillage {
         reflector.reflectInt(0, "debug_a", 0);
         reflector.reflectLong(xTimer.getNativeTime(), "check_tok", 0);
 
-        if (true) { // is not new
+        if (false) { // is not new
             reflector.reflectObject("home");
             reflector.reflectLong(1, "id", 0);
             reflector.reflectString("", "name", LogicReflector.DEFAULT_STRING);

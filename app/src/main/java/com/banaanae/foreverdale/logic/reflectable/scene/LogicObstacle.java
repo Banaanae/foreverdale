@@ -1,6 +1,10 @@
 package com.banaanae.foreverdale.logic.reflectable.scene;
 
+import com.banaanae.foreverdale.logic.data.LogicData;
+import com.banaanae.foreverdale.logic.data.LogicDataTables;
+import com.banaanae.foreverdale.logic.data.TablesData.LogicObstacleData;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
+import com.banaanae.foreverdale.titan.LogicMath;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.ArrayList;
@@ -33,5 +37,22 @@ public class LogicObstacle extends LogicGameObjectData {
 
     public int getType() {
         return 1002;
+    }
+
+    @Override
+    public void init(LogicData data) {
+        super.init(data);
+
+        LogicObstacleData oData = (LogicObstacleData) getData();
+
+        if (!oData.subObjects.getFirst().isEmpty()) {
+            for (String obj : oData.subObjects) {
+                LogicObstacleData subData = (LogicObstacleData) LogicDataTables.getDataByName(obj, 5);
+                if (subData != null)
+                    harv_l.add(subData.harvestCount);
+            }
+        } else {
+            harv_l.add(oData.harvestCount);
+        }
     }
 }

@@ -34,10 +34,10 @@ public class LogicClientAvatar {
         stream.writeLongLong(1);
         stream.writeStringReference(""); // Likely  name
         stream.writeInt(0); // reg state
+        stream.writeVInt(1); // level
+        stream.writeVInt(0); // reputation
         stream.writeVInt(0);
-        stream.writeVInt(0);
-        stream.writeVInt(0);
-        stream.writeVInt(0);
+        stream.writeVInt(0); // culm valley rep
 
 
         LogicRawOutReflector dm =  new LogicRawOutReflector(stream);
@@ -52,7 +52,7 @@ public class LogicClientAvatar {
 
         stream.writeBoolean(false);
         stream.writeString("");
-        stream.writeInt(0);
+        stream.writeInt(8); // xp
         stream.writeInt(0);
         stream.writeInt(0);
         stream.writeInt(0);
