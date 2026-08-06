@@ -1,16 +1,16 @@
 package com.banaanae.foreverdale.titan.crypto.pepper;
 
+import com.banaanae.foreverdale.titan.crypto.pepper.Nonce;
 import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.titan.ArrayUtils;
 import com.banaanae.foreverdale.titan.Debugger;
-import com.banaanae.foreverdale.titan.crypto.StreamEncrypter.Encrypter;
 import com.iwebpp.crypto.TweetNacl;
 
 import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.HexFormat;
 
-public class PepperEncrypter implements Encrypter {
+public class PepperEncrypter {
     byte[] server_public_key;
     byte[] client_private_key;
     byte[] client_public_key;
@@ -35,7 +35,6 @@ public class PepperEncrypter implements Encrypter {
         s = new byte[32];
     }
 
-    @Override
     public byte[] decrypt(int type, byte[] bytes) {
         if (type == 10100) {
             return bytes;
@@ -76,7 +75,6 @@ public class PepperEncrypter implements Encrypter {
         }
     }
 
-    @Override
     public byte[] encrypt(int type, byte[] bytes) {
         if (type == 20100) {
             session_key = Arrays.copyOfRange(bytes, 4, 28);

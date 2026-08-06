@@ -23,7 +23,7 @@ public class LogicConfig {
     // Logger
 
     public static final class Crypto {
-        public static final boolean ACTIVATED = false;
+        public static final boolean ACTIVATED = true;
         public static final int TYPE = CryptoTypes.PEPPER;
         
         public static final class RC4 {
