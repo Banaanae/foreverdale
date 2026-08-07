@@ -13,9 +13,4 @@ public class LogicFinishTechCommand extends LogicCommand {
     public int getCommandType() {
         return 554;
     }
-
-    @Override
-    public void reflect(LogicReflector reflector) {
-        super.reflect(reflector);
-    }
 }

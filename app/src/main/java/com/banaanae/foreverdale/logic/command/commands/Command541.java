@@ -3,21 +3,21 @@ package com.banaanae.foreverdale.logic.command.commands;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
-public class FlagSetCommand extends LogicCommand {
-    @Override
-    public int getCommandType() {
-        return 521;
-    }
-
+public class Command541 extends LogicCommand {
     @Override
     public void execute() {
 
     }
 
     @Override
+    public int getCommandType() {
+        return 541;
+    }
+
+    @Override
     public void reflect(LogicReflector reflector) {
+        reflector.reflectInt(0, "m_obstacleGlobalID", 0);
+        reflector.reflectInt(0, "m_siteId", 0);
         super.reflect(reflector);
-        reflector.reflectInt(0, "m_index", 0);
-        reflector.reflectBool(false, "m_value", false);
     }
 }

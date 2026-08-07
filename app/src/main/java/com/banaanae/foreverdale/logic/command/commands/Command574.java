@@ -3,7 +3,7 @@ package com.banaanae.foreverdale.logic.command.commands;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
-public class LogicAssignWorkerCommand extends LogicCommand {
+public class Command574 extends LogicCommand {
     @Override
     public void execute() {
 
@@ -11,15 +11,13 @@ public class LogicAssignWorkerCommand extends LogicCommand {
 
     @Override
     public int getCommandType() {
-        return 539;
+        return 574;
     }
 
     @Override
     public void reflect(LogicReflector reflector) {
-        reflector.reflectBool(false, "m_allowCancel", false);
-        reflector.reflectInt(0, "m_workerId", 0);
-        reflector.reflectInt(0, "m_destinationId", 0);
-        reflector.reflectInt(0, "m_siteId", 0);
         super.reflect(reflector);
+        reflector.reflectInt(0, "worker", 0);
+        reflector.reflectString(null, "name", LogicReflector.DEFAULT_STRING);
     }
 }
