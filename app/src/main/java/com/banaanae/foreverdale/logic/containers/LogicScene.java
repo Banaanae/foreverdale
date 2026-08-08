@@ -1,5 +1,7 @@
 package com.banaanae.foreverdale.logic.containers;
 
+import com.banaanae.foreverdale.database.managers.BuildingsManager;
+import com.banaanae.foreverdale.database.managers.GameObjectsManager;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicResidenceComponent;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
@@ -15,15 +17,27 @@ import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
+import java.sql.SQLException;
 import java.util.Map;
 
 public class LogicScene {
     LogicGameObjectManager objMan;
+    long accountId;
 
-    public LogicScene() {
+    public LogicScene(long accountId) {
+        this.accountId = accountId;
+
         objMan = new LogicGameObjectManager(1001, 7);
         objMan.initGameObjectContainers();
-        initDefaultObjects();
+        if (!GameObjectsManager.hasGameObjects(accountId)) {
+            try {
+                initDefaultObjects();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        } else {
+            loadObjects();
+        }
     }
 
     public void reflect(LogicReflector reflector) {
@@ -38,7 +52,7 @@ public class LogicScene {
         b.reflect(reflector);
     }
 
-    public void initDefaultObjects() {
+    public void initDefaultObjects() throws SQLException {
         int TILE_SIZE = LogicGameDefines.TILE_SIZE;
 
         LogicBuilding townhall = new LogicBuilding();
@@ -51,6 +65,7 @@ public class LogicScene {
                 (LogicResourceData) LogicDataTables.getDataByName("Coins", 3), 350
         ));
         objMan.addGameObject(townhall, -1);
+        //BuildingsManager.create(accountId, townhall.getReflectableId(), townhall.getData(), townhall.x, townhall.y);
 
         final LogicData fountainData = LogicDataTables.getDataByName("Fountain", 1);
         LogicBuilding fountain = new LogicBuilding();
@@ -240,7 +255,6 @@ public class LogicScene {
         LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         carolina.init(wData);
         carolina.setPositionXY(house.x - 200, house.y - 200);
-        carolina.hangout = new LogicReflectableReferenceBase(house);
         LogicResidenceComponent rc = (LogicResidenceComponent) house.components.get(3);
         rc.workers.put(100300000, carolina);
         objMan.addGameObject(carolina, -1);
@@ -390,5 +404,9 @@ public class LogicScene {
         reflector.reflectInt(-1, "qid", -1);
         reflector.reflectExitObject();
         reflector.reflectExitArray();*/
+    }
+
+    public void loadObjects() {
+        
     }
 }

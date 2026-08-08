@@ -1,22 +1,13 @@
 package com.banaanae.foreverdale.logic.avatar;
 
+import com.banaanae.foreverdale.database.managers.AvatarsManager;
 import com.banaanae.foreverdale.logic.containers.LogicScene;
-import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.reflectable.DeliverableManager;
-import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectManager;
-import com.banaanae.foreverdale.logic.unknown.ntf;
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 import com.banaanae.foreverdale.titan.json.LogicJSONObject;
 import com.banaanae.foreverdale.titan.json.LogicJSONParser;
-import com.banaanae.foreverdale.titan.random.LogicRandom;
-import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
-import com.banaanae.foreverdale.titan.reflector.LogicReflector;
-import com.banaanae.foreverdale.titan.time.xTimer;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class LogicClientAvatar {
     LogicScene scene;
@@ -24,40 +15,58 @@ public class LogicClientAvatar {
     public LogicVillage village;
     public LogicNation nation;
 
+    public long accountId;
+    public String name;
+    public int expLevel;
+    public int reputation;
+    public int cumulativeReputation;
+    public int cumulativeValleyReputation;
+    public int banner;
+    public boolean nameSetByUser;
+    public int expPoints;
+    public int diamonds;
+    public int freeDiamonds;
+    public int score;
+    public boolean onStrike;
+    public int lastSeenTime;
+    public boolean isTimeZoneOffsetSet;
+    public int timeZoneOffset;
+    public long nameChangeLockedTimeSeconds;
+
     public LogicClientAvatar() {
-        this.scene = new LogicScene();
+        this.scene = new LogicScene(1);
         this.nation = null;
 
         this.village = new LogicVillage(scene, nation);
     }
 
     public void encode(ByteStream stream) {
-        stream.writeLongLong(1);
-        stream.writeStringReference(""); // Likely  name
-        stream.writeInt(0); // reg state
-        stream.writeVInt(1); // level
-        stream.writeVInt(0); // reputation
-        stream.writeVInt(0);
-        stream.writeVInt(0); // culm valley rep
+        stream.writeLongLong(accountId);
+        stream.writeStringReference(name);
+        stream.writeInt(banner);
+        stream.writeVInt(expLevel);
+        stream.writeVInt(reputation);
+        stream.writeVInt(cumulativeReputation);
+        stream.writeVInt(cumulativeValleyReputation);
 
 
         LogicRawOutReflector dm =  new LogicRawOutReflector(stream);
         new DeliverableManager().reflect(dm);
 
-        if (false) { // maybe something to do with is new?
+        if (nation != null) {
             stream.writeBoolean(true);
             stream.writeLongLong(1);
         } else {
             stream.writeBoolean(false);
         }
 
-        stream.writeBoolean(false);
-        stream.writeString("");
-        stream.writeInt(8); // xp
-        stream.writeInt(0);
-        stream.writeInt(0);
-        stream.writeInt(0);
-        stream.writeInt(0);
+        stream.writeBoolean(nameSetByUser);
+        stream.writeString(""); // facebookId
+        stream.writeInt(expPoints);
+        stream.writeInt(diamonds);
+        stream.writeInt(freeDiamonds);
+        stream.writeInt(score);
+        stream.writeInt(0); // cumulative_purchased_diamonds
 
         final boolean isRaw = false;
         stream.writeBoolean(isRaw);
@@ -74,14 +83,18 @@ public class LogicClientAvatar {
 
         stream.writeLongLong(1);
         stream.writeLongLong(1);
-        stream.writeBoolean(false);
-        stream.writeInt(0);
-        stream.writeInt(0);
-        stream.writeBoolean(false);
-        stream.writeInt(0);
-        stream.writeLongLong(1);
-        stream.writeVInt(0);
-        stream.writeLongLong(1);
-        stream.writeVInt(0);
+        stream.writeBoolean(onStrike);
+        stream.writeInt(lastSeenTime);
+        stream.writeInt(0); // surveyState
+        stream.writeBoolean(isTimeZoneOffsetSet);
+        stream.writeInt(timeZoneOffset);
+        stream.writeLongLong(nameChangeLockedTimeSeconds);
+        stream.writeVInt(0); // totalSpendUSD
+        stream.writeLongLong(-1); // lastPurchaseTime
+        stream.writeVInt(0); // totalPurchaseCount
+    }
+
+    public static void createDefaultAvatar(long accountId) {
+        AvatarsManager.create(accountId);
     }
 }

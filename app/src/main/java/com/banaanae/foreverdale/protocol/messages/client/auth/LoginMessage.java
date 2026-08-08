@@ -1,6 +1,7 @@
 package com.banaanae.foreverdale.protocol.messages.client.auth;
 
 import com.banaanae.foreverdale.Server.Client;
+import com.banaanae.foreverdale.logic.avatar.LogicClientAvatar;
 import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.logic.server.LogicVersion;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
@@ -71,7 +72,12 @@ public class LoginMessage extends PiranhaMessage {
     @Override
     public void execute() {
         // TODO: verify user is authenticated and allowed
-        session.accountId = accountId;
+        if (accountId.toLong() != 0) {
+            session.accountId = accountId;
+        } else {
+            session.accountId = new LogicLong(0, 1);
+            LogicClientAvatar.createDefaultAvatar(session.accountId);
+        }
 
         new LoginOkMessage(session).send();
         new OwnHomeDataMessage(session).send();

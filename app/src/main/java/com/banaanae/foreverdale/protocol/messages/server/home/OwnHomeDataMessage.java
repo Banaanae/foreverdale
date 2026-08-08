@@ -1,11 +1,14 @@
 package com.banaanae.foreverdale.protocol.messages.server.home;
 
 import com.banaanae.foreverdale.Server.Client;
-import com.banaanae.foreverdale.logic.avatar.LogicClientAvatar;
+import com.banaanae.foreverdale.database.managers.AvatarsManager;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
+import com.banaanae.foreverdale.protocol.messages.server.auth.LoginFailedMessage;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
+import com.banaanae.foreverdale.titan.enums.LoginFailedReason;
 import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
 
+import java.sql.SQLException;
 import java.util.HexFormat;
 
 public class OwnHomeDataMessage extends PiranhaMessage {
@@ -17,9 +20,16 @@ public class OwnHomeDataMessage extends PiranhaMessage {
     @Override
     public void encode() {
         this.stream.writeInt(0);
-        this.stream.writeLongLong(1);
+        this.stream.writeLongLong(session.accountId.toLong());
 
-        new LogicClientAvatar().encode(stream); // TODO
+        try {
+            AvatarsManager.get(session.accountId.toLong()).encode(stream);
+        } catch (SQLException e) {
+            LoginFailedMessage failed = new LoginFailedMessage(session);
+            failed.errorCode = LoginFailedReason.CUSTOM.getCode();
+            failed.reason = "Null account: " + session.accountId.toLong();
+            return;
+        }
 
         this.stream.writeInt(1);
 

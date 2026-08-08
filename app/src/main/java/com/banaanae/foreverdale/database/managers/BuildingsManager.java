@@ -1,6 +1,9 @@
 package com.banaanae.foreverdale.database.managers;
 
 import com.banaanae.foreverdale.database.Database;
+import com.banaanae.foreverdale.logic.LogicGameDefines;
+import com.banaanae.foreverdale.logic.data.LogicData;
+import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,6 +11,60 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class BuildingsManager {
+    public static void create(long accountId, int globalId, LogicData data, int x, int y) throws SQLException {
+        String createObjectSql = """
+                INSERT INTO game_objects (owner_id, global_id, data, x, y)
+                VALUES (?, ?, ?, ?, ?)
+                RETURNING id
+                """;
+
+        String createBuildingSql = """
+                INSERT INTO buildings (id)
+                VALUES (?)
+                """;
+
+        try (Connection connection = Database.getConnection()) {
+
+            connection.setAutoCommit(false);
+
+            try {
+                int objectId;
+
+                // Create the game object and get its generated ID.
+                try (PreparedStatement statement = connection.prepareStatement(createObjectSql)) {
+
+                    statement.setLong(1, accountId);
+                    statement.setInt(2, globalId);
+                    statement.setInt(3, data.getGlobalId());
+                    statement.setInt(4, x);
+                    statement.setInt(5, y);
+
+                    try (ResultSet result = statement.executeQuery()) {
+                        if (!result.next()) {
+                            throw new SQLException("Failed to create game object");
+                        }
+
+                        objectId = result.getInt("id");
+                    }
+                }
+
+                // Create the building using the game object's ID.
+                try (PreparedStatement statement = connection.prepareStatement(createBuildingSql)) {
+
+                    statement.setInt(1, objectId);
+
+                    statement.executeUpdate();
+                }
+
+                connection.commit();
+
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
     public void move(long accountId, int globalId, int tileX, int tileY, int orientation) throws SQLException {
         String findSql = """
                 SELECT go.id

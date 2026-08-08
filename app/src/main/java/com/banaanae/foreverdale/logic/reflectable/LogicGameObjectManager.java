@@ -21,7 +21,7 @@ public class LogicGameObjectManager {
         this.firstClassId = firstClassId;
         this.gameObjTypeCount = gameObjTypeCount;
 
-        goRandom = new LogicRandom(1);
+        goRandom = new LogicRandom(1248);
     }
 
     public void reflect(LogicReflector reflector) {

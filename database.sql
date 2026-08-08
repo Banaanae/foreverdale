@@ -40,7 +40,7 @@ CREATE TABLE avatars
             REFERENCES accounts (account_id)
 );
 
-CREATE TABLE home
+CREATE TABLE homes
 (
     account_id                      bigint NOT NULL,
 
@@ -55,12 +55,11 @@ CREATE TABLE home
     diamonds                        int     DEFAULT 0,
     free_diamonds                   int     DEFAULT 0,
     score                           int     DEFAULT 0,
-    cumulative_purchased_diamonds   int     DEFAULT 0,
     on_strike                       bigint  DEFAULT 0,
-    last_seen_time                  int       NOT NULL,
+    last_seen_time                  int     NOT NULL,
     is_time_zone_offset_set         boolean DEFAULT false,
-    is_time_zone_offset             int     DEFAULT 0,
-    name_change_locked_time_seconds int     DEFAULT 0,
+    time_zone_offset                int     DEFAULT 0,
+    name_change_locked_time_seconds bigint  DEFAULT 0,
 
     CONSTRAINT pk_home PRIMARY KEY (account_id),
 
