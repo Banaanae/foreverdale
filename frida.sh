@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source c:/Users/Banaanae/Desktop/Github/Supercell/Foreverdale/venv/Scripts/activate
+
 if [ -z "$1" ]; then
     if [[ "$OSTYPE" == "linux-gnu"* ]]; then
         IP=$(ip route | grep default | awk '{print $3}' | xargs)

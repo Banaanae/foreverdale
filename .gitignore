@@ -7,3 +7,6 @@ out
 
 # Ignore Kotlin plugin data
 .kotlin
+
+# Log pipeouts
+*.txt
