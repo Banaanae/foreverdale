@@ -298,8 +298,7 @@ public class LogicRawOutReflector extends LogicReflector {
 
     @Override
     public void reflectReflectableReferenceBase(LogicReflectableReferenceBase value, String objectName, int reqType) {
-        boolean valid = value.isValid();
-        if (valid) {
+        if (value != null && value.isValid()) {
             int id = value.getId();
             checkReflectableIdRequiredType(id, reqType);
             stream.writeVInt(id);

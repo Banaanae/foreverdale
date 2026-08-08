@@ -1,15 +1,15 @@
 package com.banaanae.foreverdale.logic.component;
 
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
-import com.banaanae.foreverdale.logic.reflectable.LogicWorker;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicWorker;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LogicResidenceComponent extends LogicGameComponent {
-    public HashMap<Integer, LogicWorker> workers;
-    public ArrayList<Integer> new_workers;
+    public HashMap<Integer, LogicWorker> workers = new HashMap<>();
+    public ArrayList<Integer> new_workers = new ArrayList<>();
 
     public LogicResidenceComponent(LogicGameObject object) {
         super(object);
@@ -29,6 +29,6 @@ public class LogicResidenceComponent extends LogicGameComponent {
                 new ArrayList<>(workers.values()),
                 "workers", 1003
         );
-        reflector.reflectIntArray(new_workers, "new_workers");
+        reflector.reflectIntArray(new_workers, "new_workers"); // new house
     }
 }

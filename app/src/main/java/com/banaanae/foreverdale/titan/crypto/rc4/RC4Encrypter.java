@@ -2,10 +2,9 @@ package com.banaanae.foreverdale.titan.crypto.rc4;
 
 import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.titan.ArrayUtils;
-import com.banaanae.foreverdale.titan.crypto.StreamEncrypter.Encrypter;
 import java.util.HexFormat;
 
-public class RC4Encrypter implements Encrypter {
+public class RC4Encrypter {
     byte[] key;
     byte[] nonce;
     RC4 encryptStream;
@@ -19,13 +18,11 @@ public class RC4Encrypter implements Encrypter {
         encryptStream.update(keyNonce);
         decryptStream.update(keyNonce);
     }
-    
-    @Override
+
     public byte[] decrypt(int type, byte[] bytes) {
         return this.decryptStream.update(bytes);
     }
 
-    @Override
     public byte[] encrypt(int type, byte[] bytes) {
         return this.encryptStream.update(bytes);
     }

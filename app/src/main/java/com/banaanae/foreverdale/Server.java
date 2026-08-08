@@ -1,10 +1,12 @@
 package com.banaanae.foreverdale;
 
+import com.banaanae.foreverdale.database.Database;
 import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.protocol.LogicMessageFactory;
 import com.banaanae.foreverdale.networking.MessageHandler;
 import com.banaanae.foreverdale.networking.Packet;
 import com.banaanae.foreverdale.networking.Queue;
+import com.banaanae.foreverdale.titan.LogicLong;
 import com.banaanae.foreverdale.titan.ResourceManager;
 import com.banaanae.foreverdale.titan.crypto.StreamEncrypter;
 import java.net.ServerSocket;
@@ -14,6 +16,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.SocketAddress;
 import java.net.SocketException;
+import java.sql.Connection;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -29,6 +32,7 @@ public class Server {
         public Client(Socket socket) { this.socket = socket; }
         
         public int id;
+        public LogicLong accountId;
         public Queue queue;
         public StreamEncrypter crypto;
         public MessageHandler handler;
@@ -69,6 +73,19 @@ public class Server {
     }
     
     public void start(int port) throws IOException {
+        System.out.println("[Database] Connecting to database...");
+        try {
+            Database.init();
+
+            try (Connection connection = Database.getConnection()) {
+                System.out.println("[Database] Connection successful.");
+            }
+        } catch (Exception e) {
+            System.err.println("[Database] Failed to connect.");
+            e.printStackTrace();
+            return;
+        }
+
         ResourceManager.init();
         
         server = new ServerSocket(port);

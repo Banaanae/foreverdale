@@ -4,6 +4,7 @@ import com.banaanae.foreverdale.Server.Client;
 import com.banaanae.foreverdale.logic.server.LogicConfig;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
+
 import java.security.SecureRandom;
 
 public class ServerHelloMessage extends PiranhaMessage {

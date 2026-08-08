@@ -3,13 +3,10 @@ package com.banaanae.foreverdale.protocol.messages.client.home;
 import com.banaanae.foreverdale.Server;
 import com.banaanae.foreverdale.logic.command.LogicCommandManager;
 import com.banaanae.foreverdale.protocol.PiranhaMessage;
-import com.banaanae.foreverdale.protocol.messages.server.home.VerifyTimeResponseMessage;
+import com.banaanae.foreverdale.protocol.messages.server.home.Message24326;
 import com.banaanae.foreverdale.titan.LogicCompressedString;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
-import com.banaanae.foreverdale.titan.reflector.LogicRawInReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
-
-import java.util.Arrays;
 
 public class EndClientTurnMessage extends PiranhaMessage {
     LogicCompressedString string = null;
@@ -20,7 +17,6 @@ public class EndClientTurnMessage extends PiranhaMessage {
 
     public EndClientTurnMessage(byte[] payload, Server.Client session) {
         super(session);
-        System.out.println(Arrays.toString(payload));
         this.stream = DataStream.getByteStream(payload);
     }
 
@@ -29,6 +25,7 @@ public class EndClientTurnMessage extends PiranhaMessage {
         final LogicCompressedString compressedString = new LogicCompressedString();
         compressedString.decode(stream);
         this.string1 = compressedString.getString();
+        System.out.println(string1);
         stream.readLongLong();
         stream.readLongLong();
         stream.readInt();
@@ -38,7 +35,7 @@ public class EndClientTurnMessage extends PiranhaMessage {
         if (hasCommands) {
             final int count = stream.readVInt();
             for (int i = 0; i < count; i++) {
-                LogicCommandManager.decodeCommand(stream);
+                LogicCommandManager.decodeCommand(stream, session);
             }
         } else {
             stream.readInt(); // Always 0
@@ -68,6 +65,7 @@ public class EndClientTurnMessage extends PiranhaMessage {
     @Override
     public void execute() {
         // todo: db
+        new Message24326(session).send();
     }
 
     @Override

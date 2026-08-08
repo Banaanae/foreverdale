@@ -1,12 +1,16 @@
 package com.banaanae.foreverdale.logic.containers;
 
 import com.banaanae.foreverdale.logic.LogicGameDefines;
+import com.banaanae.foreverdale.logic.component.LogicResidenceComponent;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;
 import com.banaanae.foreverdale.logic.reflectable.*;
-import com.banaanae.foreverdale.titan.random.LogicRandom;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicBuilding;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicCart;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicObstacle;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicWorker;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -52,7 +56,7 @@ public class LogicScene {
         LogicBuilding fountain = new LogicBuilding();
         fountain.init(fountainData);
         fountain.setPositionXY(40 * TILE_SIZE, 23 * TILE_SIZE);
-        fountain.state = 1;
+        fountain.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //fountain.prod_ms = 14400000;
         objMan.addGameObject(fountain, -1);
 
@@ -119,6 +123,7 @@ public class LogicScene {
         LogicBuilding clayPit1 = new LogicBuilding();
         clayPit1.init(clayPitData);
         clayPit1.setPositionXY(41 * TILE_SIZE, 48 * TILE_SIZE);
+        clayPit1.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //clayPit1.prod_ms = 14400000;
         objMan.addGameObject(clayPit1, -1);
 
@@ -126,18 +131,21 @@ public class LogicScene {
         LogicBuilding stoneMine1 = new LogicBuilding();
         stoneMine1.init(stoneMineData);
         stoneMine1.setPositionXY(50 * TILE_SIZE, 15 * TILE_SIZE);
+        stoneMine1.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //stoneMine1.prod_ms = 14400000;
         objMan.addGameObject(stoneMine1, -1);
 
         LogicBuilding stoneMine2 = new LogicBuilding();
         stoneMine2.init(stoneMineData);
         stoneMine2.setPositionXY(12 * TILE_SIZE, 54 * TILE_SIZE);
+        stoneMine2.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //stoneMine2.prod_ms = 14400000;
         objMan.addGameObject(stoneMine2, -1);
 
         LogicBuilding clayPit2 = new LogicBuilding();
         clayPit2.init(clayPitData);
         clayPit2.setPositionXY(17 * TILE_SIZE, 16 * TILE_SIZE);
+        clayPit2.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //clayPit2.prod_ms = 14400000;
         objMan.addGameObject(clayPit2, -1);
 
@@ -145,18 +153,21 @@ public class LogicScene {
         LogicBuilding managedForest1 = new LogicBuilding();
         managedForest1.init(managedForestData);
         managedForest1.setPositionXY(27 * TILE_SIZE, 54 * TILE_SIZE);
+        managedForest1.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //managedForest1.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest1, -1);
 
         LogicBuilding managedForest2 = new LogicBuilding();
         managedForest2.init(managedForestData);
         managedForest2.setPositionXY(12 * TILE_SIZE, 33 * TILE_SIZE);
+        managedForest2.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //managedForest2.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest2, -1);
 
         LogicBuilding managedForest3 = new LogicBuilding();
         managedForest3.init(managedForestData);
         managedForest3.setPositionXY(36 * TILE_SIZE, 10 * TILE_SIZE);
+        managedForest3.state = LogicGameDefines.BUILDING_STATES.UNCONSTRUCTED;
         //managedForest3.spawn_progress = new ArrayList<>(List.of(1));
         objMan.addGameObject(managedForest3, -1);
         
@@ -228,6 +239,10 @@ public class LogicScene {
         LogicWorker carolina = new LogicWorker();
         LogicData wData = LogicDataTables.getDataByName("carolina_worker_01", 31);
         carolina.init(wData);
+        carolina.setPositionXY(house.x - 200, house.y - 200);
+        carolina.hangout = new LogicReflectableReferenceBase(house);
+        LogicResidenceComponent rc = (LogicResidenceComponent) house.components.get(3);
+        rc.workers.put(100300000, carolina);
         objMan.addGameObject(carolina, -1);
 
         // ==============

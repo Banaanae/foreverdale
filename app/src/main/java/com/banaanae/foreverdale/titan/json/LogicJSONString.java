@@ -13,7 +13,7 @@ public class LogicJSONString extends LogicJSONNode {
     
     @Override
     public void writeToString(StringBuilder sb) {
-        sb.append(value);
+        LogicJSONParser.writeString(value, sb);
     }
     
     @Override

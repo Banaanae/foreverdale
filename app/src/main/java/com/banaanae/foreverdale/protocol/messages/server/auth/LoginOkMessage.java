@@ -24,7 +24,7 @@ public class LoginOkMessage extends PiranhaMessage {
     public void encode() {
         this.stream.writeLong(new LogicLong(0, 1));
         this.stream.writeLongLong(1);
-        this.stream.writeString("");
+        this.stream.writeString("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
         this.stream.writeString("");
         this.stream.writeString("");
         this.stream.writeInt(11);
