@@ -19,6 +19,8 @@ dependencies {
     // For crypto:
     implementation project(":Blake2b")
     implementation project(":tweetnacl-java")
+    implementation 'com.zaxxer:HikariCP:7.1.0'
+    implementation 'org.postgresql:postgresql:42.7.13'
 
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter

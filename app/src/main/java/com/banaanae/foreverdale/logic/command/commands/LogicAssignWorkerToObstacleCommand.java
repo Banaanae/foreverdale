@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicAssignWorkerToObstacleCommand extends LogicCommand {
     public LogicAssignWorkerToObstacleCommand(Server.Client client) {
-        super();
+        super(client);
     }
 
     @Override

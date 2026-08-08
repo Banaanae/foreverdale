@@ -43,6 +43,7 @@ public class LogicCommandManager {
             case 2: return new Command2(client);
             case 3: return new Command3(client);
             case 7: return new Command7(client);
+            case 8: return new Command8(client);
             case 12: return new Command12(client);
             case 26: return new Command26(client);
             case 27: return new Command27(client);

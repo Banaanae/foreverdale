@@ -6,7 +6,7 @@ import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class Command614 extends LogicCommand {
     public Command614(Server.Client client) {
-        super();
+        super(client);
     }
 
     @Override
