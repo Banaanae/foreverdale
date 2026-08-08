@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.logic.command;
 
+import com.banaanae.foreverdale.Server;
 import com.banaanae.foreverdale.titan.json.LogicJSONHelper;
 import com.banaanae.foreverdale.titan.json.LogicJSONNode;
 import com.banaanae.foreverdale.titan.json.LogicJSONObject;
@@ -11,9 +12,13 @@ public abstract class LogicCommand {
     long t;
     long nid;
 
-    public LogicCommand() {
+    protected Server.Client client;
+
+    public LogicCommand(Server.Client client) {
         t = 0;
         nid = 0;
+
+        this.client = client;
     }
 
     public abstract void execute();

@@ -1,8 +1,13 @@
 package com.banaanae.foreverdale.logic.avatar;
 
+import com.banaanae.foreverdale.logic.reflectable.nation.LogicNationMember;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
+import java.util.ArrayList;
+
 public class LogicNation {
+    public ArrayList<LogicNationMember> members = new ArrayList<>();
+
     public LogicNation() {
 
     }
@@ -42,7 +47,7 @@ public class LogicNation {
 
         reflector.reflectInt(1, "rand_index", 0);
         reflector.reflectInt(1, "rand_gen", 0);
-        // members 1005
+        reflector.reflectReflectableArray(members, "members", 1005);
         reflector.reflectInt(0, "vote_c", 0);
         // votes 1200
         reflector.reflectArray(0, "perks");

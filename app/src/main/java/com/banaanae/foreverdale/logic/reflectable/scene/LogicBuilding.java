@@ -28,7 +28,7 @@ public class LogicBuilding extends LogicGameObjectData {
         reflector.reflectInt(orientation, "orientation", 0);
         reflector.reflectInt(roofc, "roofc", 0); // ..colour?
         reflector.reflectBool(stored, "stored", false);
-        reflector.reflectReflectablePointerBase(skin, "skin", 0);
+        reflector.reflectReflectablePointerBase(skin, "skin", 88);
     }
 
     @Override

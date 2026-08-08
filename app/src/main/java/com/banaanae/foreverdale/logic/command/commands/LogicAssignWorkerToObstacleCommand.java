@@ -1,9 +1,14 @@
 package com.banaanae.foreverdale.logic.command.commands;
 
+import com.banaanae.foreverdale.Server;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class LogicAssignWorkerToObstacleCommand extends LogicCommand {
+    public LogicAssignWorkerToObstacleCommand(Server.Client client) {
+        super();
+    }
+
     @Override
     public void execute() {
 

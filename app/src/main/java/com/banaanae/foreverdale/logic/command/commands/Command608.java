@@ -1,10 +1,15 @@
 package com.banaanae.foreverdale.logic.command.commands;
 
+import com.banaanae.foreverdale.Server;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 public class Command608 extends LogicCommand {
     int ev_gid = 0;
+
+    public Command608(Server.Client client) {
+        super(client);
+    }
 
     @Override
     public int getCommandType() {

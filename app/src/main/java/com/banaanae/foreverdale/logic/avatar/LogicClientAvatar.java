@@ -20,12 +20,13 @@ import java.util.List;
 
 public class LogicClientAvatar {
     LogicScene scene;
-    LogicVillage village;
-    LogicNation nation;
+
+    public LogicVillage village;
+    public LogicNation nation;
 
     public LogicClientAvatar() {
         this.scene = new LogicScene();
-        this.nation = new LogicNation();
+        this.nation = null;
 
         this.village = new LogicVillage(scene, nation);
     }
@@ -43,7 +44,7 @@ public class LogicClientAvatar {
         LogicRawOutReflector dm =  new LogicRawOutReflector(stream);
         new DeliverableManager().reflect(dm);
 
-        if (true) { // maybe something to do with is new?
+        if (false) { // maybe something to do with is new?
             stream.writeBoolean(true);
             stream.writeLongLong(1);
         } else {

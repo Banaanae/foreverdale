@@ -1,6 +1,7 @@
 package com.banaanae.foreverdale.logic.avatar;
 
 import com.banaanae.foreverdale.logic.containers.LogicScene;
+import com.banaanae.foreverdale.logic.reflectable.nation.LogicNationMember;
 import com.banaanae.foreverdale.logic.unknown.ntf;
 import com.banaanae.foreverdale.titan.random.LogicRandom;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -130,7 +131,7 @@ public class LogicVillage {
         reflector.reflectRandom(new LogicRandom(1 + (int) Math.floor(Math.random() * 10)), "workerRandom");
         reflector.reflectRandom(new LogicRandom(1 + (int) Math.floor(Math.random() * 10)), "lvlRandom");
         reflector.reflectBool(false, "on_strike", false);
-        reflector.reflectBool(false, "joined_nation", false);
+        boolean joinedValley = reflector.reflectBool(nation != null, "joined_nation", false);
         reflector.reflectInt(0, "own_act_c", 0);
 
         reflector.reflectBool(false, "help_opened", false);
@@ -200,10 +201,10 @@ public class LogicVillage {
         reflector.reflectArray(0, "known");
         // ^ if 0 goto LABEL_51
 
-        final boolean playerHasJoinedValley = false; // temp for now
-        if (playerHasJoinedValley) {
+        if (joinedValley) {
             // sub_3A6DFC
             reflector.reflectObject("nation");
+            assert nation != null;
             nation.reflect(reflector);
             reflector.reflectExitObject();
         }

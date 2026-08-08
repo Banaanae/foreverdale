@@ -9,8 +9,8 @@ public class LogicConfig {
     // Patcher
     
     public static final class Queue {
-        public static final int MAX_SIZE = 1024;
-        public static final boolean DISCONNECT_ON_OVERFILL = true;
+        public static final int MAX_SIZE = Integer.MAX_VALUE;
+        public static final boolean DISCONNECT_ON_OVERFILL = false;
         public static final boolean WARN_ON_OVERFILL = true;
     }
     
@@ -23,7 +23,7 @@ public class LogicConfig {
     // Logger
 
     public static final class Crypto {
-        public static final boolean ACTIVATED = true;
+        public static final boolean ACTIVATED = false;
         public static final int TYPE = CryptoTypes.PEPPER;
         
         public static final class RC4 {
