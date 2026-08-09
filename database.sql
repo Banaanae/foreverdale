@@ -1,6 +1,6 @@
 CREATE TABLE accounts
 (
-    account_id    bigint PRIMARY KEY,
+    account_id    bigserial PRIMARY KEY,
     account_token varchar(40) NOT NULL,
     mute_duration int,
     ban_duration  int,
@@ -56,7 +56,7 @@ CREATE TABLE homes
     free_diamonds                   int     DEFAULT 0,
     score                           int     DEFAULT 0,
     on_strike                       bigint  DEFAULT 0,
-    last_seen_time                  int     NOT NULL,
+    last_seen_time                  int    NOT NULL,
     is_time_zone_offset_set         boolean DEFAULT false,
     time_zone_offset                int     DEFAULT 0,
     name_change_locked_time_seconds bigint  DEFAULT 0,
@@ -394,9 +394,9 @@ CREATE TABLE unknown_worker_comp
 
 CREATE TABLE nations
 (
-    id                      int PRIMARY KEY,
+    id                      bigserial PRIMARY KEY,
 
-    ff_lock                 bigint DEFAULT 0, -- probably bool
+    ff_lock                 bigint DEFAULT 0,
     offset_time             bigint DEFAULT 0,
     created_time            bigint DEFAULT 0,
     badge_info              int    DEFAULT 0,
@@ -408,10 +408,11 @@ CREATE TABLE nations
     max_member_count        int    DEFAULT 0,
     castle_level            int    DEFAULT 0,
     monument_level          int    DEFAULT 0,
-    last_member_joined_tick int    DEFAULT 0,
-    prefered_language_id    int    DEFAULT 0,
-    _desc                    text  DEFAULT '',
+    last_member_joined_tick bigint DEFAULT 0,
+    preferred_language_id   int    DEFAULT 0,
+    _desc                   text   DEFAULT '',
     min_level               int    DEFAULT 0,
+    min_rep                 int    DEFAULT 0,
     type                    int    DEFAULT 0,
     create_type             int    DEFAULT 0,
     access_type             int    DEFAULT 0,
@@ -441,7 +442,7 @@ CREATE TABLE nation_members
     hi_tech    int     DEFAULT 0,
     online     bigint  DEFAULT 0,
     inactive   bigint  DEFAULT 0,
-    new        bigint  DEFAULT 0,
+    new        boolean DEFAULT false,
 
 
     CONSTRAINT pk_nation PRIMARY KEY (nation_id, account_id),

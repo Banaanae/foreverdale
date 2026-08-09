@@ -4,7 +4,7 @@ console.log(Process.getModuleByName('libg.so').base)
 const base = Process.getModuleByName('libg.so').base
 const strCtor = new NativeFunction(base.add(0xA130F8), "pointer", ["pointer", "pointer"]); // Done
 
-let ip = "192.168.1.85"
+let ip = "192.168.1.35"
 let port = "3074"
 Interceptor.attach(base.add(0x920CF4), {
   onEnter(args) {

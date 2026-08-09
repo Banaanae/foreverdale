@@ -50,7 +50,7 @@ public class LogicGameObjectManager {
             obj.setReflectableId(GlobalID.createGlobalId(type, container.reflectables.size()));
             container.add(obj);
         } else {
-            container.add(obj, id);
+            container.add(obj);
         }
     }
 }

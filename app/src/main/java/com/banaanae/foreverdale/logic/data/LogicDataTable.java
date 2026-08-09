@@ -358,7 +358,7 @@ public class LogicDataTable {
         return null;
     }
 
-    public Object getItemById(int globalId) {
+    public LogicData getItemById(int globalId) {
         final int instanceId = GlobalID.getInstanceId(globalId);
 
         if (instanceId < 0 || instanceId >= this.items.size()) {

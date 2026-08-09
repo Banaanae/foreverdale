@@ -2,6 +2,9 @@ package com.banaanae.foreverdale.database.managers;
 
 import com.banaanae.foreverdale.database.Database;
 import com.banaanae.foreverdale.logic.avatar.LogicClientAvatar;
+import com.banaanae.foreverdale.logic.avatar.LogicNation;
+import com.banaanae.foreverdale.logic.avatar.LogicVillage;
+import com.banaanae.foreverdale.logic.containers.LogicScene;
 import com.banaanae.foreverdale.titan.time.xTimer;
 
 import java.sql.Connection;
@@ -26,16 +29,31 @@ public class AvatarsManager {
                 VALUES (?, 1, 8, 5, 5, ?);
                 """;
 
-        try (Connection connection = Database.getConnection()) {
-            PreparedStatement accountStatement = connection.prepareStatement(account);
-            accountStatement.setLong(1, accountId);
+        try (Connection connection = Database.getConnection();
+             PreparedStatement accountStatement = connection.prepareStatement(account);
+             PreparedStatement avatarsStatement = connection.prepareStatement(avatars);
+             PreparedStatement homeStatement = connection.prepareStatement(home)) {
 
-            PreparedStatement avatarsStatement = connection.prepareStatement(avatars);
-            avatarsStatement.setLong(1, accountId);
+            connection.setAutoCommit(false);
 
-            PreparedStatement homeStatement = connection.prepareStatement(home);
-            homeStatement.setLong(1, accountId);
-            homeStatement.setInt(6, xTimer.getSecondsSince1970());
+            try {
+                accountStatement.setLong(1, accountId);
+                accountStatement.setString(2, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+
+                avatarsStatement.setLong(1, accountId);
+
+                homeStatement.setLong(1, accountId);
+                homeStatement.setInt(2, xTimer.getSecondsSince1970());
+
+                accountStatement.executeUpdate();
+                avatarsStatement.executeUpdate();
+                homeStatement.executeUpdate();
+
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
         }
     }
 
@@ -58,9 +76,9 @@ public class AvatarsManager {
                     on_strike,
                     last_seen_time,
                     is_time_zone_offset_set,
-                    is_time_zone_offset,
+                    time_zone_offset,
                     name_change_locked_time_seconds
-                FROM home
+                FROM homes
                 WHERE account_id = ?
                 """;
 
@@ -94,12 +112,20 @@ public class AvatarsManager {
                 avatar.lastSeenTime = result.getInt("last_seen_time");
                 avatar.isTimeZoneOffsetSet = result.getBoolean("is_time_zone_offset_set");
                 avatar.timeZoneOffset = result.getInt("time_zone_offset");
-                avatar.nameChangeLockedTimeSeconds = result.getLong("name_change_locked_in_seconds");
+                avatar.nameChangeLockedTimeSeconds = result.getLong("name_change_locked_time_seconds");
 
-                avatar.nation = null; // TODO
+                avatar.scene = new LogicScene(accountId);
+
+                avatar.nation = NationsManager.getByPlayer(accountId);
+                avatar.village = getVillage(accountId, avatar.scene, avatar.nation);
 
                 return avatar;
             }
         }
+    }
+
+    private static LogicVillage getVillage(long accountId, LogicScene scene, LogicNation nation) {
+        LogicVillage village = new LogicVillage(scene, nation);
+        return village;
     }
 }

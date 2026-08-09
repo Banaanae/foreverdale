@@ -21,6 +21,7 @@ public class LogicCommandManager {
         if (cmd != null) {
             System.out.println(cmd.getClass().getSimpleName());
             reflectClientCommand(cmd, stream);
+            cmd.execute();
         }
         return cmd;
     }

@@ -9,6 +9,7 @@ import com.banaanae.foreverdale.titan.enums.LoginFailedReason;
 import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
 
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.HexFormat;
 
 public class OwnHomeDataMessage extends PiranhaMessage {
@@ -27,7 +28,9 @@ public class OwnHomeDataMessage extends PiranhaMessage {
         } catch (SQLException e) {
             LoginFailedMessage failed = new LoginFailedMessage(session);
             failed.errorCode = LoginFailedReason.CUSTOM.getCode();
-            failed.reason = "Null account: " + session.accountId.toLong();
+            failed.reason = "null account brah";
+            e.printStackTrace();
+            failed.send();
             return;
         }
 

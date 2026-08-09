@@ -12,7 +12,7 @@ import java.util.List;
 
 public class LogicVillage {
     private final LogicScene scene;
-    private final LogicNation nation;
+    public final LogicNation nation;
 
     public LogicVillage(LogicScene scene, LogicNation nation) {
         this.scene = scene;

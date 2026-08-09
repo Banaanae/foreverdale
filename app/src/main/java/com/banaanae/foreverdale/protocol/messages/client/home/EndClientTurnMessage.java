@@ -65,7 +65,6 @@ public class EndClientTurnMessage extends PiranhaMessage {
     @Override
     public void execute() {
         // todo: db
-        new Message24326(session).send();
     }
 
     @Override

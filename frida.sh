@@ -17,13 +17,13 @@ else
     if [[ $1 = "-h" || $1 = "--help" ]]; then
         echo "Usage: frida.sh [ip] [port]"
         echo "       ip - IP override, if omitted uses your private IPv4"
-        echo "       port - Port override, uses 9339 if omitted"
+        echo "       port - Port override, uses 3074 if omitted"
         exit 0
     fi
     IP=$1
 fi
 
-PORT=${2:-9339}
+PORT=${2:-3074}
 
 APP_PATH="com.supercell.everdale"
 ACTIVITY="com.supercell.valleysandvillages.GameApp"

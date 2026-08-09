@@ -9,9 +9,10 @@ import com.banaanae.foreverdale.titan.json.LogicJSONParser;
 import com.banaanae.foreverdale.titan.reflector.LogicJSONOutReflector;
 import com.banaanae.foreverdale.titan.reflector.LogicRawOutReflector;
 
-public class LogicClientAvatar {
-    LogicScene scene;
+import java.sql.SQLException;
 
+public class LogicClientAvatar {
+    public LogicScene scene;
     public LogicVillage village;
     public LogicNation nation;
 
@@ -34,10 +35,6 @@ public class LogicClientAvatar {
     public long nameChangeLockedTimeSeconds;
 
     public LogicClientAvatar() {
-        this.scene = new LogicScene(1);
-        this.nation = null;
-
-        this.village = new LogicVillage(scene, nation);
     }
 
     public void encode(ByteStream stream) {
@@ -78,7 +75,9 @@ public class LogicClientAvatar {
         } else {
             final LogicJSONOutReflector reflector = new LogicJSONOutReflector(new LogicJSONObject());
             village.reflect(reflector);
-            stream.writeString(LogicJSONParser.createJSONString(reflector.currentObject, 64));
+            String homeJson = LogicJSONParser.createJSONString(reflector.currentObject, 64);
+            System.out.println(homeJson);
+            stream.writeString(homeJson);
         }
 
         stream.writeLongLong(1);
@@ -95,6 +94,10 @@ public class LogicClientAvatar {
     }
 
     public static void createDefaultAvatar(long accountId) {
-        AvatarsManager.create(accountId);
+        try {
+            AvatarsManager.create(accountId);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

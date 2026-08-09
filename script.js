@@ -1,6 +1,6 @@
-const logExceptions = true
+const logExceptions = false
 const dev = true
-const doTempTests = true // dev must be true
+const doTempTests = false // dev must be true
 
 function exceptionHandler() {
     console.log("Enabling exception handler")
@@ -102,7 +102,7 @@ function killArxan() {
 
 function setupHost(ip, port) {
     ip = ip || "127.0.0.1"
-    port = port || "9339"
+    port = port || "3074"
     Interceptor.attach(base.add(0x920CF4), {
         onEnter(args) {
             strCtor(args[1], Memory.allocUtf8String(ip));

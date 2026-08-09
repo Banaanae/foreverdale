@@ -3,12 +3,15 @@ package com.banaanae.foreverdale.database.managers;
 import com.banaanae.foreverdale.database.Database;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.data.LogicData;
+import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
+import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingSkinData;
+import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicBuilding;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class BuildingsManager {
     public static void create(long accountId, int globalId, LogicData data, int x, int y) throws SQLException {
@@ -65,7 +68,7 @@ public class BuildingsManager {
         }
     }
 
-    public void move(long accountId, int globalId, int tileX, int tileY, int orientation) throws SQLException {
+    public static void move(long accountId, int globalId, int tileX, int tileY, int orientation) throws SQLException {
         String findSql = """
                 SELECT go.id
                 FROM game_objects go
@@ -128,5 +131,28 @@ public class BuildingsManager {
                 throw e;
             }
         }
+    }
+
+    public static LogicBuilding load(ResultSet rs) throws SQLException {
+        LogicBuilding building = new LogicBuilding();
+
+        building.state = rs.getInt("state");
+
+        Array sitesArray = rs.getArray("sites");
+        if (sitesArray != null) {
+            Integer[] sites = (Integer[]) sitesArray.getArray();
+            building.sites = new ArrayList<>(Arrays.asList(sites));
+        }
+
+        building.orientation = rs.getInt("orientation");
+        building.roofc = rs.getInt("roofc");
+        building.stored = rs.getBoolean("stored");
+
+        Integer skin = (Integer) rs.getObject("skin");
+        if (skin != null) {
+            building.skin = (LogicBuildingSkinData) LogicDataTables.getDataById(skin);
+        }
+
+        return building;
     }
 }

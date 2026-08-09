@@ -2,10 +2,36 @@ package com.banaanae.foreverdale.logic.avatar;
 
 import com.banaanae.foreverdale.logic.reflectable.nation.LogicNationMember;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
+import com.banaanae.foreverdale.titan.time.xTimer;
 
 import java.util.ArrayList;
 
 public class LogicNation {
+    public long id;
+
+    public long ffLock;
+    public long createdTime;
+    public int badgeInfo;
+    public int expLevel;
+    public int expPoints;
+    public int challengeScore;
+    public String name;
+    public int memberCount;
+    public int maxMemberCount;
+    public int castleLevel;
+    public int monumentLevel;
+    public long lastMemberJoinedTick;
+    public int preferredLanguageId;
+    public String desc;
+    public int minLevel;
+    public int minRep;
+    public int type;
+    public int createType;
+    public int accessType;
+    public int matchType;
+    public String chatLocale;
+    public int colorIndex;
+
     public ArrayList<LogicNationMember> members = new ArrayList<>();
 
     public LogicNation() {
@@ -13,35 +39,35 @@ public class LogicNation {
     }
 
     public void reflect(LogicReflector reflector) {
-        reflector.reflectLong(0, "ff_lock", 0);
+        reflector.reflectLong(ffLock, "ff_lock", 0);
         reflector.reflectInt(11, "version", 0);
-        reflector.reflectObject("time");
+        /*reflector.reflectObject("time");
         // sub_82D054
-        reflector.reflectLong((long) Math.floor(System.currentTimeMillis() / 1000), "tick", 0);
-        reflector.reflectExitObject();
+        reflector.reflectLong(xTimer.getNativeTime(), "tick", 0);
+        reflector.reflectExitObject();*/
         reflector.reflectLong(0, "offset_time", 0);
         // sub_868744
-        reflector.reflectLong(1, "id", 0);
-        reflector.reflectLong(0, "createdTime", 0);
-        reflector.reflectInt(0, "badgeInfo", 0);
-        reflector.reflectInt(1, "expLevel", 0);
-        reflector.reflectInt(8, "expPoints", 0);
-        reflector.reflectInt(0, "challengeScore", 0);
-        reflector.reflectString("nation name", "name", "");
-        reflector.reflectInt(1, "memberCount", 0);
-        reflector.reflectInt(1, "maxMemberCount", 0);
-        reflector.reflectInt(0, "castleLevel", 0);
-        reflector.reflectInt(0, "monumentLevel", 0);
-        reflector.reflectInt(0, "lastMemberJoinedTick", 0);
-        reflector.reflectInt(1, "preferredLanguageId", 0);
-        reflector.reflectString("description lol", "desc", "");
-        reflector.reflectInt(1, "minLevel", 0);
-        reflector.reflectInt(0, "minRep", 0);
-        reflector.reflectInt(0, "type", 0);
-        reflector.reflectInt(0, "createType", 0);
-        reflector.reflectInt(0, "accessType", 0);
-        reflector.reflectInt(1, "matchType", 1);
-        reflector.reflectString("English", "chatLocale", "");
+        reflector.reflectLong(id, "id", 0);
+        reflector.reflectLong(createdTime, "createdTime", 0);
+        reflector.reflectInt(badgeInfo, "badgeInfo", 0);
+        reflector.reflectInt(expLevel, "expLevel", 0);
+        reflector.reflectInt(expPoints, "expPoints", 0);
+        reflector.reflectInt(challengeScore, "challengeScore", 0);
+        reflector.reflectString(name, "name", "");
+        reflector.reflectInt(memberCount, "memberCount", 0);
+        reflector.reflectInt(maxMemberCount, "maxMemberCount", 0);
+        reflector.reflectInt(castleLevel, "castleLevel", 0);
+        reflector.reflectInt(monumentLevel, "monumentLevel", 0);
+        reflector.reflectLong(lastMemberJoinedTick, "lastMemberJoinedTick", 0);
+        reflector.reflectInt(preferredLanguageId, "preferredLanguageId", 0);
+        reflector.reflectString(desc, "desc", "");
+        reflector.reflectInt(minLevel, "minLevel", 0);
+        reflector.reflectInt(minRep, "minRep", 0);
+        reflector.reflectInt(type, "type", 0);
+        reflector.reflectInt(createType, "createType", 0);
+        reflector.reflectInt(accessType, "accessType", 0);
+        reflector.reflectInt(matchType, "matchType", 1);
+        reflector.reflectString(chatLocale, "chatLocale", "");
         reflector.reflectArray(0, "tags");
         // ^ if 0 return
 
@@ -63,7 +89,7 @@ public class LogicNation {
         // Dynamic reflectNextReflectable (a1 + 31) + 24
         // log 1010
         reflector.reflectInt(0, "nlog", 0);
-        reflector.reflectInt(0, "colorIndex", 0);
+        reflector.reflectInt(colorIndex, "colorIndex", 0);
         // trel 1001
     }
 }

@@ -42,8 +42,19 @@ public abstract class LogicDataTables {
     }
 
     public static LogicData getDataByName(String name, int tableId) {
-        if (LogicDataTables.tables.get(tableId) != null)
-            return LogicDataTables.tables.get(tableId).getDataByName(name);
+        LogicDataTable table = LogicDataTables.tables.get(tableId);
+        if (table != null)
+            return table.getDataByName(name);
+
+        return null;
+    }
+
+    public static LogicData getDataById(int id) {
+        LogicDataTable table = LogicDataTables.tables.get(
+                GlobalID.getClassId(id)
+        );
+        if (table != null)
+            return table.getItemById(id);
 
         return null;
     }

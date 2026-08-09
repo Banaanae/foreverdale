@@ -72,11 +72,12 @@ public class LoginMessage extends PiranhaMessage {
     @Override
     public void execute() {
         // TODO: verify user is authenticated and allowed
-        if (accountId.toLong() != 0) {
-            session.accountId = accountId;
+        if (true) {
+            // System.out.println("User logged in:" + accountId.toLong());
+            session.accountId = new LogicLong(0, 1); // accountId;
         } else {
             session.accountId = new LogicLong(0, 1);
-            LogicClientAvatar.createDefaultAvatar(session.accountId);
+            LogicClientAvatar.createDefaultAvatar(session.accountId.toLong());
         }
 
         new LoginOkMessage(session).send();
