@@ -13,12 +13,14 @@ import com.banaanae.foreverdale.logic.reflectable.scene.LogicBuilding;
 import com.banaanae.foreverdale.logic.reflectable.scene.LogicCart;
 import com.banaanae.foreverdale.logic.reflectable.scene.LogicObstacle;
 import com.banaanae.foreverdale.logic.reflectable.scene.LogicWorker;
+import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableContainerBase;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectableReferenceBase;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Map;
 
 public class LogicScene {
@@ -426,6 +428,7 @@ public class LogicScene {
 
     public void loadObjects() {
         ArrayList<LogicGameObject> objects = GameObjectsManager.getAllObjects(accountId);
+        objects.sort(Comparator.comparingInt(LogicReflectable::getReflectableId));
         for (LogicGameObject obj : objects) {
             objMan.addGameObject(obj, obj.getReflectableId());
         }

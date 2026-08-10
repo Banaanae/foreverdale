@@ -50,7 +50,9 @@ public class LogicReflectableContainerBase {
         return null;
     }
 
-    public void add(LogicReflectable reflectable, int id) {
+    public void add(LogicReflectable reflectable, int globalId) {
+        int id = GlobalID.getInstanceId(globalId);
+        reflectables.ensureCapacity(id);
         reflectables.add(id, reflectable);
     }
 
