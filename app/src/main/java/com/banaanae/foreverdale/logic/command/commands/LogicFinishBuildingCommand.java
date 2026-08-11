@@ -1,17 +1,26 @@
 package com.banaanae.foreverdale.logic.command.commands;
 
 import com.banaanae.foreverdale.Server;
+import com.banaanae.foreverdale.database.managers.BuildingsManager;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
+import java.sql.SQLException;
+
 public class LogicFinishBuildingCommand extends LogicCommand {
+    int m_flags;
+
     public LogicFinishBuildingCommand(Server.Client client) {
         super(client);
     }
 
     @Override
     public void execute() {
-
+        try {
+            BuildingsManager.setState(client.id, m_flags, 0);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -21,7 +30,7 @@ public class LogicFinishBuildingCommand extends LogicCommand {
 
     @Override
     public void reflect(LogicReflector reflector) {
-        reflector.reflectInt(0, "m_flags", 0);
+        m_flags = reflector.reflectInt(m_flags, "m_flags", 0);
         super.reflect(reflector);
     }
 }

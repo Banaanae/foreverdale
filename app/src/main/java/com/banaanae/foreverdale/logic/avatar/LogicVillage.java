@@ -176,14 +176,19 @@ public class LogicVillage {
         reflector.reflectExitObject();
 
         //sub_4460F8
-        /*reflector.reflectObject("missionManager");
-        reflector.reflectString("", "mn", "");
+        reflector.reflectObject("missionManager");
+        reflector.reflectString("", "mn", LogicReflector.DEFAULT_STRING);
         reflector.reflectInt(0, "s", 0);
         reflector.reflectBool(false, "r", false);
-        reflector.reflectIntArray(new ArrayList<>(), "et");
-        reflector.reflectArray(0, "ed");
-        reflector.reflectIntArray(new ArrayList<>(), "ev");
-        reflector.reflectExitObject();*/
+        ArrayList<Integer> et = new ArrayList<>();
+        //et.add(400000);
+        reflector.reflectIntArray(et, "et");
+        if (reflector.reflectArray(0, "ed") > 0) {
+
+        } else {
+            reflector.reflectIntArray(new ArrayList<>(), "ev");
+        }
+        reflector.reflectExitObject();
 
         //sub_927EB4
         /*reflector.reflectObject("ttphelp");

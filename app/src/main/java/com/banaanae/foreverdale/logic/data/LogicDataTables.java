@@ -64,7 +64,9 @@ public abstract class LogicDataTables {
         return new LogicDataTable(table, id);
     }
 
-    public LogicDataTable getTable(int tableIdx) {
+    public static LogicDataTable getTable(int tableIdx) {
+        if (!tables.containsKey(tableIdx))
+            return null;
         return tables.get(tableIdx);
     }
 }

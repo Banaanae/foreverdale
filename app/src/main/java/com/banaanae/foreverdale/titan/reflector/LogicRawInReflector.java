@@ -188,12 +188,12 @@ public class LogicRawInReflector extends LogicReflector {
         if (type == 0)
             return null;
 
-        LogicReflectableFactory.createReflectable(type);
+        LogicReflectable reflectable = LogicReflectableFactory.createReflectable(type);
 
-        if (false)
+        if (reflectable == null)
             Debugger.error("LogicRawInReflector::reflectReflectablePointerBase(): required type mismatch");
 
-        return null;
+        return reflectable;
     }
 
     public int reflectArray(int length, String objectName) {

@@ -14,23 +14,43 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class BuildingsManager {
-    public static void create(long accountId, int globalId, LogicData data, int x, int y) throws SQLException {
+    public static void create(long accountId, int globalId, LogicData data, int x, int y, int state) throws SQLException {
+        String nextGlobalIdSql = """
+            SELECT COALESCE(MAX(global_id), -1) + 1
+            FROM game_objects
+            WHERE owner_id = ?
+            """;
+
         String createObjectSql = """
-                INSERT INTO game_objects (owner_id, global_id, data, x, y)
-                VALUES (?, ?, ?, ?, ?)
-                RETURNING id
-                """;
+            INSERT INTO game_objects (owner_id, global_id, data, x, y)
+            VALUES (?, ?, ?, ?, ?)
+            RETURNING id
+            """;
 
         String createBuildingSql = """
-                INSERT INTO buildings (id)
-                VALUES (?)
-                """;
+            INSERT INTO buildings (id, state)
+            VALUES (?, ?)
+            """;
 
         try (Connection connection = Database.getConnection()) {
-
             connection.setAutoCommit(false);
 
             try {
+                // Generate a global ID if one wasn't supplied.
+                if (globalId == -1) {
+                    try (PreparedStatement statement = connection.prepareStatement(nextGlobalIdSql)) {
+                        statement.setLong(1, accountId);
+
+                        try (ResultSet result = statement.executeQuery()) {
+                            if (!result.next()) {
+                                throw new SQLException("Failed to generate global ID");
+                            }
+
+                            globalId = result.getInt(1);
+                        }
+                    }
+                }
+
                 int objectId;
 
                 // Create the game object and get its generated ID.
@@ -53,8 +73,8 @@ public class BuildingsManager {
 
                 // Create the building using the game object's ID.
                 try (PreparedStatement statement = connection.prepareStatement(createBuildingSql)) {
-
                     statement.setInt(1, objectId);
+                    statement.setInt(2, state);
 
                     statement.executeUpdate();
                 }
@@ -119,6 +139,57 @@ public class BuildingsManager {
 
                 try (PreparedStatement statement = connection.prepareStatement(updateBuildingSql)) {
                     statement.setInt(1, orientation);
+                    statement.setInt(2, objectId);
+
+                    statement.executeUpdate();
+                }
+
+                connection.commit();
+
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
+    public static void setState(long accountId, int globalId, int newState) throws SQLException {
+        String findSql = """
+                SELECT go.id
+                FROM game_objects go
+                INNER JOIN buildings b ON b.id = go.id
+                WHERE go.owner_id = ?
+                  AND go.global_id = ?
+                """;
+
+        String setStateSql = """
+                UPDATE buildings
+                SET state = ?
+                WHERE id = ?
+                """;
+
+        try (Connection connection = Database.getDataSource().getConnection()) {
+            connection.setAutoCommit(false);
+
+            try {
+                int objectId;
+                try (PreparedStatement statement = connection.prepareStatement(findSql)) {
+
+                    statement.setLong(1, accountId);
+                    statement.setInt(2, globalId);
+
+                    try (ResultSet result = statement.executeQuery()) {
+
+                        if (!result.next()) {
+                            throw new SQLException("Building not found for account " + accountId + " with global ID " + globalId);
+                        }
+
+                        objectId = result.getInt("id");
+                    }
+                }
+
+                try (PreparedStatement statement = connection.prepareStatement(setStateSql)) {
+                    statement.setInt(1, newState);
                     statement.setInt(2, objectId);
 
                     statement.executeUpdate();
