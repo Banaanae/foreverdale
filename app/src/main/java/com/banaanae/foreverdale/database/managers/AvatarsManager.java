@@ -26,7 +26,7 @@ public class AvatarsManager {
 
         String home = """
                 INSERT INTO homes (account_id, exp_level, exp_points, diamonds, free_diamonds, last_seen_time)
-                VALUES (?, 1, 8, 5, 5, ?);
+                VALUES (?, 1, 4, 5, 5, ?);
                 """;
 
         try (Connection connection = Database.getConnection();
