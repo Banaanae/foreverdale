@@ -6,13 +6,13 @@ import com.banaanae.foreverdale.titan.csv.CSVRow;
 
 public class LogicExperienceLevelData extends LogicData {
     public String name;
-    public int exppoints;
+    public int expPoints;
     public String reward1;
-    public int rewardamount1;
+    public int rewardAmount1;
     public String reward2;
-    public int rewardamount2;
-    public String rewardchest;
-    public String villagetraderchest;
+    public int rewardAmount2;
+    public String rewardChest;
+    public String villageTraderChest;
     
     public LogicExperienceLevelData(CSVRow row, LogicDataTable table) {
         super(row, table);
@@ -23,16 +23,13 @@ public class LogicExperienceLevelData extends LogicData {
         super.createReferences();
         final int arrSize = row.getBiggestArraySize();
         this.name = this.getStringValue("Name");
-        this.exppoints = this.getIntValue("ExpPoints");
+        this.expPoints = this.getIntValue("ExpPoints");
         this.reward1 = this.getStringValue("Reward1");
-        this.rewardamount1 = this.getIntValue("RewardAmount1");
+        this.rewardAmount1 = this.getIntValue("RewardAmount1");
         this.reward2 = this.getStringValue("Reward2");
-        this.rewardamount2 = this.getIntValue("RewardAmount2");
-        this.rewardchest = this.getStringValue("RewardChest");
-        this.villagetraderchest = this.getStringValue("VillageTraderChest");
-        for (int i = 0; i < arrSize; i++) {
-
-        }
+        this.rewardAmount2 = this.getIntValue("RewardAmount2");
+        this.rewardChest = this.getStringValue("RewardChest");
+        this.villageTraderChest = this.getStringValue("VillageTraderChest");
     }
 
     public String getStringValue(String name) {

@@ -3,8 +3,8 @@ package com.banaanae.foreverdale.titan.datastream.checksumencoder;
 import com.banaanae.foreverdale.titan.LogicLong;
 
 public class ChecksumEncoder {
-    private long checksum = 0;
-    private long snapshotChecksum = 0;
+    private int checksum = 0;
+    private int snapshotChecksum = 0;
     private boolean enabled = false;
     
     public ChecksumEncoder() {
@@ -110,7 +110,7 @@ public class ChecksumEncoder {
         return testChecksum == currentChecksum;
     }
     
-    private long rotateRight(long checksum, int count) {
+    private int rotateRight(int checksum, int count) {
         return (checksum >> count) | (checksum << (32 - count));
     }
 }
