@@ -5,6 +5,7 @@ import com.banaanae.foreverdale.logic.avatar.LogicClientAvatar;
 import com.banaanae.foreverdale.logic.avatar.LogicNation;
 import com.banaanae.foreverdale.logic.avatar.LogicVillage;
 import com.banaanae.foreverdale.logic.containers.LogicScene;
+import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.titan.time.xTimer;
 
 import java.sql.Connection;
@@ -127,5 +128,52 @@ public class AvatarsManager {
     private static LogicVillage getVillage(long accountId, LogicScene scene, LogicNation nation) {
         LogicVillage village = new LogicVillage(scene, nation);
         return village;
+    }
+
+    public static void incXpAndLevelIfNeeded(long accountId) throws SQLException {
+        String sql = """
+            UPDATE homes
+            SET exp_points = exp_points + 1
+            WHERE account_id = ?
+            RETURNING exp_points;
+            """;
+
+        try (Connection connection = Database.getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, accountId);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    throw new SQLException("Avatar not found for account " + accountId);
+                }
+
+                int newXp = result.getInt("exp_points");
+                int newLevel = LogicDataTables.getLevelFromPoints(newXp);
+
+                // Now update only the level
+                updateLevel(connection, accountId, newLevel);
+            }
+        }
+    }
+
+    private static void updateLevel(
+            Connection connection,
+            long accountId,
+            int level
+    ) throws SQLException {
+
+        String sql = """
+            UPDATE homes
+            SET exp_level = ?
+            WHERE account_id = ?;
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, level);
+            statement.setLong(2, accountId);
+
+            statement.executeUpdate();
+        }
     }
 }

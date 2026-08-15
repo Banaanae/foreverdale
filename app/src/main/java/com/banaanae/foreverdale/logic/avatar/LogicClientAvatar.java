@@ -65,9 +65,9 @@ public class LogicClientAvatar {
         stream.writeInt(score);
         stream.writeInt(0); // cumulative_purchased_diamonds
 
-        final boolean isRaw = false;
-        stream.writeBoolean(isRaw);
-        if (isRaw) {
+        final boolean isCompressed = false;
+        stream.writeBoolean(isCompressed);
+        if (isCompressed) {
             ByteStream reflectorStream = new ByteStream(new byte[1024]);
             final LogicRawOutReflector reflector = new LogicRawOutReflector(reflectorStream);
             village.reflect(reflector);

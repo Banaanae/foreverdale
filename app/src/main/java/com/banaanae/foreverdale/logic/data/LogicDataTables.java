@@ -1,5 +1,6 @@
 package com.banaanae.foreverdale.logic.data;
 
+import com.banaanae.foreverdale.logic.data.TablesData.LogicExperienceLevelData;
 import com.banaanae.foreverdale.titan.Debugger;
 import com.banaanae.foreverdale.titan.GlobalID;
 import com.banaanae.foreverdale.titan.csv.CSVNode;
@@ -68,5 +69,21 @@ public abstract class LogicDataTables {
         if (!tables.containsKey(tableIdx))
             return null;
         return tables.get(tableIdx);
+    }
+
+    // Helpers
+
+    public static int getLevelFromPoints(int points) {
+        LogicDataTable table = getTable(LogicData.LogicDataType.EXPERIENCE_LEVELS);
+        if (table == null)
+            return 0;
+        for (int level = 0; level < table.getItemCount(); level++) {
+            points -= ((LogicExperienceLevelData) table.getItemAt(level)).expPoints;
+            if (points < 0)
+                return level;
+            else if (points == 0)
+                return level + 1;
+        }
+        return 16;
     }
 }

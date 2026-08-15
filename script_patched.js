@@ -4,7 +4,7 @@ console.log(Process.getModuleByName('libg.so').base)
 const base = Process.getModuleByName('libg.so').base
 const strCtor = new NativeFunction(base.add(0xA130F8), "pointer", ["pointer", "pointer"]); // Done
 
-let ip = "192.168.1.35"
+let ip = "192.168.1.36"
 let port = "3074"
 Interceptor.attach(base.add(0x920CF4), {
   onEnter(args) {
@@ -50,6 +50,27 @@ patch2.writeByteArray([0x08]);
 Memory.protect(patch1, 8, 'r-x');
 Memory.protect(patch2, 1, 'r-x');
 */
+
+/*
+Interceptor.attach(base.add(0x48CCA4), {
+  onEnter(args) {
+    this.messaging = args[0];
+    console.log(args[0].add(24).readU32())
+    args[0].add(24).writeU32(4);
+    args[1] = args[2];
+    console.log(args[1], args[2])
+  },
+  onLeave(re) {
+    this.messaging.add(24).writeU32(4);
+  }
+});
+
+Interceptor.replace(base.add(0x8E76A4), new NativeCallback(function (a, b, c, d) { // PepperCrypto::encrypt
+      c = b;
+      return 0
+    }, "int", ["pointer", "pointer", "pointer", "int"])
+);*/
+
 Interceptor.attach(base.add(0x555D1C), { // Debugger::error
   onEnter(args) {
     let error = args[0].readCString();

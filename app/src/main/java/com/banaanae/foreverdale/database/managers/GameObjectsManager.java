@@ -1,6 +1,8 @@
 package com.banaanae.foreverdale.database.managers;
 
 import com.banaanae.foreverdale.database.Database;
+import com.banaanae.foreverdale.database.managers.components.ComponentsManager;
+import com.banaanae.foreverdale.logic.component.LogicComponent;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
@@ -142,6 +144,8 @@ public class GameObjectsManager {
                     }
 
                     loadBaseObject(rs, object);
+                    ComponentsManager.addComponents(conn, object);
+
 
                     objects.add(object);
                 }

@@ -1,6 +1,7 @@
 package com.banaanae.foreverdale.logic.command.commands;
 
 import com.banaanae.foreverdale.Server;
+import com.banaanae.foreverdale.database.managers.AvatarsManager;
 import com.banaanae.foreverdale.database.managers.BuildingsManager;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
@@ -18,6 +19,7 @@ public class LogicFinishBuildingCommand extends LogicCommand {
     public void execute() {
         try {
             BuildingsManager.setState(client.id, m_flags, 0);
+            AvatarsManager.incXpAndLevelIfNeeded(client.id);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

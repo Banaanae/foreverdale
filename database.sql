@@ -68,6 +68,13 @@ CREATE TABLE homes
             REFERENCES avatars (account_id)
 );
 
+CREATE TABLE missions
+(
+    account_id bigint NOT NULL,
+
+
+);
+
 CREATE TABLE game_objects
 (
     owner_id  bigint,
@@ -291,14 +298,54 @@ CREATE TABLE resource_storage_comp
 (
     id bigint,
 
-    -- TODO
-
     CONSTRAINT pk_res_store_comp PRIMARY KEY (id),
 
     CONSTRAINT fk_res_store_comp_object_id
         FOREIGN KEY (id)
             REFERENCES game_objects (id)
 );
+
+CREATE TABLE resource_storage_resources
+(
+    id bigint NOT NULL,
+    res int NOT NULL,
+    count int NOT NULL,
+
+    CONSTRAINT pk_res_storage_resources
+        PRIMARY KEY (id, res),
+
+    CONSTRAINT fk_res_storage_resources_storage
+        FOREIGN KEY (id)
+            REFERENCES resource_storage_comp (id),
+
+    CONSTRAINT fk_res_storage_resources_resource
+        FOREIGN KEY (res)
+            REFERENCES logic_resources (id),
+
+    CONSTRAINT chk_res_storage_resources_quantity
+        CHECK (quantity >= 0)
+);
+
+-- CREATE TABLE resource_storage_resources
+-- (
+--     id bigint NOT NULL,
+--     slot int NOT NULL,
+--     worker int NOT NULL,
+--
+--     CONSTRAINT pk_res_storage_resources
+--         PRIMARY KEY (id, res),
+--
+--     CONSTRAINT fk_res_storage_resources_storage
+--         FOREIGN KEY (id)
+--             REFERENCES resource_storage_comp (id),
+--
+--     CONSTRAINT fk_res_storage_resources_resource
+--         FOREIGN KEY (res)
+--             REFERENCES logic_resources (id),
+--
+--     CONSTRAINT chk_res_storage_resources_quantity
+--         CHECK (quantity >= 0)
+-- );
 
 CREATE TABLE spawner_comp
 (
