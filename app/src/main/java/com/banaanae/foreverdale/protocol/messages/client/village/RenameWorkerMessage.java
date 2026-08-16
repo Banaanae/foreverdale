@@ -21,7 +21,8 @@ public class RenameWorkerMessage extends PiranhaMessage {
     @Override
     public void execute() {
         final RenameWorkerResponseMessage response = new RenameWorkerResponseMessage(this.session);
-        response.newName = this.newName;
+        // TODO: Check if ok
+        response.errorCode = 0;
         response.send();
     }
 

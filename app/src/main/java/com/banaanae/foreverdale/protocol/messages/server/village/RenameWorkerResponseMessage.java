@@ -5,7 +5,7 @@ import com.banaanae.foreverdale.protocol.PiranhaMessage;
 import com.banaanae.foreverdale.titan.datastream.DataStream;
 
 public class RenameWorkerResponseMessage extends PiranhaMessage {
-    public String newName = "Villager";
+    public int errorCode = 0;
 
     public RenameWorkerResponseMessage(Server.Client session) {
         super(session);
@@ -14,12 +14,11 @@ public class RenameWorkerResponseMessage extends PiranhaMessage {
 
     @Override
     public void encode() {
-        this.stream.writeVInt(0); // TODO: This is all assumed
-        this.stream.writeString(this.newName);
+        this.stream.writeInt(errorCode);
     }
 
     @Override
     public int getMessageType() {
-        return 99999;
+        return 28350;
     }
 }
