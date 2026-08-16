@@ -176,4 +176,20 @@ public class AvatarsManager {
             statement.executeUpdate();
         }
     }
+
+    public static void setName(long accountId, String name) throws SQLException {
+        String sql = """
+            UPDATE homes
+            SET name = ?
+            WHERE account_id = ?;
+            """;
+
+        try (Connection connection = Database.getDataSource().getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setLong(2, accountId);
+
+            statement.executeUpdate();
+        }
+    }
 }
