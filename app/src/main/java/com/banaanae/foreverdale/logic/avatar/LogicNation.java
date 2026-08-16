@@ -64,8 +64,8 @@ public class LogicNation {
         reflector.reflectInt(minLevel, "minLevel", 0);
         reflector.reflectInt(minRep, "minRep", 0);
         reflector.reflectInt(type, "type", 0);
-        reflector.reflectInt(createType, "createType", 0);
-        reflector.reflectInt(accessType, "accessType", 0);
+        reflector.reflectInt(createType, "createType", type);
+        reflector.reflectInt(accessType, "accessType", 1);
         reflector.reflectInt(matchType, "matchType", 1);
         reflector.reflectString(chatLocale, "chatLocale", "");
         reflector.reflectArray(0, "tags");
