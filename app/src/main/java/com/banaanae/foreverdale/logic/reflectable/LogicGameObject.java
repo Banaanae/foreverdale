@@ -77,4 +77,12 @@ public abstract class LogicGameObject extends LogicReflectable {
             components.put(type, component);
         }
     }
+
+    public HashMap<Integer, LogicComponent> getComponents() {
+        return components;
+    }
+
+    public LogicComponent getComponent(int index) {
+        return components.get(index);
+    }
 }

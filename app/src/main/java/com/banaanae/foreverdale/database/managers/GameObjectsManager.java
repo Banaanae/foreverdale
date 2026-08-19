@@ -2,7 +2,6 @@ package com.banaanae.foreverdale.database.managers;
 
 import com.banaanae.foreverdale.database.Database;
 import com.banaanae.foreverdale.database.managers.components.ComponentsManager;
-import com.banaanae.foreverdale.logic.component.LogicComponent;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObjectData;
@@ -125,18 +124,19 @@ public class GameObjectsManager {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    LogicGameObjectData object = null;
+                    LogicGameObjectData object;
 
                     int type = GlobalID.getClassId(rs.getInt("global_id"));
-                    switch (type) {
-                        case 1001: object = BuildingsManager.load(rs); break;
-                        case 1002: object = ObstaclesManager.load(rs); break;
-                        case 1003: object = WorkersManager.load(rs); break;
+                    object = switch (type) {
+                        case 1001 -> BuildingsManager.load(rs);
+                        case 1002 -> ObstaclesManager.load(rs);
+                        case 1003 -> WorkersManager.load(rs);
                         // resources
                         // challenges
                         // boats
-                        case 1007: object = CartsManager.load(rs); break;
-                    }
+                        case 1007 -> CartsManager.load(rs);
+                        default -> null;
+                    };
 
                     if (object == null) {
                         Debugger.warning("GameObject is null! a: " + accountId + " o: " + type);
@@ -144,7 +144,7 @@ public class GameObjectsManager {
                     }
 
                     loadBaseObject(rs, object);
-                    ComponentsManager.addComponents(conn, object);
+                    ComponentsManager.addComponents(conn, rs.getLong("id"), object);
 
 
                     objects.add(object);
@@ -161,7 +161,6 @@ public class GameObjectsManager {
             ResultSet rs,
             LogicGameObjectData object
     ) throws SQLException {
-        object.id = rs.getInt("id");
         object.x = rs.getInt("x");
         object.y = rs.getInt("y");
         object.lvl = rs.getInt("lvl");

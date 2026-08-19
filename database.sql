@@ -70,15 +70,16 @@ CREATE TABLE homes
 
 CREATE TABLE missions
 (
-    account_id bigint NOT NULL,
+    account_id bigint NOT NULL
 
-
+    -- TODO
 );
 
 CREATE TABLE game_objects
 (
     owner_id  bigint,
-    id        serial PRIMARY KEY,
+    id        bigserial PRIMARY KEY,
+
     global_id int NOT NULL,
     data      int NOT NULL,
 
@@ -86,7 +87,7 @@ CREATE TABLE game_objects
     y         int NOT NULL,
     lvl       int DEFAULT 0,
 
-    CONSTRAINT unique_building
+    CONSTRAINT unique_object
         UNIQUE (owner_id, global_id),
 
     CONSTRAINT fk_owner_id
@@ -96,7 +97,8 @@ CREATE TABLE game_objects
 
 CREATE TABLE buildings
 (
-    id          int,
+    owner_id    bigint,
+    id          bigint,
 
     state       int     DEFAULT 0,
     sites       int[] DEFAULT '{}',
@@ -117,15 +119,16 @@ CREATE TABLE buildings
 
 CREATE TABLE obstacles
 (
-    id      int,
+    owner_id bigint,
+    id       bigint,
 
-    clear_t bigint  DEFAULT -2,
-    timer_g bigint  DEFAULT -2,
-    grow_t  int     DEFAULT 0,
-    harv_p  boolean DEFAULT false,
-    fade    int     DEFAULT 0,
-    harv_l  int[] DEFAULT '{}',
-    qid     int     DEFAULT -1,
+    clear_t  bigint  DEFAULT -2,
+    timer_g  bigint  DEFAULT -2,
+    grow_t   int     DEFAULT 0,
+    harv_p   boolean DEFAULT false,
+    fade     int     DEFAULT 0,
+    harv_l   int[] DEFAULT '{}',
+    qid      int     DEFAULT -1,
 
     CONSTRAINT pk_obstacle PRIMARY KEY (id),
 
@@ -136,7 +139,8 @@ CREATE TABLE obstacles
 
 CREATE TABLE workers
 (
-    id          int,
+    owner_id    bigint,
+    id          bigint,
 
     name_idx    int         DEFAULT 0,
     custom_name varchar(32) DEFAULT '',
@@ -201,12 +205,13 @@ CREATE TABLE workers
 
 CREATE TABLE resources
 (
-    id      int,
+    owner_id bigint,
+    id       bigint,
 
-    carrier int, -- Probably NOT NULL
-    count   int     DEFAULT 0,
-    done    boolean DEFAULT false,
-    dt      int     DEFAULT 0,
+    carrier  int, -- Probably NOT NULL
+    count    int     DEFAULT 0,
+    done     boolean DEFAULT false,
+    dt       int     DEFAULT 0,
 
     CONSTRAINT pk_resource PRIMARY KEY (id),
 
@@ -220,7 +225,8 @@ CREATE TABLE resources
 
 CREATE TABLE challenges
 (
-    id                   int,
+    owner_id             bigint,
+    id                   bigint,
 
     attached_to_building text, -- null?
     loc                  int,
@@ -247,7 +253,8 @@ CREATE TABLE challenges
 
 CREATE TABLE boats
 (
-    id                   int,
+    owner_id             bigint,
+    id                   bigint,
 
     attached_to_building text, -- TODO: null?
     leave_ticks          bigint DEFAULT 0,
@@ -263,9 +270,10 @@ CREATE TABLE boats
 
 CREATE TABLE carts
 (
-    id                   int,
+    owner_id             bigint,
+    id                   bigint,
 
-    attached_to_building int, -- constraint?
+    attached_to_building int,
     create_tick          bigint DEFAULT 0,
     complete_tick        bigint DEFAULT 0,
 
@@ -307,9 +315,9 @@ CREATE TABLE resource_storage_comp
 
 CREATE TABLE resource_storage_resources
 (
-    id bigint NOT NULL,
-    res int NOT NULL,
-    count int NOT NULL,
+    id       bigint NOT NULL,
+    res      int    NOT NULL,
+    quantity int    NOT NULL,
 
     CONSTRAINT pk_res_storage_resources
         PRIMARY KEY (id, res),
@@ -318,15 +326,11 @@ CREATE TABLE resource_storage_resources
         FOREIGN KEY (id)
             REFERENCES resource_storage_comp (id),
 
-    CONSTRAINT fk_res_storage_resources_resource
-        FOREIGN KEY (res)
-            REFERENCES logic_resources (id),
-
     CONSTRAINT chk_res_storage_resources_quantity
         CHECK (quantity >= 0)
 );
 
--- CREATE TABLE resource_storage_resources
+-- CREATE TABLE resource_storage_queue
 -- (
 --     id bigint NOT NULL,
 --     slot int NOT NULL,

@@ -5,6 +5,7 @@ import com.banaanae.foreverdale.database.managers.BuildingsManager;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicBuilding;
 import com.banaanae.foreverdale.titan.reflectable.LogicReflectable;
 import com.banaanae.foreverdale.titan.reflector.LogicReflector;
 
@@ -23,7 +24,12 @@ public class LogicStartBuildingCommand extends LogicCommand {
     @Override
     public void execute() {
         try {
-            BuildingsManager.create(client.id, -1, m_pBuildingData, m_tileX * LogicGameDefines.TILE_SIZE, m_tileY * LogicGameDefines.TILE_SIZE, 7);
+            LogicBuilding construction = new LogicBuilding();
+            construction.data = m_pBuildingData;
+            construction.setPositionXY(m_tileX * LogicGameDefines.TILE_SIZE, m_tileY * LogicGameDefines.TILE_SIZE);
+            construction.state = 7;
+
+            BuildingsManager.create(client.id, construction);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
