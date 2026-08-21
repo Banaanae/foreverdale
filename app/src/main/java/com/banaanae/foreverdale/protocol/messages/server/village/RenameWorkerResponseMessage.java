@@ -6,6 +6,7 @@ import com.banaanae.foreverdale.titan.datastream.DataStream;
 
 public class RenameWorkerResponseMessage extends PiranhaMessage {
     public int errorCode = 0;
+    public String newName;
 
     public RenameWorkerResponseMessage(Server.Client session) {
         super(session);
@@ -14,7 +15,9 @@ public class RenameWorkerResponseMessage extends PiranhaMessage {
 
     @Override
     public void encode() {
-        this.stream.writeInt(errorCode);
+        stream.writeBoolean(false);
+        stream.writeInt(errorCode);
+        stream.writeString(newName);
     }
 
     @Override
