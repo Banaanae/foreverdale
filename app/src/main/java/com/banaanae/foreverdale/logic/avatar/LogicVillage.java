@@ -14,6 +14,27 @@ public class LogicVillage {
     private final LogicScene scene;
     public final LogicNation nation;
 
+    public int townhall;
+    public long boost_timer;
+    public boolean boost_pause;
+    public long boost_regen;
+    public long boost_spent;
+    public int boost_fills;
+    public int last_alliance_level;
+    public boolean help_opened;
+    public boolean map_visited;
+    public boolean time_estimation_seen;
+    public boolean photo_mode_seen;
+    public int boat_energy;
+    public int boat_energy_reg;
+    public int chall_energy;
+    public int chall_energy_reg;
+    public int constr_energy;
+    public int constr_energy_reg;
+    public int move_energy;
+    public int move_energy_reg;
+
+
     public LogicVillage(LogicScene scene, LogicNation nation) {
         this.scene = scene;
         this.nation = nation;
@@ -26,32 +47,7 @@ public class LogicVillage {
         reflector.reflectLong(xTimer.getNativeTime(), "check_tok", 0);
 
         if (false) { // is not new
-            reflector.reflectObject("home");
-            reflector.reflectLong(1, "id", 0);
-            reflector.reflectString("", "name", LogicReflector.DEFAULT_STRING);
-            reflector.reflectInt(1, "m_expLevel", 0);
-            reflector.reflectInt(12, "m_reputation", 0);
-            reflector.reflectInt(12, "m_cumulativeReputation", 0);
-            reflector.reflectInt(0, "m_cumulativeValleyReputation", 0);
-            reflector.reflectLong(0, "allianceId", 0);
-            reflector.reflectInt(0, "Banner", 0); // only if alliance?
-            reflector.reflectString("", "m_facebookId", LogicReflector.DEFAULT_STRING);
-            reflector.reflectBool(false, "m_nameSetByUser", false);
-            reflector.reflectInt(8, "m_expPoints", 0);
-            reflector.reflectInt(5, "m_diamonds", 0);
-            reflector.reflectInt(0, "m_freeDiamonds", 0);
-            reflector.reflectInt(0, "m_score", 0);
-            reflector.reflectInt(0, "m_cumulativePurchasedDiamonds", 0);
-            reflector.reflectLong(0, "m_onStrike", 0);
-            reflector.reflectInt(1000, "m_lastSeenTime", 0);
-            reflector.reflectInt(0, "m_surveyState", 0);
-            reflector.reflectBool(false, "m_isTimeZoneOffsetSet", false);
-            reflector.reflectInt(0, "m_isTimeZoneOffset", 0);
-            reflector.reflectLong(0, "nameChangeLockedTimeSeconds", 0);
-            reflector.reflectInt(0, "m_totalSpendUsdCents", 0);
-            reflector.reflectLong(0, "m_lastPurchaseTime", 0);
-            reflector.reflectInt(0, "m_totalPurchaseCount", 0);
-            reflector.reflectExitObject();
+            // LogicClientHome::reflect
         }
 
         // sub_446B94
@@ -64,7 +60,7 @@ public class LogicVillage {
         reflector.reflectArray(0, "variables");
 
         reflector.reflectArray(0, "techs");
-        reflector.reflectInt(0, "townhall", 0);
+        reflector.reflectInt(townhall, "townhall", 0);
 
         // sub_359F8C
         // (a1 + 16) + 64LL
@@ -113,12 +109,12 @@ public class LogicVillage {
         reflector.reflectExitObject();
         reflector.reflectExitArray();*/
 
-        reflector.reflectLong(0, "boost_timer", 0);
-        reflector.reflectBool(false, "boost_pause", false);
-        reflector.reflectLong(0, "boosts_regen", 0);
-        reflector.reflectLong(0, "boosts_spent", 0);
-        reflector.reflectInt(0, "boost_fills", 0);
-        reflector.reflectInt(0, "last_alliance_level", 1);
+        reflector.reflectLong(boost_timer, "boost_timer", 0);
+        reflector.reflectBool(boost_pause, "boost_pause", false);
+        reflector.reflectLong(boost_regen, "boost_regen", 0);
+        reflector.reflectLong(boost_spent, "boost_spent", 0);
+        reflector.reflectInt(boost_fills, "boost_fills", 0);
+        reflector.reflectInt(last_alliance_level, "last_alliance_level", 1);
 
         // mail manager
 
@@ -134,10 +130,10 @@ public class LogicVillage {
         boolean joinedValley = reflector.reflectBool(nation != null, "joined_nation", false);
         reflector.reflectInt(0, "own_act_c", 0);
 
-        reflector.reflectBool(false, "help_opened", false);
-        reflector.reflectBool(false, "map_visited", false);
-        reflector.reflectBool(false, "time_estimation_seen", false);
-        reflector.reflectBool(false, "photo_mode_seen", false);
+        reflector.reflectBool(help_opened, "help_opened", false);
+        reflector.reflectBool(map_visited, "map_visited", false);
+        reflector.reflectBool(time_estimation_seen, "time_estimation_seen", false);
+        reflector.reflectBool(photo_mode_seen, "photo_mode_seen", false);
 
         // sub_4BCCB0
         /*reflector.reflectObject("questMan");
@@ -176,7 +172,7 @@ public class LogicVillage {
         reflector.reflectExitObject();
 
         //sub_4460F8
-        reflector.reflectObject("missionManager");
+        /*reflector.reflectObject("missionManager");
         reflector.reflectString("", "mn", LogicReflector.DEFAULT_STRING);
         reflector.reflectInt(0, "s", 0);
         reflector.reflectBool(false, "r", false);
@@ -188,21 +184,21 @@ public class LogicVillage {
         } else {
             reflector.reflectIntArray(new ArrayList<>(), "ev");
         }
-        reflector.reflectExitObject();
+        reflector.reflectExitObject();*/
 
         //sub_927EB4
         /*reflector.reflectObject("ttphelp");
         // idk what this does/is for
         reflector.reflectExitObject()*/
 
-        reflector.reflectInt(3, "boat_energy", 3);
-        reflector.reflectInt(0, "boat_energy_reg", 0);
-        reflector.reflectInt(3, "chall_energy", 3);
-        reflector.reflectInt(0, "chall_energy_reg", 0);
-        reflector.reflectInt(3, "constr_energy", 3);
-        reflector.reflectInt(0, "constr_energy_reg", 0);
-        reflector.reflectInt(0, "move_energy", 0);
-        reflector.reflectInt(0, "move_energy_reg", 0);
+        reflector.reflectInt(boat_energy, "boat_energy", 3);
+        reflector.reflectInt(boat_energy_reg, "boat_energy_reg", 0);
+        reflector.reflectInt(chall_energy, "chall_energy", 3);
+        reflector.reflectInt(chall_energy_reg, "chall_energy_reg", 0);
+        reflector.reflectInt(constr_energy, "constr_energy", 3);
+        reflector.reflectInt(constr_energy_reg, "constr_energy_reg", 0);
+        reflector.reflectInt(move_energy, "move_energy", 0);
+        reflector.reflectInt(move_energy_reg, "move_energy_reg", 0);
         reflector.reflectArray(0, "known");
         // ^ if 0 goto LABEL_51
 

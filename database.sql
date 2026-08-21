@@ -11,10 +11,12 @@ CREATE TABLE avatars
 (
     account_id           bigint NOT NULL,
 
+    townhall             int     DEFAULT 0,
+
     boost_timer          bigint  DEFAULT 0,
-    boost_pause          boolean DEFAULT true,
-    boosts_regen         bigint  DEFAULT 0,
-    boosts_spent         bigint  DEFAULT 0,
+    boost_pause          boolean DEFAULT false,
+    boost_regen          bigint  DEFAULT 0,
+    boost_spent          bigint  DEFAULT 0,
     boost_fills          int     DEFAULT 0,
 
     last_alliance_level  int     DEFAULT 0,

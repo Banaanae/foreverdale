@@ -80,9 +80,9 @@ public abstract class LogicDataTables {
         for (int level = 0; level < table.getItemCount(); level++) {
             points -= ((LogicExperienceLevelData) table.getItemAt(level)).expPoints;
             if (points < 0)
-                return level;
-            else if (points == 0)
                 return level + 1;
+            else if (points == 0)
+                return level + 2;
         }
         return 16;
     }

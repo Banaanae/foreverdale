@@ -125,9 +125,69 @@ public class AvatarsManager {
         }
     }
 
-    private static LogicVillage getVillage(long accountId, LogicScene scene, LogicNation nation) {
-        LogicVillage village = new LogicVillage(scene, nation);
-        return village;
+    private static LogicVillage getVillage(long accountId, LogicScene scene, LogicNation nation) throws SQLException {
+        String sql = """
+                SELECT
+                    townhall,
+                    boost_timer,
+                    boost_pause,
+                    boost_regen,
+                    boost_spent,
+                    boost_fills,
+                    last_alliance_level,
+                    help_opened,
+                    map_visited,
+                    time_estimation_seen,
+                    photo_mode_seen,
+                    boat_energy,
+                    boat_energy_reg,
+                    chall_energy,
+                    chall_energy_reg,
+                    constr_energy,
+                    constr_energy_reg,
+                    move_energy,
+                    move_energy_reg
+                FROM avatars
+                WHERE account_id = ?
+                """;
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, accountId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                if (!result.next()) {
+                    throw new SQLException(
+                            "Avatar not found for account " + accountId
+                    );
+                }
+
+                LogicVillage village = new LogicVillage(scene, nation);
+                village.townhall = result.getInt("townhall");
+                village.boost_timer = result.getLong("boost_timer");
+                village.boost_pause = result.getBoolean("boost_pause");
+                village.boost_regen = result.getLong("boost_regen");
+                village.boost_spent = result.getLong("boost_spent");
+                village.boost_fills = result.getInt("boost_fills");
+                village.last_alliance_level = result.getInt("last_alliance_level");
+                village.help_opened = result.getBoolean("help_opened");
+                village.map_visited = result.getBoolean("map_visited");
+                village.time_estimation_seen = result.getBoolean("time_estimation_seen");
+                village.photo_mode_seen = result.getBoolean("photo_mode_seen");
+                village.boat_energy = result.getInt("boat_energy");
+                village.boat_energy_reg = result.getInt("boat_energy_reg");
+                village.chall_energy = result.getInt("chall_energy");
+                village.chall_energy_reg = result.getInt("chall_energy_reg");
+                village.constr_energy = result.getInt("constr_energy");
+                village.constr_energy_reg = result.getInt("constr_energy_reg");
+                village.move_energy = result.getInt("move_energy");
+                village.move_energy_reg = result.getInt("move_energy_reg");
+
+                return village;
+            }
+        }
     }
 
     public static void incXpAndLevelIfNeeded(long accountId) throws SQLException {
@@ -187,6 +247,30 @@ public class AvatarsManager {
         try (Connection connection = Database.getDataSource().getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, name);
+            statement.setLong(2, accountId);
+
+            statement.executeUpdate();
+        }
+    }
+
+    public static void setState(long accountId, int index, boolean value) throws SQLException {
+        String state = switch (index) {
+            case 0 -> "help_opened";
+            case 1 -> "map_visited";
+            case 2 -> "time_estimation_seen";
+            case 3 -> "photo_mode_seen";
+            default -> null;
+        };
+
+        if (state == null) {
+            System.out.println("[AvatarManager.setState] Unknown index: " + index);
+        }
+
+        String sql = "UPDATE avatars SET " + state + " = ? WHERE account_id = ?;";
+
+        try (Connection connection = Database.getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setBoolean(1, value);
             statement.setLong(2, accountId);
 
             statement.executeUpdate();

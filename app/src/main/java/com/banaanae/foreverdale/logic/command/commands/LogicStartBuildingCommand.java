@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.command.commands;
 
 import com.banaanae.foreverdale.Server;
 import com.banaanae.foreverdale.database.managers.BuildingsManager;
+import com.banaanae.foreverdale.database.managers.components.StoredResourcesManager;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.command.LogicCommand;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingData;
@@ -30,6 +31,7 @@ public class LogicStartBuildingCommand extends LogicCommand {
             construction.state = 7;
 
             BuildingsManager.create(client.id, construction);
+            StoredResourcesManager.removeCoins(client.id, m_pBuildingData.beginBuildCost.getFirst());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
