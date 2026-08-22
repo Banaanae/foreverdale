@@ -168,4 +168,59 @@ public class GameObjectsManager {
         object.setReflectableId(rs.getInt("global_id"));
         object.data = LogicDataTables.getDataById(rs.getInt("data"));
     }
+
+    public static long createGameObject(Connection connection, long accountId, LogicGameObjectData object) throws SQLException {
+        String createObjectSql = """
+            INSERT INTO game_objects (owner_id, global_id, data, x, y)
+            VALUES (?, ?, ?, ?, ?)
+            RETURNING id
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(createObjectSql)) {
+            GameObjectsManager.setNextGlobalID(connection, accountId, object);
+
+            statement.setLong(1, accountId);
+            statement.setInt(2, object.getReflectableId());
+            statement.setInt(3, object.getData().getGlobalId());
+            statement.setInt(4, object.x);
+            statement.setInt(5, object.y);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    throw new SQLException("Failed to create game object");
+                }
+
+                return result.getLong("id");
+            }
+        }
+    }
+
+    public static void setNextGlobalID(Connection connection, long accountId, LogicGameObject object)
+            throws SQLException {
+
+        int type = object.getReflectableType();
+
+        String sql = """
+            SELECT COALESCE(MAX(global_id % 100000), 0) + 1
+            FROM game_objects
+            WHERE owner_id = ?
+              AND global_id / 100000 = ?
+            """;
+
+        if (object.getReflectableId() == 0) {
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setLong(1, accountId);
+                statement.setInt(2, type);
+
+                try (ResultSet rs = statement.executeQuery()) {
+                    if (!rs.next()) {
+                        throw new SQLException("Failed to generate global ID");
+                    }
+
+                    int nextId = rs.getInt(1);
+                    object.setReflectableId(type * 100000 + nextId);
+                }
+            }
+        }
+    }
 }

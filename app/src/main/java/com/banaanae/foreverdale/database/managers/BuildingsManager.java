@@ -1,9 +1,11 @@
 package com.banaanae.foreverdale.database.managers;
 
 import com.banaanae.foreverdale.database.Database;
+import com.banaanae.foreverdale.database.managers.components.ResidenceManager;
 import com.banaanae.foreverdale.database.managers.components.StoredResourcesManager;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicComponent;
+import com.banaanae.foreverdale.logic.component.LogicResidenceComponent;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
 import com.banaanae.foreverdale.logic.data.LogicData;
 import com.banaanae.foreverdale.logic.data.LogicDataTables;
@@ -12,6 +14,7 @@ import com.banaanae.foreverdale.logic.data.TablesData.LogicBuildingSkinData;
 import com.banaanae.foreverdale.logic.data.TablesData.LogicResourceData;
 import com.banaanae.foreverdale.logic.reflectable.LogicGameObject;
 import com.banaanae.foreverdale.logic.reflectable.scene.LogicBuilding;
+import com.banaanae.foreverdale.logic.reflectable.scene.LogicWorker;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -21,18 +24,6 @@ import java.util.Map;
 
 public class BuildingsManager {
     public static void create(long accountId, LogicBuilding building) throws SQLException {
-        String nextGlobalIdSql = """
-            SELECT COALESCE(MAX(global_id), -1) + 1
-            FROM game_objects
-            WHERE owner_id = ?
-            """;
-
-        String createObjectSql = """
-            INSERT INTO game_objects (owner_id, global_id, data, x, y)
-            VALUES (?, ?, ?, ?, ?)
-            RETURNING id
-            """;
-
         String createBuildingSql = """
             INSERT INTO buildings (id, state)
             VALUES (?, ?)
@@ -42,41 +33,7 @@ public class BuildingsManager {
             connection.setAutoCommit(false);
 
             try {
-                // Generate a global ID if one wasn't supplied.
-                if (building.getReflectableId() == 0) {
-                    try (PreparedStatement statement = connection.prepareStatement(nextGlobalIdSql)) {
-                        statement.setLong(1, accountId);
-
-                        try (ResultSet result = statement.executeQuery()) {
-                            if (!result.next()) {
-                                throw new SQLException("Failed to generate global ID");
-                            }
-
-                            building.setReflectableId(result.getInt(1));
-                        }
-                    }
-                }
-
-                long objectId;
-
-                // Create the game object and get its generated ID.
-                try (PreparedStatement statement = connection.prepareStatement(createObjectSql)) {
-
-                    statement.setLong(1, accountId);
-                    statement.setInt(2, building.getReflectableId());
-                    statement.setInt(3, building.getData().getGlobalId());
-                    statement.setInt(4, building.x);
-                    statement.setInt(5, building.y);
-
-                    try (ResultSet result = statement.executeQuery()) {
-                        if (!result.next()) {
-                            throw new SQLException("Failed to create game object");
-                        }
-
-                        objectId = result.getLong("id");
-                    }
-                }
-
+                long objectId = GameObjectsManager.createGameObject(connection, accountId, building);;
                 // Components
 
                 for (Map.Entry<Integer, LogicComponent> entry : building.getComponents().entrySet()) {
@@ -86,6 +43,14 @@ public class BuildingsManager {
                             for (Map.Entry<LogicResourceData, Integer> res : resources.entrySet()) {
                                 StoredResourcesManager.add(connection, accountId, res.getKey().getGlobalId(), res.getValue());
                             }
+                            break;
+                        }
+                        case 3: {
+                            HashMap<Integer, LogicWorker> residents = ((LogicResidenceComponent) entry.getValue()).workers;
+                            for (Integer workerGlobalId : residents.keySet()) {
+                                ResidenceManager.addWorker(connection, accountId, workerGlobalId);
+                            }
+                            break;
                         }
                         default: {
                             // TODO

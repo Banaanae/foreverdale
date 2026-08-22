@@ -407,7 +407,7 @@ public class LogicJSONOutReflector extends LogicReflector {
     private void setString(String objectName, String value, String defaultVal) {
         if (currentObject == null)
             Debugger.error("LogicJSONOutReflector: no object exists");
-        if (!value.equals(defaultVal)) {
+        if (value != null && !value.equals(defaultVal)) {
             LogicJSONString obj = new LogicJSONString(value);
             currentObject.put(objectName, obj);
         }

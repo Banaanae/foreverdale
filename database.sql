@@ -367,7 +367,10 @@ CREATE TABLE spawner_comp
 
 CREATE TABLE residence_comp
 (
-    id bigint,
+    id          bigint,
+
+    workers int[] DEFAULT '{}',
+    new_workers int[] DEFAULT '{}',
 
 
     CONSTRAINT pk_residence_comp PRIMARY KEY (id),

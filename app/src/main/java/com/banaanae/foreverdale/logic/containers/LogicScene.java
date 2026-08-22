@@ -2,6 +2,7 @@ package com.banaanae.foreverdale.logic.containers;
 
 import com.banaanae.foreverdale.database.managers.BuildingsManager;
 import com.banaanae.foreverdale.database.managers.GameObjectsManager;
+import com.banaanae.foreverdale.database.managers.WorkersManager;
 import com.banaanae.foreverdale.logic.LogicGameDefines;
 import com.banaanae.foreverdale.logic.component.LogicResidenceComponent;
 import com.banaanae.foreverdale.logic.component.LogicResourceStorageComponent;
@@ -84,7 +85,7 @@ public class LogicScene {
         house.init(houseData);
         house.setPositionXY(38 * TILE_SIZE, 29 * TILE_SIZE);
         objMan.addGameObject(house, -1);
-        BuildingsManager.create(accountId, house);
+        // See Workers
 
         final LogicData woodStorageData = LogicDataTables.getDataByName("WoodStorage", 1);
         LogicBuilding woodStorage = new LogicBuilding();
@@ -278,6 +279,8 @@ public class LogicScene {
         LogicResidenceComponent rc = (LogicResidenceComponent) house.components.get(3);
         rc.workers.put(100300000, carolina);
         objMan.addGameObject(carolina, -1);
+        WorkersManager.add(accountId, carolina);
+        BuildingsManager.create(accountId, house);
 
         // ==============
 
