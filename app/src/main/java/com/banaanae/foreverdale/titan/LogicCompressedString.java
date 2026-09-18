@@ -2,6 +2,9 @@ package com.banaanae.foreverdale.titan;
 
 import com.banaanae.foreverdale.titan.datastream.bytestream.ByteStream;
 
+import java.nio.charset.StandardCharsets;
+import java.util.HexFormat;
+
 public class LogicCompressedString {
     byte[] compressed = {};
     int strLen = -1;
@@ -11,7 +14,7 @@ public class LogicCompressedString {
 
     public LogicCompressedString(String stringValue) {
         this.strLen = stringValue.length();
-        this.compressed = ZlibHelper.compress(stringValue);
+        this.compressed = ZlibHelper.compressInMySQLFormat(stringValue.getBytes(StandardCharsets.UTF_8));
     }
 
     public LogicCompressedString(int strLen, byte[] compressed) {
@@ -40,6 +43,11 @@ public class LogicCompressedString {
     }
 
     public String getString() {
-        return ZlibHelper.decompress(compressed);
+        byte[] c = ZlibHelper.decompressInMySQLFormat(compressed);
+        if (c == null) {
+            return "";
+        }
+
+        return new String(c);
     }
 }
