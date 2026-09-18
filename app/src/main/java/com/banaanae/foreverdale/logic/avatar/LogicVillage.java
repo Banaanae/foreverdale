@@ -250,7 +250,7 @@ public class LogicVillage {
         /* reflector.reflectObject("history");
         // past_members
         reflector.reflectExitObject()*/
-        reflector.reflectInt(0, "known_pc", 0);
-        reflector.reflectLong(1, "ch_hash", 0); // TODO
+        // reflector.reflectInt(0, "known_pc", 0);
+        // reflector.reflectLong(1, "ch_hash", 0);
     }
 }

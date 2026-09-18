@@ -74,6 +74,9 @@ public class LogicClientAvatar {
             stream.writeBytes(stream.buffer, stream.buffer.length);
         } else {
             final LogicJSONOutReflector reflector = new LogicJSONOutReflector(new LogicJSONObject());
+            reflector.reflectInt(10, "version", 10);
+            // reflector.reflectBool(true, "is_new", false);
+
             village.reflect(reflector);
             String homeJson = LogicJSONParser.createJSONString(reflector.currentObject, 64);
             System.out.println(homeJson);
